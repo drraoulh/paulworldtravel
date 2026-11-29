@@ -248,8 +248,10 @@ export default function SeriesRunner({ epreuve, number, questions, forceMode, on
   const letters = heardOnly(q);
   const heard = listen === 'heard' || (!exam && plays > 0 && listen !== 'playing');
   // Listening: the question of a document appears after the recording, as at the exam.
-  const showPrompt = !isCo || letters || heard;
-  const canAnswer = !isCo || listen === 'heard' || (!exam && plays > 0 && listen !== 'playing') || (letters && listen === 'playing');
+  // Training: the question and the choices are open at once, even while the recording plays.
+  // Exam: as at the official test, the question of a document appears after the recording.
+  const showPrompt = !isCo || !exam || letters || heard;
+  const canAnswer = !isCo || !exam || listen === 'heard' || (letters && listen === 'playing');
   const canReplay = !exam || plays === 0;
   const answeredCount = answers.filter((a) => a !== null).length;
   // At the listening exam, there is no going back.
@@ -335,7 +337,7 @@ export default function SeriesRunner({ epreuve, number, questions, forceMode, on
 
           {isCo && (
             <p className="heading text-center text-lg text-night sm:text-xl">
-              {letters ? q.prompt : 'Écoutez le document. La question apparaît après l’écoute.'}
+              {letters ? q.prompt : exam ? 'Écoutez le document. La question apparaît après l’écoute.' : 'Écoutez le document. Vous pouvez répondre pendant l’écoute.'}
             </p>
           )}
 
