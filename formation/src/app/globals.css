@@ -36,6 +36,15 @@
 
 html { scroll-behavior: smooth; }
 
+/*
+ * The page itself never scrolls sideways: rows that are wider than a phone (section tabs,
+ * month parts, tables) scroll inside their own frame. iOS Safari otherwise lets the whole
+ * page pan to the right as soon as one of them reaches past the edge.
+ * `clip` keeps position: sticky working; older browsers fall back to `hidden` on body.
+ */
+html, body { overflow-x: clip; }
+@supports not (overflow: clip) { body { overflow-x: hidden; } }
+
 body {
   background: var(--paper);
   color: var(--ink);
