@@ -31,7 +31,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
 
   return (
     <Shell member={member}>
-      <Link href={`/admin/?mois=${month}`} className="no-print text-sm text-ocean underline underline-offset-2">← Tableau de bord</Link>
+      <Link href={`/admin/?mois=${month}`} className="no-print link-back">← Tableau de bord</Link>
       <div className="mb-5 mt-2 flex flex-wrap items-center justify-between gap-3">
         <div><h1 className="text-2xl font-semibold tracking-tight text-night">TABLEAU DE BORD DE SUIVI DE CAISSE</h1>
           <p className="text-sm text-slate">Émetteur : <strong className="text-ink">{emp.full_name}</strong> · {monthLabel(month)}</p></div>
@@ -48,9 +48,9 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       </div>
       <div className="mt-6"><LedgerList rows={rows} mode="owner" alerts={alerts} /></div>
       <div className="no-print mt-8 grid gap-8 lg:grid-cols-2">
-        <section><h2 className="mb-3 font-semibold">Dépenses par catégorie <span className="font-normal text-slate">· hors dépôts</span></h2>
+        <section className="min-w-0"><h2 className="mb-3 font-semibold">Dépenses par catégorie <span className="font-normal text-slate">· hors dépôts</span></h2>
           <div className="rounded-lg border border-rule bg-surface p-4"><CategoryBars data={cats} total={cats.reduce((a, c) => a + c.total, 0) || 1} /></div></section>
-        <section><h2 className="mb-3 font-semibold">Ajouter une ligne à sa place</h2>
+        <section className="min-w-0"><h2 className="mb-3 font-semibold">Ajouter une ligne à sa place</h2>
           <EntryForm employeeId={id} /></section>
       </div>
     </Shell>

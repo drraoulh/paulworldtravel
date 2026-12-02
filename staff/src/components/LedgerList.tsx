@@ -44,13 +44,13 @@ export default function LedgerList({ rows, mode, alerts }: { rows: Row[]; mode: 
                 </ul>
               )}
               {mode === 'employee' && editable && (
-                <div className="no-print mt-2 flex items-center gap-3 text-sm">
-                  <Link href={`/entree/${r.id}/`} className="text-ocean underline underline-offset-2">Corriger</Link>
-                  <form action={deleteEntry}><input type="hidden" name="id" value={r.id} /><ConfirmButton message="Supprimer cette ligne ?" className="text-bad underline underline-offset-2">Supprimer</ConfirmButton></form>
+                <div className="no-print mt-2 flex items-center gap-2">
+                  <Link href={`/entree/${r.id}/`} className="btn btn-quiet btn-sm">Corriger</Link>
+                  <form action={deleteEntry}><input type="hidden" name="id" value={r.id} /><ConfirmButton message="Supprimer cette ligne ?" className="btn btn-quiet btn-sm btn-danger">Supprimer</ConfirmButton></form>
                 </div>
               )}
               {mode === 'owner' && (
-                <div className="no-print mt-2 flex flex-wrap items-center gap-2">
+                <div className="no-print mt-3 flex flex-wrap items-center gap-2">
                   {r.status !== 'verified' && (
                     <form action={setStatus}><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="verified" /><button className="btn btn-sm">Valider</button></form>
                   )}
@@ -59,14 +59,14 @@ export default function LedgerList({ rows, mode, alerts }: { rows: Row[]; mode: 
                   )}
                   <details className="group">
                     <summary className="btn btn-quiet btn-sm cursor-pointer list-none">{r.status === 'flagged' ? 'Modifier le signalement' : 'Signaler'}</summary>
-                    <form action={setStatus} className="mt-2 flex flex-wrap gap-2">
+                    <form action={setStatus} className="mt-2 flex w-[calc(100vw-4rem)] max-w-sm flex-wrap gap-2">
                       <input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="flagged" />
-                      <input name="note" required maxLength={500} defaultValue={r.boss_note ?? ''} placeholder="Question pour l’employé" className="field !min-h-9 w-64 !py-1.5 text-sm" />
+                      <input name="note" required maxLength={500} defaultValue={r.boss_note ?? ''} placeholder="Question pour l’employé" className="field !min-h-10 w-full !py-1.5 text-sm sm:w-64" />
                       <button className="btn btn-sm">Signaler</button>
                     </form>
                   </details>
-                  <Link href={`/entree/${r.id}/`} className="text-sm text-ocean underline underline-offset-2">Corriger</Link>
-                  <form action={deleteEntry} className="ml-auto"><input type="hidden" name="id" value={r.id} /><ConfirmButton message="Supprimer cette ligne ?" className="btn btn-quiet btn-sm btn-danger">Supprimer</ConfirmButton></form>
+                  <Link href={`/entree/${r.id}/`} className="btn btn-quiet btn-sm">Corriger</Link>
+                  <form action={deleteEntry}><input type="hidden" name="id" value={r.id} /><ConfirmButton message="Supprimer cette ligne ?" className="btn btn-quiet btn-sm btn-danger">Supprimer</ConfirmButton></form>
                 </div>
               )}
             </li>

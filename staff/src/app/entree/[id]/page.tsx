@@ -17,7 +17,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const back = member.role === 'owner' ? `/admin/employes/${e.employee_id}/?mois=${e.entry_date.slice(0, 7)}` : `/?mois=${e.entry_date.slice(0, 7)}`;
   return (
     <Shell member={member}>
-      <Link href={back} className="text-sm text-ocean underline underline-offset-2">← Retour au cahier</Link>
+      <Link href={back} className="link-back">← Retour au cahier</Link>
       <h1 className="mb-4 mt-2 text-2xl font-semibold tracking-tight text-night">Corriger une ligne</h1>
       <div className="max-w-md">
         <EntryForm initial={{ id: e.id, date: e.entry_date, label: e.label, kind: e.amount_in > 0 ? 'in' : 'out', amount: e.amount_in || e.amount_out, category: e.category }} />

@@ -6,7 +6,7 @@ import PrintButton from './PrintButton';
 export default function ReportBar({ back, base, month, extra }: { back: string; base: string; month: string; extra?: string }) {
   return (
     <div className="no-print mx-auto mb-4 flex max-w-4xl flex-wrap items-center gap-3 px-4 pt-4">
-      <Link href={back} className="text-sm text-ocean underline underline-offset-2">← Retour</Link>
+      <Link href={back} className="link-back">← Retour</Link>
       <div className="mx-auto"><MonthNav base={base} month={month} extra={extra} /></div>
       <PrintButton label="Imprimer / Enregistrer en PDF" />
     </div>

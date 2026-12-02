@@ -60,7 +60,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
         {staff.length === 0 ? (
           <p className="rounded-lg border border-dashed border-rule bg-surface p-6 text-slate">Aucun employé pour l’instant. <Link className="text-ocean underline" href="/admin/equipe/">Créer un compte</Link>.</p>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-rule bg-surface">
+          <>
+          <div className="hidden overflow-x-auto rounded-lg border border-rule bg-surface md:block">
             <table className="w-full min-w-[40rem] text-sm">
               <thead className="border-b border-rule bg-paper text-left text-xs text-slate">
                 <tr><th className="px-4 py-2 font-medium">Employé</th><th className="px-3 py-2 text-right font-medium">Début</th><th className="px-3 py-2 text-right font-medium">Entrées</th><th className="px-3 py-2 text-right font-medium">Sorties</th><th className="px-3 py-2 text-right font-medium">Solde</th><th className="px-4 py-2 text-right font-medium">À vérifier</th></tr>
@@ -79,6 +80,27 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
               </tbody>
             </table>
           </div>
+
+          <ul className="space-y-3 md:hidden">
+            {perEmployee.map(({ m, s, t }) => (
+              <li key={m.user_id}>
+                <Link href={`/admin/employes/${m.user_id}/?mois=${month}`} className="block rounded-lg border border-rule bg-surface p-4 active:bg-paper">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="font-semibold text-ocean">{m.full_name}{!m.active && <span className="ml-2 text-xs font-normal text-slate">(désactivé)</span>}</p>
+                    {(s?.pending ?? 0) + (s?.flagged ?? 0) > 0 && <span className="shrink-0 rounded-full bg-warn-bg px-2 py-0.5 text-xs font-medium text-warn">{(s?.pending ?? 0) + (s?.flagged ?? 0)} à vérifier</span>}
+                  </div>
+                  <p className="mt-2 text-xs text-slate">Solde en caisse</p>
+                  <p className={`num text-xl font-semibold ${t.closing < 0 ? 'text-bad' : ''}`}>{fmtF(t.closing)}</p>
+                  <dl className="mt-2 grid grid-cols-3 gap-2 text-xs">
+                    <div><dt className="text-slate">Début</dt><dd className="num whitespace-nowrap font-medium">{fmtF(t.opening)}</dd></div>
+                    <div><dt className="text-slate">Entrées</dt><dd className="num whitespace-nowrap font-medium text-ok">{fmtF(t.in)}</dd></div>
+                    <div><dt className="text-slate">Sorties</dt><dd className="num whitespace-nowrap font-medium text-bad">{fmtF(t.out)}</dd></div>
+                  </dl>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          </>
         )}
       </section>
 
@@ -92,9 +114,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       )}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <section aria-labelledby="cat"><h2 id="cat" className="mb-3 font-semibold">Où part l’argent <span className="font-normal text-slate">· hors dépôts</span></h2>
+        <section aria-labelledby="cat" className="min-w-0"><h2 id="cat" className="mb-3 font-semibold">Où part l’argent <span className="font-normal text-slate">· hors dépôts</span></h2>
           <div className="rounded-lg border border-rule bg-surface p-4"><CategoryBars data={cats} total={catTotal} /></div></section>
-        <section aria-labelledby="ser"><h2 id="ser" className="mb-3 font-semibold">Six derniers mois <span className="font-normal text-slate">· <span className="text-ok">entrées</span> / <span className="text-bad">sorties</span></span></h2>
+        <section aria-labelledby="ser" className="min-w-0"><h2 id="ser" className="mb-3 font-semibold">Six derniers mois <span className="font-normal text-slate">· <span className="text-ok">entrées</span> / <span className="text-bad">sorties</span></span></h2>
           <div className="rounded-lg border border-rule bg-surface p-4"><MonthlyChart series={series} current={month} /></div></section>
       </div>
     </Shell>
