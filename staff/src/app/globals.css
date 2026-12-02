@@ -51,3 +51,13 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-sans
   body { background: #fff; }
   .print-card { border: none !important; box-shadow: none !important; }
 }
+
+/* Relevé de caisse : une page A4, en-tête du tableau répété, lignes jamais coupées. */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #fff !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .report-table thead { display: table-header-group; }
+  .report-table tfoot { display: table-row-group; }
+  .report-table tr { break-inside: avoid; }
+}
