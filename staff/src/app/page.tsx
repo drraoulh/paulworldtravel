@@ -8,7 +8,7 @@ import MonthNav from '@/components/MonthNav';
 import Summary from '@/components/Summary';
 import EntryForm from '@/components/EntryForm';
 import LedgerList from '@/components/LedgerList';
-import PrintButton from '@/components/PrintButton';
+import Link from 'next/link';
 
 export const metadata = { title: 'Ma caisse' };
 
@@ -36,7 +36,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ m
       {pending > 0 && <p role="status" className="mt-3 rounded-lg bg-bad-bg px-3 py-2 text-sm font-medium text-bad">{pending} ligne{pending > 1 ? 's' : ''} signalée{pending > 1 ? 's' : ''} par la direction : voir les messages ci-dessous.</p>}
       <div className="mt-6 grid gap-6 lg:grid-cols-[22rem_1fr] print:block">
         <section aria-labelledby="add" className="no-print"><h2 id="add" className="mb-2 font-semibold">Nouvelle ligne</h2><EntryForm /></section>
-        <section aria-labelledby="book"><div className="mb-2 flex items-center justify-between gap-3"><h2 id="book" className="font-semibold">Cahier du mois <span className="font-normal text-slate">· {rows.length} ligne{rows.length > 1 ? 's' : ''}</span></h2><span className="no-print"><PrintButton label="Enregistrer en PDF" /></span></div>
+        <section aria-labelledby="book"><div className="mb-2 flex items-center justify-between gap-3"><h2 id="book" className="font-semibold">Cahier du mois <span className="font-normal text-slate">· {rows.length} ligne{rows.length > 1 ? 's' : ''}</span></h2><Link href={`/releve/?mois=${month}`} className="no-print btn btn-quiet btn-sm">Relevé PDF</Link></div>
           <LedgerList rows={[...rows].reverse()} mode="employee" alerts={mine} />
           <p className="mt-2 text-xs text-slate">Vous pouvez corriger ou supprimer une ligne tant que la direction ne l’a pas vérifiée ; toute modification est enregistrée. Une ligne signalée repasse « à vérifier » dès que vous la corrigez.</p>
         </section>

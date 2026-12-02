@@ -11,7 +11,6 @@ import Summary from '@/components/Summary';
 import LedgerList from '@/components/LedgerList';
 import EntryForm from '@/components/EntryForm';
 import { CategoryBars } from '@/components/Bars';
-import PrintButton from '@/components/PrintButton';
 
 export const metadata = { title: 'Caisse d’un employé' };
 
@@ -45,7 +44,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
             <button className="btn">Valider les {pending} ligne{pending > 1 ? 's' : ''} à vérifier</button></form>
         )}
         <a href={`/admin/export/?mois=${month}&employe=${id}`} className="btn btn-quiet">Exporter (Excel)</a>
-        <PrintButton />
+        <Link href={`/admin/employes/${id}/releve/?mois=${month}`} className="btn btn-quiet">Relevé PDF</Link>
       </div>
       <div className="mt-6"><LedgerList rows={rows} mode="owner" alerts={alerts} /></div>
       <div className="no-print mt-8 grid gap-8 lg:grid-cols-2">
