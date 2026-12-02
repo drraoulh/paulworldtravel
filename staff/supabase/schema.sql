@@ -83,9 +83,19 @@ begin
     new.created_at := old.created_at;
     new.source := old.source;
     if not staff_is_owner() then
-      -- un employé ne peut ni valider, ni commenter, ni changer le statut
-      new.status := old.status;
-      new.boss_note := old.boss_note;
+      -- un employé ne peut ni valider, ni commenter ; la date reste dans la période autorisée
+      if new.entry_date is distinct from old.entry_date
+         and (new.entry_date > current_date + 1 or new.entry_date < current_date - 45) then
+        raise exception 'Date hors de la période autorisée';
+      end if;
+      -- corriger une ligne signalée la remet « à vérifier » (la question est conservée dans le journal)
+      if old.status = 'flagged' then
+        new.status := 'pending';
+        new.boss_note := null;
+      else
+        new.status := old.status;
+        new.boss_note := old.boss_note;
+      end if;
       new.verified_by := old.verified_by;
       new.verified_at := old.verified_at;
     else
@@ -174,18 +184,16 @@ create policy staff_entries_insert on public.staff_entries for insert to authent
         and entry_date <= current_date + 1 and entry_date >= current_date - 45)
   );
 
--- Un employé corrige ou supprime ses propres lignes dans les 24 heures qui suivent la saisie.
+-- Un employé corrige ou supprime ses lignes tant que la direction ne les a pas vérifiées.
+-- Tout reste tracé dans staff_audit.
 drop policy if exists staff_entries_update on public.staff_entries;
 create policy staff_entries_update on public.staff_entries for update to authenticated
-  using (staff_is_owner() or (employee_id = auth.uid() and staff_is_active() and source = 'app'
-         and status = 'pending' and created_at > now() - interval '24 hours'))
-  with check (staff_is_owner() or (employee_id = auth.uid() and status = 'pending'
-         and entry_date <= current_date + 1 and entry_date >= current_date - 45));
+  using (staff_is_owner() or (employee_id = auth.uid() and staff_is_active() and status in ('pending', 'flagged')))
+  with check (staff_is_owner() or (employee_id = auth.uid() and status = 'pending'));
 
 drop policy if exists staff_entries_delete on public.staff_entries;
 create policy staff_entries_delete on public.staff_entries for delete to authenticated
-  using (staff_is_owner() or (employee_id = auth.uid() and staff_is_active() and source = 'app'
-         and status = 'pending' and created_at > now() - interval '24 hours'));
+  using (staff_is_owner() or (employee_id = auth.uid() and staff_is_active() and status in ('pending', 'flagged')));
 
 drop policy if exists staff_audit_read on public.staff_audit;
 create policy staff_audit_read on public.staff_audit for select to authenticated

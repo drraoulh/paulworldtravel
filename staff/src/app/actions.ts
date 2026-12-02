@@ -78,7 +78,7 @@ export async function updateEntry(_: FormState, form: FormData): Promise<FormSta
   const parsed = readEntry(form);
   if ('error' in parsed) return { error: parsed.error };
   const { data, error } = await supabase.from('staff_entries').update(parsed.row).eq('id', id).select('employee_id').maybeSingle();
-  if (error || !data) return { error: 'Modification refusée : une ligne ne peut être corrigée que dans les 24 h suivant sa saisie, tant qu’elle n’est pas vérifiée.' };
+  if (error || !data) return { error: 'Modification refusée : cette ligne a déjà été vérifiée par la direction. Demandez-lui de la corriger.' };
   revalidatePath('/', 'layout');
   redirect(member.role === 'owner' ? `/admin/employes/${data.employee_id}/?mois=${parsed.row.entry_date.slice(0, 7)}` : `/?mois=${parsed.row.entry_date.slice(0, 7)}`);
 }

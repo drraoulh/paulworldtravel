@@ -4,11 +4,12 @@ import { categoryById } from '@/lib/categories';
 import { fmt, fmtDate, type Row } from '@/lib/ledger';
 import type { Alert } from '@/lib/alerts';
 import StatusPill from './StatusPill';
+import ConfirmButton from './ConfirmButton';
 
 const ALERT_CLS = { high: 'text-bad', medium: 'text-warn', low: 'text-slate' } as const;
 
 /** Une ligne = une opération du cahier de caisse (date, libellé, entrée, sortie, solde). */
-export default function LedgerList({ rows, mode, alerts, now = Date.now() }: { rows: Row[]; mode: 'employee' | 'owner'; alerts?: Map<string, Alert[]>; now?: number }) {
+export default function LedgerList({ rows, mode, alerts }: { rows: Row[]; mode: 'employee' | 'owner'; alerts?: Map<string, Alert[]> }) {
   if (!rows.length) return <p className="rounded-lg border border-dashed border-rule bg-surface p-6 text-center text-slate">Aucune ligne ce mois-ci.</p>;
   return (
     <div className="print-card overflow-hidden rounded-lg border border-rule bg-surface">
@@ -17,7 +18,7 @@ export default function LedgerList({ rows, mode, alerts, now = Date.now() }: { r
       </div>
       <ul className="divide-y divide-rule">
         {rows.map((r) => {
-          const editable = r.status === 'pending' && now - Date.parse(r.created_at) < 24 * 3600_000;
+          const editable = r.status !== 'verified';
           const al = alerts?.get(r.id) ?? [];
           return (
             <li key={r.id} className="px-4 py-3">
@@ -45,7 +46,7 @@ export default function LedgerList({ rows, mode, alerts, now = Date.now() }: { r
               {mode === 'employee' && editable && (
                 <div className="no-print mt-2 flex items-center gap-3 text-sm">
                   <Link href={`/entree/${r.id}/`} className="text-ocean underline underline-offset-2">Corriger</Link>
-                  <form action={deleteEntry}><input type="hidden" name="id" value={r.id} /><button className="text-bad underline underline-offset-2">Supprimer</button></form>
+                  <form action={deleteEntry}><input type="hidden" name="id" value={r.id} /><ConfirmButton message="Supprimer cette ligne ?" className="text-bad underline underline-offset-2">Supprimer</ConfirmButton></form>
                 </div>
               )}
               {mode === 'owner' && (
@@ -65,7 +66,7 @@ export default function LedgerList({ rows, mode, alerts, now = Date.now() }: { r
                     </form>
                   </details>
                   <Link href={`/entree/${r.id}/`} className="text-sm text-ocean underline underline-offset-2">Corriger</Link>
-                  <form action={deleteEntry} className="ml-auto"><input type="hidden" name="id" value={r.id} /><button className="btn btn-quiet btn-sm btn-danger">Supprimer</button></form>
+                  <form action={deleteEntry} className="ml-auto"><input type="hidden" name="id" value={r.id} /><ConfirmButton message="Supprimer cette ligne ?" className="btn btn-quiet btn-sm btn-danger">Supprimer</ConfirmButton></form>
                 </div>
               )}
             </li>

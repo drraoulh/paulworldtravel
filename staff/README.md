@@ -2,7 +2,7 @@
 
 Back-office de caisse, prévu sur `staff.paulworldtravel.com`. Application indépendante (comme `formation/`) : Next.js + Supabase.
 
-- **Employé** : ouvre « Ma caisse », saisit chaque entrée / sortie (montant, libellé, date). Le solde, le report du mois précédent et les totaux se calculent seuls. Il ne voit que sa caisse, peut corriger ou supprimer une ligne pendant 24 h, jamais après vérification.
+- **Employé** : ouvre « Ma caisse », saisit chaque entrée / sortie (montant, libellé, date). Le solde, le report du mois précédent et les totaux se calculent seuls. Il ne voit que sa caisse, peut corriger ou supprimer ses lignes tant que la direction ne les a pas vérifiées (tout est journalisé) et enregistrer son mois en PDF.
 - **Direction** : tableau de bord de toutes les caisses (début, entrées, sorties, solde par employé), dépenses séparées des dépôts/versements, répartition par catégorie, six derniers mois, « à regarder en premier » (caisse négative, gros montants ≥ 1 000 000 F, doublons, centimes, dates futures). Valide ligne par ligne ou tout le mois, signale avec une question, corrige, exporte en Excel (CSV), imprime le relevé au format « TABLEAU DE BORD DE SUIVI DE CAISSE ».
 - **Journal** : chaque ajout, modification ou suppression est conservé dans `staff_audit` (lisible par la direction seulement).
 
