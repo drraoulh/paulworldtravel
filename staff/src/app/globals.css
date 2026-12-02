@@ -43,7 +43,8 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-sans
 .btn:hover { background: #0f44a8; }
 .btn-quiet { background: transparent; color: var(--night); border-color: var(--rule); }
 .btn-quiet:hover { background: #eaf0f9; }
-.btn-sm { min-height: 2.25rem; padding: 0 .75rem; font-size: .875rem; }
+.btn-sm { min-height: 2.5rem; padding: 0 .85rem; font-size: .875rem; }
+.link-back { display: inline-flex; align-items: center; min-height: 2.5rem; color: var(--ocean); text-decoration: underline; text-underline-offset: 2px; font-size: .875rem; }
 .btn-danger { color: var(--bad); }
 
 @media print {

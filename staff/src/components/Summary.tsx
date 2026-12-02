@@ -11,9 +11,9 @@ export default function Summary({ t, extra }: { t: Totals; extra?: React.ReactNo
     <div>
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-rule bg-rule md:grid-cols-4">
         {cells.map((c) => (
-          <div key={c.label} className="bg-surface px-4 py-3">
+          <div key={c.label} className="bg-surface px-3 py-3 sm:px-4">
             <dt className="text-xs text-slate">{c.label}</dt>
-            <dd className={`num mt-0.5 text-xl font-semibold ${c.tone}`}>{fmtF(c.value)}</dd>
+            <dd className={`num mt-0.5 whitespace-nowrap text-[17px] font-semibold sm:text-xl ${c.tone}`}>{fmtF(c.value)}</dd>
           </div>
         ))}
       </dl>
