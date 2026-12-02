@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --night: #0a2a5e;
+  --ocean: #1452c8;
+  --paper: #f5f8fc;
+  --surface: #ffffff;
+  --ink: #0e1726;
+  --slate: #4a5872;
+  --rule: #dbe3ee;
+  --ok: #17703f;
+  --ok-bg: #e4f4ea;
+  --warn: #8a5a00;
+  --warn-bg: #fdf1d3;
+  --bad: #b3261e;
+  --bad-bg: #fbe5e3;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-ocean: var(--ocean);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-rule: var(--rule);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body { overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.num { font-variant-numeric: tabular-nums; }
+
+.field { width: 100%; border: 1px solid var(--rule); background: var(--surface); border-radius: 0.5rem; padding: 0.625rem 0.75rem; min-height: 2.75rem; font-size: 1rem; }
+.field:focus-visible, .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--ocean); outline-offset: 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: .5rem; font-weight: 600; background: var(--ocean); color: #fff; cursor: pointer; border: 1px solid transparent; }
+.btn:hover { background: #0f44a8; }
+.btn-quiet { background: transparent; color: var(--night); border-color: var(--rule); }
+.btn-quiet:hover { background: #eaf0f9; }
+.btn-sm { min-height: 2.25rem; padding: 0 .75rem; font-size: .875rem; }
+.btn-danger { color: var(--bad); }
+
+@media print {
+  header, .no-print, nav { display: none !important; }
+  body { background: #fff; }
+  .print-card { border: none !important; box-shadow: none !important; }
+}
