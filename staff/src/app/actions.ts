@@ -7,6 +7,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { requireOwner, requireStaff } from '@/lib/auth';
 import { CATEGORIES } from '@/lib/categories';
 import { isMonth, parseAmount, today } from '@/lib/ledger';
+import { loginEmail, loginSlug } from '@/lib/login';
 
 export type FormState = { error?: string; ok?: string } | undefined;
 
@@ -16,12 +17,14 @@ const CATEGORY_IDS = new Set(CATEGORIES.map((c) => c.id));
 // --- connexion ----------------------------------------------------------------------------
 
 export async function signIn(_: FormState, form: FormData): Promise<FormState> {
-  const email = str(form, 'email').toLowerCase();
+  const name = str(form, 'login_name');
+  if (!name || !loginSlug(name)) return { error: 'Choisissez votre nom.' };
+  const email = loginEmail(name);
   const password = String(form.get('password') ?? '');
-  if (!email || !password) return { error: 'Saisissez votre email et votre mot de passe.' };
+  if (!password) return { error: 'Saisissez votre mot de passe.' };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: 'Email ou mot de passe incorrect.' };
+  if (error) return { error: 'Nom ou mot de passe incorrect.' };
   const { data: { user } } = await supabase.auth.getUser();
   const { data: member } = await supabase.from('staff_members').select('role, active').eq('user_id', user?.id ?? '').maybeSingle();
   if (!member || !member.active) {
@@ -118,23 +121,23 @@ export async function verifyMonth(form: FormData) {
 export async function createEmployee(_: FormState, form: FormData): Promise<FormState> {
   await requireOwner();
   const fullName = str(form, 'full_name').replace(/\s+/g, ' ');
-  const email = str(form, 'email').toLowerCase();
+  const loginName = str(form, 'login_name').replace(/\s+/g, ' ');
   const password = String(form.get('password') ?? '');
-  const role = str(form, 'role') === 'owner' ? 'owner' : 'employee';
   if (fullName.length < 2) return { error: 'Saisissez le nom complet.' };
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: 'Email invalide.' };
+  if (loginName.length < 2 || loginName.length > 30 || !loginSlug(loginName)) return { error: 'Choisissez un nom de connexion court (2 à 30 caractères), par exemple le prénom.' };
   if (password.length < 10) return { error: 'Le mot de passe provisoire doit faire au moins 10 caractères.' };
+  const email = loginEmail(loginName);
   const admin = createAdminClient();
   if (!admin) return { error: 'La clé SUPABASE_SECRET_KEY n’est pas configurée sur le serveur.' };
   const { data, error } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name: fullName } });
-  if (error || !data.user) return { error: /already|registered/i.test(error?.message ?? '') ? 'Cet email a déjà un compte.' : 'Création du compte impossible.' };
-  const { error: memberError } = await admin.from('staff_members').insert({ user_id: data.user.id, full_name: fullName, email, role });
+  if (error || !data.user) return { error: /already|registered/i.test(error?.message ?? '') ? 'Ce nom de connexion est déjà pris.' : 'Création du compte impossible.' };
+  const { error: memberError } = await admin.from('staff_members').insert({ user_id: data.user.id, full_name: fullName, email, role: 'employee', login_name: loginName });
   if (memberError) {
     await admin.auth.admin.deleteUser(data.user.id);
-    return { error: 'Création de la fiche impossible : le script supabase/schema.sql a-t-il été exécuté ?' };
+    return { error: 'Création de la fiche impossible (nom déjà utilisé ?).' };
   }
   revalidatePath('/admin/equipe', 'page');
-  return { ok: `Compte créé pour ${fullName}. Transmettez-lui son email et son mot de passe provisoire.` };
+  return { ok: `Compte créé : ${loginName} se connecte en choisissant son nom, avec le mot de passe provisoire.` };
 }
 
 export async function setActive(form: FormData) {

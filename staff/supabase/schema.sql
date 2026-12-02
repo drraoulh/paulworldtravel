@@ -10,8 +10,10 @@ create table if not exists public.staff_members (
   email      text not null,
   role       text not null default 'employee' check (role in ('owner', 'employee')),
   active     boolean not null default true,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  login_name text check (login_name is null or char_length(login_name) between 2 and 30)
 );
+create unique index if not exists staff_members_login_name on public.staff_members (lower(login_name));
 
 create table if not exists public.staff_entries (
   id          uuid primary key default gen_random_uuid(),
@@ -230,9 +232,20 @@ revoke all on function public.staff_month_summary(date), public.staff_monthly_se
 revoke all on function public.staff_month_summary(date), public.staff_monthly_series(date) from anon;
 grant execute on function public.staff_month_summary(date), public.staff_monthly_series(date) to authenticated;
 
+-- Liste publique (avant connexion) des seuls noms de connexion des employés actifs.
+create or replace function public.staff_login_names() returns table (login_name text)
+language sql stable security definer set search_path = public as $$
+  select m.login_name from staff_members m
+  where m.active and m.role = 'employee' and m.login_name is not null
+  order by m.login_name
+$$;
+revoke all on function public.staff_login_names() from public;
+grant execute on function public.staff_login_names() to anon, authenticated;
+
 -- ---------------------------------------------------------------------------------------
 -- Premier compte patron : après avoir créé votre utilisateur (Authentication > Users > Add user),
 -- remplacez l'email puis exécutez :
---   insert into public.staff_members (user_id, full_name, email, role)
---   select id, 'Votre nom', email, 'owner' from auth.users where email = 'votre@email';
+--   insert into public.staff_members (user_id, full_name, email, role, login_name)
+--   select id, 'Direction', email, 'owner', 'ADMIN' from auth.users where email = 'admin@staff.paulworldtravel.com';
+-- (la connexion « Nom » = ADMIN correspond à l'email admin@staff.paulworldtravel.com)
 -- ---------------------------------------------------------------------------------------

@@ -9,19 +9,21 @@ export default function Shell({ member, children }: { member: Member; children: 
     : [{ href: '/', label: 'Ma caisse' }];
   return (
     <div className="min-h-screen">
-      <header className="border-b border-rule bg-night text-white">
+      <header className="border-b border-rule bg-white">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <Link href={owner ? '/admin/' : '/'} className="font-semibold tracking-tight">
-            Paul World Travel <span className="font-normal text-white/70">· Équipe</span>
+          <Link href={owner ? '/admin/' : '/'} className="flex items-center gap-2.5 font-semibold tracking-tight text-night">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/symbole.png" alt="" width={480} height={393} className="h-10 w-auto" />
+            <span>Paul World Travel <span className="font-normal text-slate">· Équipe</span></span>
           </Link>
           <nav className="flex gap-1 text-sm">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded px-2.5 py-1.5 text-white/85 hover:bg-white/10 hover:text-white">{l.label}</Link>
+              <Link key={l.href} href={l.href} className="rounded px-2.5 py-1.5 text-slate hover:bg-paper hover:text-night">{l.label}</Link>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-3 text-sm">
-            <span className="text-white/80">{member.full_name}</span>
-            <form action={signOut}><button className="rounded border border-white/30 px-2.5 py-1.5 hover:bg-white/10">Se déconnecter</button></form>
+            <span className="text-slate">{member.full_name}</span>
+            <form action={signOut}><button className="rounded border border-rule px-2.5 py-1.5 text-night hover:bg-paper">Se déconnecter</button></form>
           </div>
         </div>
       </header>

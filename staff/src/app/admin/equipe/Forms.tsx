@@ -10,10 +10,8 @@ export function CreateEmployeeForm() {
   return (
     <form ref={ref} action={action} className="space-y-3 rounded-lg border border-rule bg-surface p-4">
       <label className="block"><span className="mb-1 block text-sm font-medium">Nom complet</span><input name="full_name" required className="field" placeholder="Guilaine Irma Mbegham" /></label>
-      <label className="block"><span className="mb-1 block text-sm font-medium">Email de connexion</span><input name="email" type="email" required className="field" autoComplete="off" /></label>
+      <label className="block"><span className="mb-1 block text-sm font-medium">Nom de connexion</span><input name="login_name" required minLength={2} maxLength={30} className="field" autoComplete="off" placeholder="Irma" /><span className="mt-1 block text-xs text-slate">Affiché sur l’écran de connexion : un prénom court suffit.</span></label>
       <label className="block"><span className="mb-1 block text-sm font-medium">Mot de passe provisoire</span><input name="password" type="text" required minLength={10} className="field" autoComplete="off" placeholder="10 caractères minimum" /></label>
-      <label className="block"><span className="mb-1 block text-sm font-medium">Rôle</span>
-        <select name="role" className="field" defaultValue="employee"><option value="employee">Employé (sa caisse seulement)</option><option value="owner">Direction (voit tout)</option></select></label>
       <button disabled={pending} className="btn w-full">{pending ? 'Création…' : 'Créer le compte'}</button>
       {state?.error && <p role="alert" className="text-sm font-medium text-bad">{state.error}</p>}
       {state?.ok && <p role="status" className="text-sm font-medium text-ok">{state.ok}</p>}

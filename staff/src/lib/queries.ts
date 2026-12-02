@@ -25,6 +25,6 @@ export async function loadSeries(supabase: SupabaseClient, fromMonth: string) {
 }
 
 export async function loadMembers(supabase: SupabaseClient) {
-  const { data } = await supabase.from('staff_members').select('user_id, full_name, email, role, active').order('full_name');
-  return (data ?? []) as { user_id: string; full_name: string; email: string; role: 'owner' | 'employee'; active: boolean }[];
+  const { data } = await supabase.from('staff_members').select('user_id, full_name, email, role, active, login_name').order('full_name');
+  return (data ?? []) as { user_id: string; full_name: string; email: string; role: 'owner' | 'employee'; active: boolean; login_name: string | null }[];
 }
