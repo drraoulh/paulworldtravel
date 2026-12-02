@@ -65,6 +65,8 @@ $$;
 
 revoke all on function public.staff_is_owner() from public;
 revoke all on function public.staff_is_active() from public;
+revoke all on function public.staff_is_owner() from anon;
+revoke all on function public.staff_is_active() from anon;
 grant execute on function public.staff_is_owner() to authenticated;
 grant execute on function public.staff_is_active() to authenticated;
 
@@ -131,6 +133,10 @@ end $$;
 drop trigger if exists staff_entries_audit on public.staff_entries;
 create trigger staff_entries_audit after insert or update or delete on public.staff_entries
   for each row execute function public.staff_entries_audit();
+
+-- Les fonctions de déclencheur ne doivent pas être appelables depuis l'API.
+revoke all on function public.staff_entries_guard() from public, anon, authenticated;
+revoke all on function public.staff_entries_audit() from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------------------
 -- Droits (RLS)
@@ -213,6 +219,7 @@ language sql stable security invoker set search_path = public as $$
 $$;
 
 revoke all on function public.staff_month_summary(date), public.staff_monthly_series(date) from public;
+revoke all on function public.staff_month_summary(date), public.staff_monthly_series(date) from anon;
 grant execute on function public.staff_month_summary(date), public.staff_monthly_series(date) to authenticated;
 
 -- ---------------------------------------------------------------------------------------
