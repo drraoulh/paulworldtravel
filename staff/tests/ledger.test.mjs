@@ -88,3 +88,11 @@ test('export CSV : une formule saisie comme libellé est neutralisée', async ()
   assert.equal(csvCell(-730), '-730', 'un solde négatif reste un nombre');
   assert.equal(csvCell('A;B'), '"A;B"');
 });
+
+test('connexion par nom : le nom devient un identifiant technique stable', async () => {
+  const { loginEmail, loginSlug } = await import('../src/lib/login.ts');
+  assert.equal(loginEmail('Irma'), 'irma@staff.paulworldtravel.com');
+  assert.equal(loginEmail('ADMIN'), 'admin@staff.paulworldtravel.com');
+  assert.equal(loginSlug(' Éloïse  Marie '), 'eloise-marie');
+  assert.equal(loginSlug('***'), '');
+});

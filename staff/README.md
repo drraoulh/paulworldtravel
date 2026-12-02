@@ -9,14 +9,14 @@ Back-office de caisse, prévu sur `staff.paulworldtravel.com`. Application indé
 ## Mise en place
 
 1. **Base** : Supabase > SQL Editor : coller `supabase/schema.sql`, Run. Les tables sont préfixées `staff_` : le projet de Formation peut être réutilisé, mais un projet Supabase séparé est préférable pour des données financières.
-2. **Premier compte direction** : Authentication > Users > Add user (email + mot de passe, « Auto confirm »), puis dans le SQL Editor :
+2. **Compte direction** : créer l'utilisateur `admin@staff.paulworldtravel.com` (Authentication > Users > Add user, « Auto confirm »), puis dans le SQL Editor :
    ```sql
-   insert into public.staff_members (user_id, full_name, email, role)
-   select id, 'Votre nom', email, 'owner' from auth.users where email = 'votre@email';
+   insert into public.staff_members (user_id, full_name, email, role, login_name)
+   select id, 'Direction', email, 'owner', 'ADMIN' from auth.users where email = 'admin@staff.paulworldtravel.com';
    ```
 3. **Vercel** : nouveau projet depuis ce dépôt, **Root Directory = `staff`**. Variables : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SECRET_KEY` (serveur uniquement, sert à créer les comptes). Domaine : `staff.paulworldtravel.com`.
 4. **DNS (LWS)** : CNAME `staff` → valeur indiquée par Vercel (en général `cname.vercel-dns.com`).
-5. **Employés** : connectez-vous, page **Équipe** > Nouveau compte (email + mot de passe provisoire de 10 caractères minimum).
+5. **Employés** : page **Équipe** > Nouveau compte (nom complet, nom de connexion court comme « Irma », mot de passe provisoire de 10 caractères minimum). Sur l'écran de connexion, chaque employé touche son nom puis saisit son mot de passe ; la direction passe par « Accès direction » (nom `ADMIN`). Le nom de connexion `Irma` correspond à l'identifiant technique `irma@staff.paulworldtravel.com`, aucun email n'y est envoyé.
 
 Sans compte `staff_members`, un utilisateur Supabase (par ex. un candidat de Formation) ne voit rien.
 
@@ -38,3 +38,7 @@ NEXT_PUBLIC_SUPABASE_URL=https://x.invalid NEXT_PUBLIC_SUPABASE_ANON_KEY=x npm r
 ```
 
 `supabase/schema.sql` a été exécuté sur un Postgres de test avec l'import réel : lecture isolée par employé, refus d'écriture sur la caisse d'autrui, de dates trop anciennes, d'auto-validation, verrouillage après vérification, journal, compte désactivé.
+
+## Builds Vercel
+
+Le dépôt contient trois applications (site principal, `formation/`, `staff/`), chacune dans son projet Vercel. Chaque projet a une « étape de build ignorée » : il ne construit que si ses propres fichiers ont changé. Le projet `staff` ne construit en outre que sur `main` (pas sur les branches). Avec le même principe, `netlify.toml` peut recevoir `ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':!formation' ':!staff' ':!docs'"` pour que Netlify (site principal) ignore aussi les changements de `staff/` et `formation/`.

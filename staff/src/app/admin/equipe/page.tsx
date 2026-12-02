@@ -23,7 +23,7 @@ export default async function Page() {
                   <div className="min-w-0">
                     <p className="font-medium">{m.full_name} {m.role === 'owner' && <span className="ml-1 rounded-full bg-paper px-2 py-0.5 text-xs text-night">Direction</span>}
                       {!m.active && <span className="ml-1 rounded-full bg-bad-bg px-2 py-0.5 text-xs text-bad">Désactivé</span>}</p>
-                    <p className="break-all text-sm text-slate">{m.email}</p>
+                    <p className="break-all text-sm text-slate">Connexion : <strong className="font-semibold text-ink">{m.login_name ?? m.email}</strong></p>
                   </div>
                   {m.user_id !== member.user_id && (
                     <form action={setActive} className="ml-auto">
