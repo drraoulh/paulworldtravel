@@ -2,7 +2,7 @@ import { emailSignature } from '@/content/contact';
 
 // Shared look of the emails the platform sends through Brevo.
 
-export const SITE = 'https://formation.paulworldtravel.com';
+export const SITE = 'https://tcfcanada.paulworldtravel.com';
 const LOGO = 'https://www.paulworldtravel.com/brand/symbole-nav.png';
 
 /** Link to /auth/confirm, which checks the one-time token and opens the session. */

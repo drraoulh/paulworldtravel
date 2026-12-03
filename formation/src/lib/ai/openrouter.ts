@@ -27,7 +27,7 @@ export async function chat(model: string, messages: ChatMessage[], opts: { json?
     headers: {
       authorization: `Bearer ${key}`,
       'content-type': 'application/json',
-      ...(!direct ? { 'HTTP-Referer': 'https://formation.paulworldtravel.com', 'X-Title': 'Paul World Travel Formation' } : {}),
+      ...(!direct ? { 'HTTP-Referer': 'https://tcfcanada.paulworldtravel.com', 'X-Title': 'Paul World Travel Formation' } : {}),
     },
     body: JSON.stringify({
       model,

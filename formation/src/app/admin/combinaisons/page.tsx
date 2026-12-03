@@ -93,7 +93,7 @@ export default async function AdminCombinaisons() {
 
           <section>
             <h2 className="heading text-2xl text-night">Sujets rapportés à traiter ({reports.length})</h2>
-            {reports.length === 0 && <p className="mt-3 text-slate">Aucun nouveau sujet. Partagez le lien <Link href="/partager-mes-sujets/" className={adminLink}>formation.paulworldtravel.com/partager-mes-sujets</Link> à vos élèves après leur examen.</p>}
+            {reports.length === 0 && <p className="mt-3 text-slate">Aucun nouveau sujet. Partagez le lien <Link href="/partager-mes-sujets/" className={adminLink}>tcfcanada.paulworldtravel.com/partager-mes-sujets</Link> à vos élèves après leur examen.</p>}
             <div className="mt-4 space-y-4">
               {reports.map((r) => (
                 <article key={r.id} className="rounded-2xl bg-white p-6">
