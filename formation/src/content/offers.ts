@@ -163,7 +163,7 @@ const nbsp = (t: string) => t.replace(/\u202f|\u00a0/g, ' ');
  * Example: { name: 'Offre de lancement', percent: 20, until: '2026-12-31' }
  */
 export interface Promo { name: string; percent: number; until: string }
-export const PROMO = null as Promo | null;
+export const PROMO = { name: 'Offre des fêtes', percent: 50, until: '2026-12-31' } as Promo | null;
 
 export const activePromo = (now = new Date()): Promo | null =>
   PROMO && PROMO.percent > 0 && PROMO.percent < 100 && now.getTime() < Date.parse(`${PROMO.until}T23:59:59+01:00`) ? PROMO : null;
