@@ -50,6 +50,8 @@ module.exports = {
   // Old addresses, kept working after the site was reorganised by épreuve.
   async redirects() {
     return [
+      // The site moved to tcfcanada.paulworldtravel.com: the old address sends every page there.
+      { source: '/:path*', has: [{ type: 'host', value: 'formation.paulworldtravel.com' }], destination: 'https://tcfcanada.paulworldtravel.com/:path*', permanent: true },
       { source: '/cours', destination: '/parcours/', permanent: true },
       { source: '/formules', destination: '/packs/', permanent: true },
       { source: '/entrainement', destination: '/#epreuves', permanent: false },

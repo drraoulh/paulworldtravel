@@ -122,7 +122,7 @@ export async function POST(request: Request) {
           ? `<p>Nous avons bien reçu votre inscription au pack <strong>${escapeHtml(formule.name)}</strong> (${price}, ${packDuration(formule)}).</p>` +
             `<p>Un conseiller vous contacte sous 24 h ouvrées pour le paiement${zone === 'cm' ? ', par Mobile Money ou dans nos bureaux' : ''}. Votre accès est activé dès réception.</p>`
           : `<p>Votre compte gratuit est prêt : test de niveau, leçons de méthode, ${freeSeriesFirst} de chaque compréhension sans accès à l’IA. Un pack payant actif est nécessaire pour les corrections et le tuteur IA.</p>` +
-            `<p>Quand vous le souhaitez, choisissez un pack sur https://formation.paulworldtravel.com/packs/ pour tout débloquer.</p>`) +
+            `<p>Quand vous le souhaitez, choisissez un pack sur https://tcfcanada.paulworldtravel.com/packs/ pour tout débloquer.</p>`) +
         `<p>À très bientôt,<br>Paul World Travel Formation<br>WhatsApp : ${contact.phone}</p></div>`,
       tags: ['formation', 'confirmation-tcf'],
     });

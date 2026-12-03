@@ -1,6 +1,6 @@
 # Paul World Travel Formation
 
-Site de préparation au TCF Canada, prévu sur `formation.paulworldtravel.com`.
+Site de préparation au TCF Canada, prévu sur `tcfcanada.paulworldtravel.com`.
 
 ## Développement
 
@@ -37,8 +37,8 @@ Sans configuration Supabase, les pages publiques restent consultables, mais les 
 
 1. Supabase > SQL Editor > New query : coller `supabase/schema.sql`, puis Run.
 2. Authentication > URL Configuration :
-   - Site URL : `https://formation.paulworldtravel.com`
-   - Redirect URLs : `https://formation.paulworldtravel.com/**` et `https://*.vercel.app/**`
+   - Site URL : `https://tcfcanada.paulworldtravel.com`
+   - Redirect URLs : `https://tcfcanada.paulworldtravel.com/**` et `https://*.vercel.app/**`
 3. Emails d'authentification : envoyés par le site via Brevo (route `/api/auth-email/`, hook Supabase « Send Email » configuré, secret `SEND_EMAIL_HOOK_SECRET` dans Vercel). Ancienne option SMTP, inutile maintenant : Authentication > Emails > SMTP Settings (pour envoyer les emails de confirmation via Brevo) :
    hôte `smtp-relay.brevo.com`, port `587`, identifiant SMTP et clé SMTP fournis par Brevo (SMTP & API > SMTP),
    expéditeur `infos@paulworldtravel.com`, nom `PAULWORLD TRAVEL`.
@@ -50,7 +50,7 @@ Sans configuration Supabase, les pages publiques restent consultables, mais les 
 
 1. Nouveau projet Vercel depuis ce dépôt, **Root Directory = `formation`**.
 2. Variables d'environnement : voir `.env.example` (Brevo + Supabase).
-3. Domaines : ajouter `formation.paulworldtravel.com`.
+3. Domaines : ajouter `tcfcanada.paulworldtravel.com`.
 4. Chez LWS (zone DNS de paulworldtravel.com) : enregistrement **CNAME** `formation` → la valeur indiquée par Vercel (en général `cname.vercel-dns.com`).
 
 ## Vérifications du code
