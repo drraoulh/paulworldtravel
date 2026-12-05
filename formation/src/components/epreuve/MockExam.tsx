@@ -15,6 +15,7 @@ import { nclcFor, nclcLabel } from '@/lib/nclc';
 import { readResults, saveMockResult, type MockResult } from '@/lib/results';
 import { stopSpeaking } from '@/lib/speech';
 import { mockName, pickMock } from '@/lib/mock-name';
+import AccentKeys, { insertAt } from '@/components/simulator/AccentKeys';
 import SeriesRunner from './SeriesRunner';
 
 type Phase = 'intro' | 'co' | 'break-ce' | 'ce' | 'break-ee' | 'ee' | 'break-eo' | 'eo' | 'results';
@@ -35,7 +36,7 @@ function ScoreSoFar({ co, ce, tcf, done }: { co: number; ce: number; tcf: { co: 
         {done.includes('co') && <div><p className="text-blue-100">Compréhension orale</p><p className="display text-5xl text-container">{co}<span className="text-xl text-blue-200"> / 39</span></p><p className="mt-1 text-sm text-blue-100">Score estimé {tcf.co} / 699, {nclcLabel(nclcFor('co', tcf.co))}</p></div>}
         {done.includes('ce') && <div><p className="text-blue-100">Compréhension écrite</p><p className="display text-5xl text-container">{ce}<span className="text-xl text-blue-200"> / 39</span></p><p className="mt-1 text-sm text-blue-100">Score estimé {tcf.ce} / 699, {nclcLabel(nclcFor('ce', tcf.ce))}</p></div>}
       </div>
-      {done.includes('ee') && <p className="mt-4 text-sm text-blue-100">Expression écrite rédigée : vos trois textes seront corrigés dans le bilan final.</p>}
+      {done.includes('ee') && <p className="mt-4 text-sm text-blue-100">Expression écrite rendue : vos trois textes sont en cours de correction, la note s’affiche dans le bilan.</p>}
     </div>
   );
 }
@@ -73,11 +74,37 @@ export default function MockExam({ series }: { series: number[] }) {
   const [done, setDone] = useState<Part[]>([]);
   // Saved after every test, so the score is kept even if the exam stops halfway.
   const saved = useRef<Partial<MockResult>>({});
-  const persist = (next: Partial<MockResult> & { done: Part[] }) => {
-    saved.current = { ...saved.current, ...next };
-    saveMockResult({ serie, co, ce, total: 39, date: startedAt || new Date().toISOString(), tcfCo: tcf.co, tcfCe: tcf.ce, ...saved.current, done: next.done });
-    setDone(next.done);
+  const persist = (next: Partial<MockResult> & { done?: Part[] }) => {
+    const nextDone = next.done ?? (saved.current.done as Part[] | undefined) ?? [];
+    saved.current = { ...saved.current, ...next, done: nextDone };
+    saveMockResult({ serie, co, ce, total: 39, date: startedAt || new Date().toISOString(), tcfCo: tcf.co, tcfCe: tcf.ce, ...saved.current, done: nextDone });
+    setDone(nextDone);
   };
+  // The three texts are corrected as soon as the copy is handed in, while the candidate takes the oral.
+  const [grades, setGrades] = useState<(Feedback | string | null)[]>([null, null, null]);
+  const [grading, setGrading] = useState(false);
+  const correctWriting = async (written: string[], current: (Feedback | string | null)[] = [null, null, null]) => {
+    setGrading(true);
+    const out = [...current];
+    for (let i = 0; i < 3; i++) {
+      if (out[i] && typeof out[i] !== 'string') continue;
+      if (wordCount(written[i]) < 20) { out[i] = 'Texte vide ou trop court (moins de 20 mots) : 0 sur 20, comme à l’examen.'; setGrades([...out]); continue; }
+      try {
+        const res = await fetch('/api/ai/writing/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ taskId: subjects[i].id, text: written[i], examSessionId: sessionId }) });
+        const data = await res.json();
+        out[i] = res.ok ? data.feedback : data.error ?? 'La correction a échoué.';
+      } catch {
+        out[i] = 'La correction a échoué. Vérifiez votre connexion.';
+      }
+      setGrades([...out]);
+    }
+    setGrading(false);
+    // Empty or too short texts count 0, as on the exam; a failed correction leaves the note pending.
+    if (out.every((g) => g && (typeof g !== 'string' || g.startsWith('Texte vide')))) {
+      persist({ ee: Math.round((out.reduce((sum, g) => sum + (g && typeof g !== 'string' ? g.score : 0), 0) / 3) * 10) / 10 });
+    }
+  };
+  const oral = useRef<Record<string, { feedback: Feedback; transcript?: string }>>({});
   const requestId = useRef<string | null>(null);
   const start = async () => {
     if (starting) return;
@@ -204,7 +231,7 @@ export default function MockExam({ series }: { series: number[] }) {
           subjects={subjects}
           texts={texts}
           setTexts={setTexts}
-          onFinish={() => { persist({ done: ['co', 'ce', 'ee'], ee: null }); setPhase('break-eo'); }}
+          onFinish={() => { persist({ done: ['co', 'ce', 'ee'], ee: null }); setPhase('break-eo'); void correctWriting(texts); }}
         />
       )}
 
@@ -213,15 +240,20 @@ export default function MockExam({ series }: { series: number[] }) {
           tasks={content?.speaking ?? []}
           sessionId={sessionId}
           results={oralResults}
-          onResult={(id, result) => setOralResults((previous) => ({ ...previous, [id]: result }))}
+          onResult={(id, result) => {
+            // Saved after each task, so the oral counts even if the exam is not closed properly.
+            oral.current = { ...oral.current, [id]: result };
+            setOralResults(oral.current);
+            persist({ done: ['co', 'ce', 'ee', 'eo'], eo: average(Object.values(oral.current).map((r) => r.feedback.score)) });
+          }}
           onFinish={() => {
-            persist({ done: ['co', 'ce', 'ee', 'eo'], eo: average(Object.values(oralResults).map((r) => r.feedback.score)) });
+            if (Object.keys(oral.current).length) persist({ done: ['co', 'ce', 'ee', 'eo'], eo: average(Object.values(oral.current).map((r) => r.feedback.score)) });
             setPhase('results');
           }}
         />
       )}
 
-      {phase === 'results' && <MockResults sessionId={sessionId} oralResults={oralResults} serie={serie} co={co} ce={ce} tcf={tcf} subjects={subjects} texts={texts} done={done} onWritingScore={(ee) => persist({ done, ee })} />}
+      {phase === 'results' && <MockResults oralResults={oralResults} serie={serie} co={co} ce={ce} tcf={tcf} subjects={subjects} texts={texts} done={done} grades={grades} grading={grading} onRetry={() => void correctWriting(texts, grades)} />}
     </div>
   );
 }
@@ -236,8 +268,10 @@ function MockWriting({ subjects, texts, setTexts, onFinish }: {
   const [deadline] = useState(() => Date.now() + EE_SECONDS * 1000);
   const [left, setLeft] = useState(EE_SECONDS);
   const finished = useRef(false);
+  const area = useRef<HTMLTextAreaElement>(null);
   const t = subjects[tab];
   const words = wordCount(texts[tab]);
+  const insert = (ch: string) => setTexts(texts.map((v, i) => (i === tab ? insertAt(area, v, ch) : v)));
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -268,14 +302,17 @@ function MockWriting({ subjects, texts, setTexts, onFinish }: {
         <label className="mt-6 block">
           <span className="sr-only">Votre texte pour la tâche {tab + 1}</span>
           <textarea
+            ref={area}
             value={texts[tab]}
             onChange={(e) => setTexts(texts.map((v, i) => (i === tab ? e.target.value : v)))}
             rows={12}
             spellCheck={false}
+            autoCorrect="off"
             className="w-full rounded-xl border border-rule p-4 text-lg leading-relaxed text-ink focus:border-ocean focus:outline-none"
           />
         </label>
         <p className={`mt-2 text-sm ${words >= t.minWords && words <= t.maxWords ? 'text-green-700' : 'text-slate'}`}>{words} mots</p>
+        <div className="mt-4"><AccentKeys onInsert={insert} className="grid-cols-7 sm:grid-cols-10" /></div>
         <div className="mt-6 flex flex-wrap gap-3">
           {tab < 2 && <button onClick={() => setTab(tab + 1)} className="rounded-full bg-night px-6 py-3.5 font-bold text-white hover:bg-ocean">Tâche suivante</button>}
           <button
@@ -327,28 +364,11 @@ function MockSpeaking({ tasks, onFinish, sessionId, results, onResult }: { tasks
   );
 }
 
-function MockResults({ sessionId, oralResults, serie, co, ce, tcf, subjects, texts, done, onWritingScore }: { sessionId: string; oralResults: Record<string, { feedback: Feedback }>; serie: number; co: number; ce: number; tcf: { co: number; ce: number }; subjects: WritingTask[]; texts: string[]; done: Part[]; onWritingScore: (ee: number | null) => void }) {
-  const [grades, setGrades] = useState<(Feedback | string | null)[]>([null, null, null]);
-  const [busy, setBusy] = useState(false);
-
-  const correct = async () => {
-    setBusy(true);
-    const out: (Feedback | string | null)[] = [...grades];
-    for (let i = 0; i < 3; i++) {
-      if (out[i] && typeof out[i] !== 'string') continue;
-      if (wordCount(texts[i]) < 20) { out[i] = 'Texte trop court pour être corrigé.'; continue; }
-      try {
-        const res = await fetch('/api/ai/writing/', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ taskId: subjects[i].id, text: texts[i], examSessionId: sessionId }) });
-        const data = await res.json();
-        out[i] = res.ok ? data.feedback : data.error ?? 'La correction a échoué.';
-      } catch {
-        out[i] = 'La correction a échoué.';
-      }
-      setGrades([...out]);
-    }
-    setBusy(false);
-    onWritingScore(average(out.map((g) => (g && typeof g !== 'string' ? g.score : null))));
-  };
+function MockResults({ oralResults, serie, co, ce, tcf, subjects, texts, done, grades, grading, onRetry }: { oralResults: Record<string, { feedback: Feedback }>; serie: number; co: number; ce: number; tcf: { co: number; ce: number }; subjects: WritingTask[]; texts: string[]; done: Part[]; grades: (Feedback | string | null)[]; grading: boolean; onRetry: () => void }) {
+  const failed = grades.some((g) => typeof g === 'string' && !g.startsWith('Texte vide'));
+  const complete = grades.every((g) => g !== null);
+  const eeScore = complete && !failed ? Math.round((grades.reduce((sum, g) => sum + (g && typeof g !== 'string' ? g.score : 0), 0) / 3) * 10) / 10 : null;
+  const eoScore = average(Object.values(oralResults).map((r) => r.feedback.score));
 
   return (
     <div className="space-y-6">
@@ -358,8 +378,8 @@ function MockResults({ sessionId, oralResults, serie, co, ce, tcf, subjects, tex
         <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {done.includes('co') ? <div><p className="text-blue-100">Compréhension orale</p><p className="display text-4xl text-container">{co}<span className="text-xl text-blue-200"> / 39</span></p><p className="mt-1 text-sm text-blue-100">Score estimé {tcf.co} / 699, {nclcLabel(nclcFor('co', tcf.co))}</p></div> : <div><p className="text-blue-100">Compréhension orale</p><p className="mt-2 text-blue-100">Non passée</p></div>}
           {done.includes('ce') ? <div><p className="text-blue-100">Compréhension écrite</p><p className="display text-4xl text-container">{ce}<span className="text-xl text-blue-200"> / 39</span></p><p className="mt-1 text-sm text-blue-100">Score estimé {tcf.ce} / 699, {nclcLabel(nclcFor('ce', tcf.ce))}</p></div> : <div><p className="text-blue-100">Compréhension écrite</p><p className="mt-2 text-blue-100">Non passée</p></div>}
-          <div><p className="text-blue-100">Expression écrite</p><p className="mt-2 text-blue-100">{done.includes('ee') ? `${texts.filter((t) => wordCount(t) > 0).length} / 3 tâches rédigées` : 'Non passée'}</p></div>
-          <div><p className="text-blue-100">Expression orale</p><p className="mt-2 text-blue-100">{done.includes('eo') ? `${Object.keys(oralResults).length} / 3 tâches corrigées` : 'Non passée'}</p></div>
+          <div><p className="text-blue-100">Expression écrite</p>{!done.includes('ee') ? <p className="mt-2 text-blue-100">Non passée</p> : eeScore !== null ? <><p className="display text-4xl text-container">{eeScore.toLocaleString('fr-FR')}<span className="text-xl text-blue-200"> / 20</span></p><p className="mt-1 text-sm text-blue-100">Moyenne des 3 tâches</p></> : <p className="mt-2 text-blue-100">{grading ? 'Correction en cours…' : 'Correction à relancer ci-dessous'}</p>}</div>
+          <div><p className="text-blue-100">Expression orale</p>{!done.includes('eo') ? <p className="mt-2 text-blue-100">Non passée</p> : eoScore !== null ? <><p className="display text-4xl text-container">{eoScore.toLocaleString('fr-FR')}<span className="text-xl text-blue-200"> / 20</span></p><p className="mt-1 text-sm text-blue-100">{Object.keys(oralResults).length} / 3 tâches corrigées</p></> : <p className="mt-2 text-blue-100">Aucune tâche corrigée</p>}</div>
         </div>
         <p className="mt-6 text-sm text-blue-100">Ce bilan est enregistré dans <strong className="text-white">Mes résultats</strong>. Les scores sur 699 et les NCLC des compréhensions sont des estimations, pas des scores officiels. Le détail de chaque question est dans le tableau de bord de chaque épreuve.</p>
       </div>
@@ -367,10 +387,10 @@ function MockResults({ sessionId, oralResults, serie, co, ce, tcf, subjects, tex
       {done.includes('ee') && (
       <div className="rounded-2xl bg-white p-6 sm:p-8">
         <h2 className="heading text-xl text-night">Votre expression écrite</h2>
-        <p className="mt-2 text-slate">Faites corriger vos trois textes par l’IA : les trois corrections sont incluses dans le crédit de cet examen, sans utiliser vos quotas d’entraînement.</p>
-        <button onClick={correct} disabled={busy} className="mt-4 rounded-full bg-container px-6 py-3.5 font-bold text-night hover:bg-container-hover disabled:opacity-50">
-          {busy ? 'Correction en cours…' : 'Faire corriger mes trois textes'}
-        </button>
+        <p className="mt-2 text-slate" role="status">{grading ? 'Vos trois textes sont en cours de correction (environ 30 secondes par tâche). Restez sur cette page.' : failed ? 'Une correction n’a pas abouti. Relancez-la : elle reste incluse dans le crédit de cet examen.' : 'Vos trois textes sont corrigés. Les corrections sont incluses dans le crédit de cet examen.'}</p>
+        {failed && !grading && (
+          <button onClick={onRetry} className="mt-4 rounded-full bg-container px-6 py-3.5 font-bold text-night hover:bg-container-hover">Relancer la correction</button>
+        )}
         <div className="mt-6 space-y-4">
           {subjects.map((s, i) => {
             const g = grades[i];

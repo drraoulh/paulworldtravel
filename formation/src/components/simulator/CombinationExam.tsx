@@ -7,9 +7,9 @@ import { nclcFor } from '@/lib/nclc';
 import FeedbackView from '@/components/ai/FeedbackView';
 import { fmt } from '@/components/ai/useRecorder';
 import { refreshAccess } from '@/components/access/useAccess';
+import AccentKeys, { insertAt } from './AccentKeys';
 
 const TOTAL = 60 * 60;
-const ACCENTS = ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û', 'œ', 'É', 'À', 'Ç', '«', '»', '’'];
 type Result = { feedback: Feedback } | { error: string } | { empty: true };
 const scoreOf = (r: Result | undefined) => (r && 'feedback' in r ? r.feedback.score : 0);
 
@@ -92,13 +92,7 @@ export default function CombinationExam({ id, label, tasks }: { id: string; labe
     setPhase('exam');
   };
 
-  const insert = (ch: string) => {
-    const el = area.current;
-    const value = texts[tab];
-    const [a, b] = el ? [el.selectionStart, el.selectionEnd] : [value.length, value.length];
-    setTexts(texts.map((v, i) => (i === tab ? value.slice(0, a) + ch + value.slice(b) : v)));
-    requestAnimationFrame(() => { if (el) { el.focus(); el.setSelectionRange(a + ch.length, a + ch.length); } });
-  };
+  const insert = (ch: string) => setTexts(texts.map((v, i) => (i === tab ? insertAt(area, v, ch) : v)));
 
   if (phase === 'intro') {
     return (
@@ -204,15 +198,7 @@ export default function CombinationExam({ id, label, tasks }: { id: string; labe
       </div>
 
       <aside className="space-y-3 lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-2xl border border-rule bg-white p-4">
-          <p className="text-sm font-bold text-night">Accents</p>
-          <div className="mt-2 grid grid-cols-6 gap-1.5 lg:grid-cols-4">
-            {ACCENTS.map((c) => (
-              <button key={c} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => insert(c)} aria-label={`Insérer ${c}`}
-                className="rounded-lg border border-rule bg-paper py-2 text-lg text-night hover:border-ocean">{c}</button>
-            ))}
-          </div>
-        </div>
+        <AccentKeys onInsert={insert} />
         <div className="rounded-2xl border border-rule bg-white p-4">
           <p className="text-sm font-bold text-night">Progression</p>
           <ul className="mt-2 space-y-2">
