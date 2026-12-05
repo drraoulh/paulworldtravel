@@ -37,7 +37,7 @@ function Mock({ m }: { m: MockResult }) {
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Part label="Compréhension orale" {...co} />
         <Part label="Compréhension écrite" {...ce} />
-        <Part label="Expression écrite" value={done.includes('ee') ? twenty(m.ee) ?? 'Rédigée' : 'Non passée'} />
+        <Part label="Expression écrite" value={done.includes('ee') ? twenty(m.ee) ?? 'Non corrigée' : 'Non passée'} />
         <Part label="Expression orale" value={done.includes('eo') ? twenty(m.eo) ?? 'Passée' : 'Non passée'} />
       </div>
     </li>
