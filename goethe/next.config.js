@@ -18,6 +18,8 @@ const csp = [
 
 /** @type {import('next').NextConfig} */
 module.exports = {
+  // Images déjà compressées : on les sert telles quelles (le quota d’optimisation Vercel du compte est épuisé).
+  images: { unoptimized: true },
   trailingSlash: true,
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
