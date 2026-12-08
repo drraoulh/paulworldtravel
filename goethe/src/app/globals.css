@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/*
+ * Layout language of a modern exam-prep site: white pages, navy text, red pill
+ * actions, pale blue bands and numbered sections. Paul World Travel's own brand.
+ */
+:root {
+  --navy: #24356b;
+  --navy-deep: #083763;
+  --red: #e1251b;
+  --red-hover: #b81d15;
+  --mist: #eef5ff;       /* pale blue bands */
+  --mist-strong: #dceaff;
+  --ink: #24356b;
+  --slate: #5b6785;
+  --rule: #e4e9f2;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-red: var(--red);
+  --color-red-hover: var(--red-hover);
+  --color-mist: var(--mist);
+  --color-mist-strong: var(--mist-strong);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-poppins);
+}
+
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { color: var(--navy-deep); letter-spacing: -0.01em; }
