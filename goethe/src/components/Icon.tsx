@@ -1,0 +1,21 @@
+/** Line icons drawn for this site (24 px grid, current colour). */
+const paths: Record<string, string> = {
+  book: 'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5',
+  headphones: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zm16 0a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z',
+  pen: 'M15 4l5 5L9 20H4v-5zM13 6l5 5',
+  mic: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  doc: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  spark: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  chevron: 'M6 9l6 6 6-6',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  trend: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  whatsapp: 'M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c.5 2 2.5 4 4.5 4.5l1.3-1.2 2 1-.3 1.6c-3.8.3-8-3.9-7.7-7.7L10.4 7l1 2z',
+};
+export default function Icon({ name, className = 'h-5 w-5' }: { name: keyof typeof paths | string; className?: string }) {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={className}><path d={paths[name]} /></svg>;
+}

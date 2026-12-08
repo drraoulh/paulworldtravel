@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/*
+ * Layout language of a modern exam-prep site: white pages, navy text, green pill
+ * actions, pale blue bands and numbered sections. Paul World Travel navy with a German-exam green accent.
+ */
+:root {
+  --navy: #24356b;
+  --navy-deep: #083763;
+  --green: #a0c814;      /* fills: buttons, badges (navy text on it) */
+  --green-hover: #b3d835;
+  --green-ink: #4d6a00;  /* green text on white, 5.9:1 contrast */
+  --mist: #eef5ff;       /* pale blue bands */
+  --mist-strong: #dceaff;
+  --ink: #24356b;
+  --slate: #5b6785;
+  --rule: #e4e9f2;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-green: var(--green);
+  --color-green-hover: var(--green-hover);
+  --color-green-ink: var(--green-ink);
+  --color-mist: var(--mist);
+  --color-mist-strong: var(--mist-strong);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-poppins);
+}
+
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { color: var(--navy-deep); letter-spacing: -0.01em; }
