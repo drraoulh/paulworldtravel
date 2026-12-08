@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { Container, GlanceCard, OutlineLink, Overline, RedLink } from '@/components/ui';
+import { Container, GlanceCard, OutlineLink, Overline, GreenLink } from '@/components/ui';
 import { LEVELS, MODULES } from '@/content/goethe';
 import { contact } from '@/content/contact';
 
@@ -37,7 +37,7 @@ export default function Home() {
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] sm:text-5xl">La préparation qui vous mène au certificat d’allemand dont votre projet a besoin.</h1>
             <p className="mt-6 max-w-xl text-lg text-slate">Un parcours pas à pas pour chaque niveau, des examens blancs au format réel et un suivi de vos points, pour réussir les quatre modules du premier coup.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <RedLink href="#niveaux" arrow>Choisir mon niveau</RedLink>
+              <GreenLink href="#niveaux" arrow>Choisir mon niveau</GreenLink>
               <OutlineLink href="/guide/">Parcourir le guide</OutlineLink>
             </div>
             <p className="mt-6 text-sm text-slate">En ligne, ou en salle à Douala et à Yaoundé.</p>
@@ -66,12 +66,12 @@ export default function Home() {
                 <Link href={`/niveaux/${l.slug}/`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                   <div className="relative aspect-[16/10]">
                     <Image src={levelPhotos[l.slug].src} alt={levelPhotos[l.slug].alt} fill sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                    <span className="absolute left-3 top-3 rounded-md bg-red px-2.5 py-1 text-sm font-extrabold text-white">{l.code}</span>
+                    <span className="absolute left-3 top-3 rounded-md bg-green px-2.5 py-1 text-sm font-extrabold text-navy-deep">{l.code}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="text-lg font-bold">Goethe {l.code}</h3>
                     <p className="mt-1 text-sm text-slate">{l.uses.join(' · ')}</p>
-                    <span className="mt-auto pt-4 text-sm font-bold text-red">Explorer ›</span>
+                    <span className="mt-auto pt-4 text-sm font-bold text-green-ink">Explorer ›</span>
                   </div>
                 </Link>
               </li>
@@ -123,14 +123,14 @@ export default function Home() {
             {LEVELS.map((l) => (
               <li key={l.slug} className="flex flex-col overflow-hidden rounded-2xl border border-rule bg-white shadow-sm">
                 <div className="flex aspect-[16/9] flex-col justify-between bg-navy-deep p-4 text-white">
-                  <span className="self-start rounded-md bg-red px-2.5 py-1 text-xs font-extrabold">GOETHE</span>
+                  <span className="self-start rounded-md bg-green text-navy-deep px-2.5 py-1 text-xs font-extrabold">GOETHE</span>
                   <span className="text-4xl font-extrabold">{l.code}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5 text-center">
                   <h3 className="font-bold">Préparation Goethe {l.code}</h3>
                   <p className="mt-1 text-sm text-slate">{Object.values(MODULES).map((m) => m.name).join(' · ')}</p>
                   <p className="mt-3 text-sm font-bold text-navy">Ouverture prochaine</p>
-                  <a href={`${contact.whatsapp}?text=${encodeURIComponent(`Bonjour, je souhaite être prévenu de l’ouverture de la préparation Goethe ${l.code}.`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 rounded-full bg-red px-5 py-2.5 text-sm font-bold text-white hover:bg-red-hover">Être prévenu</a>
+                  <a href={`${contact.whatsapp}?text=${encodeURIComponent(`Bonjour, je souhaite être prévenu de l’ouverture de la préparation Goethe ${l.code}.`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 rounded-full bg-green px-5 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover">Être prévenu</a>
                 </div>
               </li>
             ))}
@@ -146,9 +146,9 @@ export default function Home() {
             <h2 className="text-3xl font-bold sm:text-4xl">En ligne, ou en salle avec un formateur</h2>
             <p className="mt-4 text-slate">La plateforme vous suit partout. Si vous préférez avancer en groupe, nos formateurs vous accueillent à Douala et à Yaoundé, avec les mêmes examens blancs et le même suivi.</p>
             <ul className="mt-6 space-y-3 text-sm">
-              {['Test de niveau offert pour choisir le bon groupe', 'Simulations d’oral en binôme, comme le jour de l’examen', 'Aide à l’inscription auprès d’un centre d’examen'].map((t) => <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-red" />{t}</li>)}
+              {['Test de niveau offert pour choisir le bon groupe', 'Simulations d’oral en binôme, comme le jour de l’examen', 'Aide à l’inscription auprès d’un centre d’examen'].map((t) => <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-green-ink" />{t}</li>)}
             </ul>
-            <div className="mt-8"><RedLink href={contact.whatsapp} external>Parler à un conseiller</RedLink></div>
+            <div className="mt-8"><GreenLink href={contact.whatsapp} external>Parler à un conseiller</GreenLink></div>
           </div>
         </Container>
       </section>
