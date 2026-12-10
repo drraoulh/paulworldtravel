@@ -1,5 +1,5 @@
 -- Paul World Travel Goethe: separate candidate accounts in the shared Supabase project.
--- Run once in Supabase: SQL Editor > New query > paste this file > Run.
+-- Applied on 2026-12-10 (migration goethe_accounts). To redo it: Supabase SQL Editor > paste > Run.
 -- Safe to re-run.
 --
 -- The login (email + password) lives in auth.users and is shared by both sites.
@@ -38,12 +38,6 @@ revoke insert, update on public.goethe_profiles from authenticated, anon;
 grant select on public.goethe_profiles to authenticated;
 grant insert (id, email, first_name, last_name, phone, city, target_level, legal_version) on public.goethe_profiles to authenticated;
 grant update (first_name, last_name, phone, city, target_level) on public.goethe_profiles to authenticated;
-
--- The TCF branch below accepts the Express pack (as in express-pack.sql); make sure the
--- enrollments check allows it, otherwise an Express sign-up would fail. Additive.
-alter table public.enrollments drop constraint if exists enrollments_formule_check;
-alter table public.enrollments add constraint enrollments_formule_check
-  check (formule in ('en-ligne', 'presentiel', 'hybride', 'express', 'essentiel', 'silver', 'gold', 'platinum'));
 
 -- Sign-up trigger: Goethe sign-ups (metadata site = 'goethe') get a Goethe profile only.
 -- The TCF branch below is unchanged from formation/supabase/express-pack.sql.
