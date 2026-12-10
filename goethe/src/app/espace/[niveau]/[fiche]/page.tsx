@@ -7,6 +7,7 @@ import { Container, Overline } from '@/components/ui';
 import { MODULES, levelBySlug } from '@/content/goethe';
 import { COURS } from '@/content/cours';
 import type { Block } from '@/content/a1/fiches';
+import { audioFor } from '@/content/a1/audio';
 import { contentAccess } from '@/lib/access';
 import Locked from '../Locked';
 import PreviewBanner from '../PreviewBanner';
@@ -26,6 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ niveau: s
   const found = find(niveau, fiche);
   return { title: found ? `${found.fiche.title} · ${found.level.code}` : 'Fiche', robots: { index: false } };
 }
+
+const sayProps = (de: string) => { const a = audioFor(de); return { text: a.say, src: a.src }; };
 
 function BlockView({ b }: { b: Block }) {
   switch (b.type) {
@@ -59,7 +62,7 @@ function BlockView({ b }: { b: Block }) {
         <ul className="divide-y divide-rule rounded-xl border border-rule bg-white">
           {b.items.map((e, i) => (
             <li key={i} className="flex items-start gap-2 px-4 py-3">
-              <Say text={e.de} />
+              <Say {...sayProps(e.de)} />
               <span>
                 <span lang="de" className="block whitespace-pre-line font-semibold text-navy">{e.de}</span>
                 <span className="block text-sm text-slate">{e.fr}</span>
@@ -104,7 +107,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
           <ul className="grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2">
             {fiche.vocab.map((v) => (
               <li key={v.de} className="flex items-center gap-2 bg-white px-4 py-2.5">
-                <Say text={v.de.split(/[,(]/)[0].trim()} />
+                <Say {...sayProps(v.de)} />
                 <span lang="de" className="font-semibold text-navy">{v.de}</span>
                 <span className="ml-auto text-right text-sm text-slate">{v.fr}</span>
               </li>
