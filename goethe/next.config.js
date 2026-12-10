@@ -1,6 +1,6 @@
 /*
- * Security headers on every page. The public site only loads its own files and
- * Vercel statistics; no camera, microphone or location until the oral practice opens.
+ * Security headers on every page. The site loads its own files, Vercel statistics
+ * and the shared Supabase project (accounts); no camera, microphone or location until the oral practice opens.
  */
 const csp = [
   "default-src 'self'",
@@ -8,7 +8,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
-  "connect-src 'self' https://va.vercel-scripts.com",
+  "connect-src 'self' https://va.vercel-scripts.com https://losobefiezietwpurwok.supabase.co",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

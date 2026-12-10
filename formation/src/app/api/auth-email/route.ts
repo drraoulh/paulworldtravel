@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { authLink, emailLayout, SITE } from '@/lib/email-layout';
+import { authLink, emailLayout, GOETHE_BRAND, TCF_BRAND, type Brand } from '@/lib/email-layout';
 import { escapeHtml, sendEmail } from '@/lib/brevo';
 
 /*
@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
 const TOLERANCE_SECONDS = 5 * 60;
 
 type Payload = {
-  user: { email: string; new_email?: string; user_metadata?: { first_name?: string } };
+  user: { email: string; new_email?: string; user_metadata?: { first_name?: string; site?: string } };
   email_data: {
     token: string;
     token_hash: string;
@@ -56,11 +56,27 @@ function nextPath(redirectTo?: string) {
   return '/espace/';
 }
 
-const link = authLink;
-const layout = emailLayout;
+/**
+ * Which site the email is for: the site the request came from (redirect address),
+ * else the site the account was created on. Both sites share this Supabase login.
+ */
+function brandFor(p: Payload): Brand {
+  try {
+    const host = p.email_data.redirect_to ? new URL(p.email_data.redirect_to).host : '';
+    if (host === new URL(GOETHE_BRAND.site).host) return GOETHE_BRAND;
+    if (host === new URL(TCF_BRAND.site).host) return TCF_BRAND;
+  } catch {
+    // Malformed redirect: fall back to the account's site.
+  }
+  return p.user.user_metadata?.site === 'goethe' ? GOETHE_BRAND : TCF_BRAND;
+}
 
 function buildEmails(p: Payload): { to: string; subject: string; html: string }[] {
   const { user, email_data: d } = p;
+  const brand = brandFor(p);
+  const goethe = brand === GOETHE_BRAND;
+  const link = (hash: string, type: string, suite: string) => authLink(hash, type, suite, brand);
+  const layout = (title: string, intro: string, button: string, href: string, footer: string) => emailLayout(title, intro, button, href, footer, brand);
   const hello = user.user_metadata?.first_name ? `Bonjour ${escapeHtml(user.user_metadata.first_name)},` : 'Bonjour,';
   const suite = nextPath(d.redirect_to);
 
@@ -68,10 +84,12 @@ function buildEmails(p: Payload): { to: string; subject: string; html: string }[
     case 'signup':
       return [{
         to: user.email,
-        subject: 'Confirmez votre compte Paul World Travel Formation',
+        subject: goethe ? 'Confirmez votre compte Paul World Travel Goethe' : 'Confirmez votre compte Paul World Travel Formation',
         html: layout(
-          'Bienvenue dans votre préparation au TCF Canada',
-          `${hello} merci pour votre inscription. Confirmez votre adresse email pour accéder à votre espace candidat. Un conseiller vous contacte ensuite pour le tarif, le calendrier et le paiement.`,
+          goethe ? 'Bienvenue dans votre préparation au Goethe-Zertifikat' : 'Bienvenue dans votre préparation au TCF Canada',
+          goethe
+            ? `${hello} merci pour votre inscription. Confirmez votre adresse email pour ouvrir votre espace Goethe.`
+            : `${hello} merci pour votre inscription. Confirmez votre adresse email pour accéder à votre espace candidat. Un conseiller vous contacte ensuite pour le tarif, le calendrier et le paiement.`,
           'Confirmer mon adresse',
           link(d.token_hash, 'signup', suite),
           'Si vous n’êtes pas à l’origine de cette inscription, ignorez cet email.'
@@ -83,7 +101,7 @@ function buildEmails(p: Payload): { to: string; subject: string; html: string }[
         subject: 'Choisissez un nouveau mot de passe',
         html: layout(
           'Nouveau mot de passe',
-          `${hello} vous avez demandé à changer le mot de passe de votre espace candidat.`,
+          `${hello} vous avez demandé à changer le mot de passe de votre espace candidat. Il est commun à vos espaces Paul World Travel (TCF Canada et Goethe).`,
           'Choisir un nouveau mot de passe',
           link(d.token_hash, 'recovery', '/auth/nouveau-mot-de-passe/'),
           'Ce lien est valable une heure. Si vous n’avez rien demandé, ignorez cet email : votre mot de passe reste inchangé.'
@@ -119,7 +137,7 @@ function buildEmails(p: Payload): { to: string; subject: string; html: string }[
       return [{
         to: user.email,
         subject: 'Votre code de vérification',
-        html: layout('Code de vérification', `${hello} votre code est : <strong style="font-size:20px;letter-spacing:2px">${escapeHtml(d.token)}</strong>`, 'Aller sur mon espace', `${SITE}/espace/`, 'Ce code est valable quelques minutes.'),
+        html: layout('Code de vérification', `${hello} votre code est : <strong style="font-size:20px;letter-spacing:2px">${escapeHtml(d.token)}</strong>`, 'Aller sur mon espace', `${brand.site}/espace/`, 'Ce code est valable quelques minutes.'),
       }];
     default:
       return [];
