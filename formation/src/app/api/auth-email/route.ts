@@ -57,16 +57,17 @@ function nextPath(redirectTo?: string) {
 }
 
 /**
- * Which site the email is for: the site the request came from (redirect address),
- * else the site the account was created on. Both sites share this Supabase login.
+ * Which site the email is for. Both sites share this Supabase login.
+ * A request made from the Goethe site, or an account created there, gets the Goethe email.
+ * (Supabase replaces a redirect address it does not allow with the TCF site, so the
+ * account's own site must win over a TCF redirect.)
  */
 function brandFor(p: Payload): Brand {
   try {
     const host = p.email_data.redirect_to ? new URL(p.email_data.redirect_to).host : '';
     if (host === new URL(GOETHE_BRAND.site).host) return GOETHE_BRAND;
-    if (host === new URL(TCF_BRAND.site).host) return TCF_BRAND;
   } catch {
-    // Malformed redirect: fall back to the account's site.
+    // Malformed redirect: decide from the account.
   }
   return p.user.user_metadata?.site === 'goethe' ? GOETHE_BRAND : TCF_BRAND;
 }
