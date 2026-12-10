@@ -8,3 +8,6 @@ export const publisher = {
   rccm: 'CM-DLA-01-2024-B12-00052',
   manager: 'NGANTSI BILOUNGA Achille de Paul',
 };
+
+/** Version of the terms accepted at sign-up, stored with the account. */
+export const LEGAL_VERSION = 'goethe-2026-12';

@@ -27,7 +27,7 @@ export default async function LevelPage({ params }: { params: Promise<{ niveau: 
             <span className="inline-flex items-center gap-2 rounded-full bg-green/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-green-ink"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green text-navy-deep" />Préparation Goethe {level.code} · en ligne et en salle</span>
             <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl">Entraînement au Goethe {level.code}</h1>
             <p className="mt-5 text-lg text-slate">{level.tagline}</p>
-            <div className="mt-8 flex flex-wrap gap-3"><GreenLink href={notify} external>Je commence ma préparation</GreenLink><OutlineLink href="#epreuves">Voir les épreuves</OutlineLink></div>
+            <div className="mt-8 flex flex-wrap gap-3"><GreenLink href={`/inscription/?niveau=${level.code}`}>Créer mon compte gratuit</GreenLink><OutlineLink href="#epreuves">Voir les épreuves</OutlineLink></div>
           </div>
           <GlanceCard title={`Le Goethe ${level.code} en bref`} rows={[
             ['Examen', level.exam.replace('Goethe-Zertifikat ', '')],

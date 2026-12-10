@@ -1,7 +1,9 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
+import { getSupabase } from '@/lib/supabase/client';
 import { LEVELS } from '@/content/goethe';
 import { contact } from '@/content/contact';
 import Icon from './Icon';
@@ -13,8 +15,23 @@ const nav = [
   { href: '/#questions', label: 'Questions' },
 ];
 
+/** Whether a visitor is signed in, to show "Mon espace" instead of "Connexion". */
+function useSignedIn() {
+  const [signedIn, setSignedIn] = useState(false);
+  useEffect(() => {
+    const supabase = getSupabase();
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }: { data: { session: Session | null } }) => setSignedIn(Boolean(data.session)));
+    const { data } = supabase.auth.onAuthStateChange((_e: AuthChangeEvent, session: Session | null) => setSignedIn(Boolean(session)));
+    return () => data.subscription.unsubscribe();
+  }, []);
+  return signedIn;
+}
+
 export default function Header() {
   const menu = useRef<HTMLDialogElement>(null);
+  const signedIn = useSignedIn();
+  const account = signedIn ? { href: '/espace/', label: 'Mon espace' } : { href: '/connexion/', label: 'Connexion' };
   const close = () => menu.current?.close();
   return <>
     <a href="#main" className="sr-only z-[100] bg-white p-3 focus:not-sr-only focus:fixed">Aller au contenu</a>
@@ -33,7 +50,8 @@ export default function Header() {
           </div>
           {nav.map((n) => <Link key={n.href} href={n.href} className="hover:text-green-ink">{n.label}</Link>)}
         </nav>
-        <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="ml-auto hidden rounded-full bg-green px-5 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover sm:inline-flex">Être recontacté</a>
+        <Link href={account.href} className="ml-auto hidden text-[13px] font-bold uppercase tracking-wide text-navy hover:text-green-ink sm:inline">{account.label}</Link>
+        <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-green px-5 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover sm:inline-flex">Être recontacté</a>
         <button onClick={() => menu.current?.showModal()} aria-label="Ouvrir le menu" className="ml-auto rounded-lg p-2 text-navy sm:ml-0 lg:hidden"><Icon name="menu" className="h-6 w-6" /></button>
       </div>
     </header>
@@ -42,7 +60,8 @@ export default function Header() {
       <p className="text-xs font-bold uppercase tracking-[0.12em] text-green-ink">Niveaux</p>
       <ul className="mt-2 space-y-1">{LEVELS.map((l) => <li key={l.slug}><Link href={`/niveaux/${l.slug}/`} onClick={close} className="block rounded-lg px-3 py-2 font-bold text-navy hover:bg-mist">Goethe {l.code}</Link></li>)}</ul>
       <ul className="mt-6 space-y-1 border-t border-rule pt-4">{nav.map((n) => <li key={n.href}><Link href={n.href} onClick={close} className="block rounded-lg px-3 py-2 font-semibold text-navy hover:bg-mist">{n.label}</Link></li>)}</ul>
-      <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 block rounded-full bg-green p-3 text-center font-bold text-navy-deep">Être recontacté</a>
+      <Link href={account.href} onClick={close} className="mt-6 block rounded-full border-2 border-navy p-3 text-center font-bold text-navy">{account.label}</Link>
+      <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-3 block rounded-full bg-green p-3 text-center font-bold text-navy-deep">Être recontacté</a>
     </dialog>
   </>;
 }
