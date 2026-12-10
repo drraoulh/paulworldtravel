@@ -14,6 +14,8 @@ const paths: Record<string, string> = {
   close: 'M6 6l12 12M18 6L6 18',
   list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
   trend: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  sound: 'M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12',
+  lock: 'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
   whatsapp: 'M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c.5 2 2.5 4 4.5 4.5l1.3-1.2 2 1-.3 1.6c-3.8.3-8-3.9-7.7-7.7L10.4 7l1 2z',
 };
 export default function Icon({ name, className = 'h-5 w-5' }: { name: keyof typeof paths | string; className?: string }) {
