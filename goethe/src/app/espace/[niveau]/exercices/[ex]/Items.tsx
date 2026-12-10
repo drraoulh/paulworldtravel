@@ -1,0 +1,68 @@
+'use client';
+
+import { useState } from 'react';
+import type { Choice } from '@/content/a1/exercices';
+import Player from './Player';
+
+const WHO = { f: 'Femme', m: 'Homme', n: 'Annonce' } as const;
+
+/** Multiple-choice items for Lesen and Hören, with feedback and, for Hören, the transcript once answered. */
+export default function Items({ items, tracks, plays }: { items: Choice[]; tracks?: string[]; plays?: number }) {
+  const [picked, setPicked] = useState<(number | null)[]>(() => items.map(() => null));
+  const [round, setRound] = useState(0);
+  const done = picked.filter((p) => p !== null).length;
+  const score = picked.filter((p, i) => p === items[i].answer).length;
+  const restart = () => { setPicked(items.map(() => null)); setRound((r) => r + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+
+  return (
+    <div className="space-y-5">
+      {items.map((item, i) => {
+        const p = picked[i];
+        return (
+          <fieldset key={`${round}-${i}`} className="rounded-xl border border-rule bg-white p-5">
+            <legend className="sr-only">Question {i + 1}</legend>
+            {tracks?.[i] && <div className="mb-4"><Player src={tracks[i]} plays={plays ?? 2} /></div>}
+            {item.notice && <p lang="de" className="mb-4 whitespace-pre-line rounded-lg border-2 border-dashed border-navy/30 bg-mist/60 p-4 text-center text-sm font-semibold text-navy">{item.notice}</p>}
+            <p lang="de" className="font-semibold text-navy">{i + 1}. {item.q}</p>
+            {item.docs && (
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {item.docs.map((d, j) => (
+                  <div key={j} className="rounded-lg border border-rule bg-mist/50 p-3 text-sm">
+                    <span className="mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{String.fromCharCode(97 + j)}</span>
+                    <span lang="de" className="text-navy"><strong>{d.split('\n')[0]}</strong>{d.includes('\n') && <span className="mt-1 block whitespace-pre-line">{d.slice(d.indexOf('\n') + 1)}</span>}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className={`mt-3 grid gap-2 ${item.options.length === 2 ? 'grid-cols-2' : ''}`}>
+              {item.options.map((o, j) => {
+                const state = p === null ? 'idle' : j === item.answer ? 'right' : j === p ? 'wrong' : 'idle';
+                const cls = state === 'right' ? 'border-green bg-green/15 text-navy-deep' : state === 'wrong' ? 'border-red-300 bg-red-50 text-red-800' : 'border-rule hover:border-navy';
+                return (
+                  <button key={j} type="button" lang="de" disabled={p !== null} onClick={() => setPicked((prev) => prev.map((v, k) => (k === i ? j : v)))} className={`rounded-lg border-2 px-4 py-2.5 text-left text-sm font-medium transition disabled:cursor-default ${cls}`}>
+                    {o}
+                  </button>
+                );
+              })}
+            </div>
+            {p !== null && <p className={`mt-3 text-sm ${p === item.answer ? 'text-green-ink' : 'text-red-700'}`}><strong>{p === item.answer ? 'Bonne réponse.' : 'Pas tout à fait.'}</strong> {item.why}</p>}
+            {p !== null && item.script && (
+              <details className="mt-3 rounded-lg bg-mist/60 p-3 text-sm">
+                <summary className="cursor-pointer font-semibold text-navy">Lire la transcription</summary>
+                <ul className="mt-2 space-y-1.5">
+                  {item.script.map((l, k) => <li key={k}><span className="mr-2 text-xs font-bold uppercase text-slate">{WHO[l.v]}</span><span lang="de" className="text-navy">{l.text}</span></li>)}
+                </ul>
+              </details>
+            )}
+          </fieldset>
+        );
+      })}
+      {done === items.length && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy p-5 text-white">
+          <p className="font-bold">Score : {score} / {items.length}</p>
+          <button type="button" onClick={restart} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep hover:bg-green-hover">Recommencer</button>
+        </div>
+      )}
+    </div>
+  );
+}

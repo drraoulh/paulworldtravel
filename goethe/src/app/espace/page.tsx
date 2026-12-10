@@ -5,7 +5,7 @@ import Icon from '@/components/Icon';
 import { Container, Overline } from '@/components/ui';
 import { LEVELS, MODULES } from '@/content/goethe';
 import { contact } from '@/content/contact';
-import { COURS } from '@/content/cours';
+import { COURS, EXERCICES } from '@/content/cours';
 import { contentAccess } from '@/lib/access';
 import { supabaseConfigured } from '@/lib/supabase/config';
 import { createClient } from '@/lib/supabase/server';
@@ -39,6 +39,7 @@ export default async function Espace() {
 
   const level = LEVELS.find((l) => l.code === profile.target_level) ?? LEVELS[0];
   const fiches = COURS[level.slug];
+  const exercices = EXERCICES[level.slug];
   const { allowed } = fiches ? await contentAccess(level.code) : { allowed: false };
   return (
     <>
@@ -67,14 +68,22 @@ export default async function Espace() {
             )}
             <p className="mt-6 text-sm font-semibold text-navy">Entraînement par épreuve</p>
             <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {level.modules.map((m) => (
-                <li key={m.key} className="rounded-xl border border-rule p-5">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mist text-navy"><Icon name={MODULES[m.key].icon} className="h-5 w-5" /></span>
-                  <p className="mt-3 font-bold text-navy">{m.name}</p>
-                  <p className="text-sm text-slate">{m.label}</p>
-                  <p className="mt-3 text-xs font-bold uppercase tracking-wide text-green-ink">Bientôt disponible</p>
-                </li>
-              ))}
+              {level.modules.map((m) => {
+                const n = allowed ? exercices?.filter((e) => e.module === m.key).length ?? 0 : 0;
+                const body = (
+                  <>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mist text-navy"><Icon name={MODULES[m.key].icon} className="h-5 w-5" /></span>
+                    <p className="mt-3 font-bold text-navy">{m.name}</p>
+                    <p className="text-sm text-slate">{m.label}</p>
+                    <p className="mt-3 text-xs font-bold uppercase tracking-wide text-green-ink">{n ? `${n} exercice${n > 1 ? 's' : ''} →` : 'Bientôt disponible'}</p>
+                  </>
+                );
+                return (
+                  <li key={m.key}>
+                    {n ? <Link href={`/espace/${level.slug}/exercices/#${m.key}`} className="block h-full rounded-xl border border-rule p-5 transition hover:border-navy">{body}</Link> : <div className="h-full rounded-xl border border-rule p-5">{body}</div>}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
