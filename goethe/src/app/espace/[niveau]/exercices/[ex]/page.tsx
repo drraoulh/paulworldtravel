@@ -9,6 +9,7 @@ import Locked from '../../Locked';
 import PreviewBanner from '../../PreviewBanner';
 import Form from './Form';
 import Items from './Items';
+import Writing from './Writing';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,7 +52,18 @@ export default async function ExercisePage({ params }: { params: Promise<{ nivea
       <article className="bg-mist/40 py-10">
         <Container className="max-w-3xl space-y-6">
           {ex.text && <div lang="de" className="whitespace-pre-line rounded-xl border border-rule bg-white p-5 leading-relaxed text-navy sm:p-6">{ex.text}</div>}
-          {ex.items && <Items items={ex.items} tracks={tracks} plays={ex.plays} />}
+          {ex.ads && (
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {ex.ads.map((a, j) => (
+                <li key={j} className="flex gap-3 rounded-xl border border-rule bg-white p-4 text-sm">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{String.fromCharCode(97 + j)}</span>
+                  <span lang="de" className="whitespace-pre-line text-navy">{a}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {ex.items && <Items items={ex.items} tracks={tracks} plays={ex.plays} shared={ex.sharedAudio} />}
+          {ex.writing && <Writing {...ex.writing} />}
           {ex.form && <Form intro={ex.form.intro} fields={ex.form.fields} />}
 
           <nav className="flex flex-wrap justify-end gap-3 pt-6 text-sm font-semibold">

@@ -40,6 +40,12 @@ export interface Exercise {
   text?: string;
   items?: Choice[];
   form?: { intro: string; fields: FormField[] };
+  /** Lesen (A2 part 4): the ads to choose from, lettered a, b, c… */
+  ads?: string[];
+  /** Hören: one recording for all items instead of one per item. */
+  sharedAudio?: boolean;
+  /** Schreiben (free text): the points to cover, the expected length and a model answer. */
+  writing?: { points: string[]; words: string; model: string };
   minutes: number;
 }
 

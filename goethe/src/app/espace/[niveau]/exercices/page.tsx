@@ -49,7 +49,7 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
                         <Link href={`/espace/${level.slug}/exercices/${e.slug}/`} className="flex h-full flex-col rounded-2xl border border-rule bg-white p-5 shadow-sm transition hover:border-navy">
                           <span className="text-xs font-bold uppercase tracking-wide text-green-ink">Teil {e.teil}</span>
                           <span className="mt-1 font-bold text-navy-deep">{e.title}</span>
-                          <span className="mt-auto pt-3 text-sm text-slate">{e.items?.length ?? e.form?.fields.length} questions · environ {e.minutes} min</span>
+                          <span className="mt-auto pt-3 text-sm text-slate">{e.writing ? `1 texte, ${e.writing.words}` : `${e.items?.length ?? e.form?.fields.length} questions`} · environ {e.minutes} min</span>
                         </Link>
                       </li>
                     ))}
@@ -57,7 +57,7 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
                 ) : (
                   <p className="mt-4 rounded-2xl border border-dashed border-rule bg-white p-5 text-sm text-slate">{m.key === 'sprechen' ? 'L’entraînement à l’oral, avec enregistrement de votre voix et correction, arrive bientôt.' : 'Bientôt disponible.'}</p>
                 )}
-                {m.key === 'schreiben' && ex.length > 0 && <p className="mt-3 text-sm text-slate">Le Teil 2 (écrire un court message), corrigé automatiquement, arrive bientôt.</p>}
+                {m.key === 'schreiben' && ex.length > 0 && !ex.some((e) => e.writing) && <p className="mt-3 text-sm text-slate">Le Teil 2 (écrire un court message), corrigé automatiquement, arrive bientôt.</p>}
               </div>
             );
           })}

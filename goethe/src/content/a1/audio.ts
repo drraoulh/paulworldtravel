@@ -1,15 +1,18 @@
 /*
- * Recorded audio for the A1 course notes (ElevenLabs voice "Toni", eleven_multilingual_v2).
- * audio.json maps each spoken line to its clip in public/audio/a1/. A line with
- * no clip falls back to the browser's German voice.
+ * Recorded audio for the course notes (ElevenLabs, eleven_multilingual_v2).
+ * Each level's audio.json maps a spoken line to its clip in public/audio/<level>/.
+ * A line with no clip falls back to the browser's German voice.
  */
-import clips from './audio.json';
+import a1 from './audio.json';
+import a2 from '../a2/audio.json';
+
+const CLIPS: Record<string, Record<string, string>> = { a1, a2 };
 
 /** The text actually read aloud: drops plural marks (", -e") and French notes in brackets. */
-export const spoken = (s: string) => s.split(/\s*\(/)[0].replace(/,\s*(¨?-\w*|-|¨)$/, '').replace(/\n/g, ', ').trim();
+export const spoken = (s: string) => s.split(/\s*\(/)[0].replace(/,\s*(¨?-\w*|-|¨)$/, '').replace(/([,.!?])\n/g, '$1 ').replace(/\n/g, ', ').trim();
 
-export function audioFor(text: string): { say: string; src?: string } {
+export function audioFor(text: string, level = 'a1'): { say: string; src?: string } {
   const say = spoken(text);
-  const file = (clips as Record<string, string>)[say];
-  return { say, src: file ? `/audio/a1/${file}` : undefined };
+  const file = CLIPS[level]?.[say];
+  return { say, src: file ? `/audio/${level}/${file}` : undefined };
 }

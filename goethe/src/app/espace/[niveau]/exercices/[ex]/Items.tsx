@@ -7,7 +7,21 @@ import Player from './Player';
 const WHO = { f: 'Femme', m: 'Homme', n: 'Annonce' } as const;
 
 /** Multiple-choice items for Lesen and Hören, with feedback and, for Hören, the transcript once answered. */
-export default function Items({ items, tracks, plays }: { items: Choice[]; tracks?: string[]; plays?: number }) {
+type Line = { v: 'f' | 'm' | 'n'; text: string };
+
+function Transcript({ script }: { script: Line[] }) {
+  return (
+    <details className="mt-3 rounded-lg bg-mist/60 p-3 text-sm">
+      <summary className="cursor-pointer font-semibold text-navy">Lire la transcription</summary>
+      <ul className="mt-2 space-y-1.5">
+        {script.map((l, k) => <li key={k}><span className="mr-2 text-xs font-bold uppercase text-slate">{WHO[l.v]}</span><span lang="de" className="text-navy">{l.text}</span></li>)}
+      </ul>
+    </details>
+  );
+}
+
+/** shared: one recording for every item, played above the questions; its transcript shows once all are answered. */
+export default function Items({ items, tracks, plays, shared }: { items: Choice[]; tracks?: string[]; plays?: number; shared?: boolean }) {
   const [picked, setPicked] = useState<(number | null)[]>(() => items.map(() => null));
   const [round, setRound] = useState(0);
   const done = picked.filter((p) => p !== null).length;
@@ -16,12 +30,13 @@ export default function Items({ items, tracks, plays }: { items: Choice[]; track
 
   return (
     <div className="space-y-5">
+      {shared && tracks?.[0] && <div key={`p${round}`} className="sticky top-20 z-10"><Player src={tracks[0]} plays={plays ?? 2} /></div>}
       {items.map((item, i) => {
         const p = picked[i];
         return (
           <fieldset key={`${round}-${i}`} className="rounded-xl border border-rule bg-white p-5">
             <legend className="sr-only">Question {i + 1}</legend>
-            {tracks?.[i] && <div className="mb-4"><Player src={tracks[i]} plays={plays ?? 2} /></div>}
+            {!shared && tracks?.[i] && <div className="mb-4"><Player src={tracks[i]} plays={plays ?? 2} /></div>}
             {item.notice && <p lang="de" className="mb-4 whitespace-pre-line rounded-lg border-2 border-dashed border-navy/30 bg-mist/60 p-4 text-center text-sm font-semibold text-navy">{item.notice}</p>}
             <p lang="de" className="font-semibold text-navy">{i + 1}. {item.q}</p>
             {item.docs && (
@@ -46,17 +61,11 @@ export default function Items({ items, tracks, plays }: { items: Choice[]; track
               })}
             </div>
             {p !== null && <p className={`mt-3 text-sm ${p === item.answer ? 'text-green-ink' : 'text-red-700'}`}><strong>{p === item.answer ? 'Bonne réponse.' : 'Pas tout à fait.'}</strong> {item.why}</p>}
-            {p !== null && item.script && (
-              <details className="mt-3 rounded-lg bg-mist/60 p-3 text-sm">
-                <summary className="cursor-pointer font-semibold text-navy">Lire la transcription</summary>
-                <ul className="mt-2 space-y-1.5">
-                  {item.script.map((l, k) => <li key={k}><span className="mr-2 text-xs font-bold uppercase text-slate">{WHO[l.v]}</span><span lang="de" className="text-navy">{l.text}</span></li>)}
-                </ul>
-              </details>
-            )}
+            {p !== null && !shared && item.script && <Transcript script={item.script} />}
           </fieldset>
         );
       })}
+      {shared && done === items.length && <Transcript script={items.flatMap((it) => it.script ?? [])} />}
       {done === items.length && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy p-5 text-white">
           <p className="font-bold">Score : {score} / {items.length}</p>

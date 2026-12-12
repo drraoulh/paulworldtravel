@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: { params: Promise<{ niveau: s
   return { title: found ? `${found.fiche.title} · ${found.level.code}` : 'Fiche', robots: { index: false } };
 }
 
-const sayProps = (de: string) => { const a = audioFor(de); return { text: a.say, src: a.src }; };
+const sayProps = (de: string, level: string) => { const a = audioFor(de, level); return { text: a.say, src: a.src }; };
 
-function BlockView({ b }: { b: Block }) {
+function BlockView({ b, level }: { b: Block; level: string }) {
   switch (b.type) {
     case 'p':
       return <p className="leading-relaxed text-slate"><Rich text={b.text} /></p>;
@@ -62,7 +62,7 @@ function BlockView({ b }: { b: Block }) {
         <ul className="divide-y divide-rule rounded-xl border border-rule bg-white">
           {b.items.map((e, i) => (
             <li key={i} className="flex items-start gap-2 px-4 py-3">
-              <Say {...sayProps(e.de)} />
+              <Say {...sayProps(e.de, level)} />
               <span>
                 <span lang="de" className="block whitespace-pre-line font-semibold text-navy">{e.de}</span>
                 <span className="block text-sm text-slate">{e.fr}</span>
@@ -101,13 +101,13 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
 
       <article className="bg-mist/40 py-10">
         <Container className="max-w-3xl space-y-5">
-          {fiche.blocks.map((b, i) => <BlockView key={i} b={b} />)}
+          {fiche.blocks.map((b, i) => <BlockView key={i} b={b} level={level.slug} />)}
 
           <h2 className="pt-6 text-xl font-bold text-navy-deep">Vocabulaire à retenir</h2>
           <ul className="grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2">
             {fiche.vocab.map((v) => (
               <li key={v.de} className="flex items-center gap-2 bg-white px-4 py-2.5">
-                <Say {...sayProps(v.de)} />
+                <Say {...sayProps(v.de, level.slug)} />
                 <span lang="de" className="font-semibold text-navy">{v.de}</span>
                 <span className="ml-auto text-right text-sm text-slate">{v.fr}</span>
               </li>
