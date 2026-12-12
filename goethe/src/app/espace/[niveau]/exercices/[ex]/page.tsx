@@ -53,7 +53,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ nivea
         <Container className="max-w-3xl space-y-6">
           {ex.text && <div lang="de" className="whitespace-pre-line rounded-xl border border-rule bg-white p-5 leading-relaxed text-navy sm:p-6">{ex.text}</div>}
           {ex.ads && (
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className={`grid gap-3 ${ex.ads.every((a) => a.length < 25) ? 'grid-cols-2 sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
               {ex.ads.map((a, j) => (
                 <li key={j} className="flex gap-3 rounded-xl border border-rule bg-white p-4 text-sm">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-xs font-bold text-white">{String.fromCharCode(97 + j)}</span>

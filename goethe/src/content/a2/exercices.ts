@@ -7,6 +7,9 @@
 import type { Exercise } from '../a1/exercices';
 
 const JN = ['Ja', 'Nein'];
+/** Hören part 2: the activities to choose from, and their letters. */
+const LENA = ['Kino', 'arbeiten', 'schwimmen', 'Fußball spielen', 'Oma besuchen', 'kochen', 'Deutschkurs', 'zum Arzt gehen', 'einkaufen'];
+const AI = LENA.map((_, i) => String.fromCharCode(97 + i));
 
 export const A2_EXERCICES: Exercise[] = [
   {
@@ -30,15 +33,15 @@ export const A2_EXERCICES: Exercise[] = [
     module: 'lesen',
     teil: 2,
     title: 'Le panneau d’un grand magasin',
-    consigne: 'Lisez le panneau d’orientation. À quel étage allez-vous ? Choisissez a, b ou c.',
+    consigne: 'Lisez le panneau d’orientation. À quel étage allez-vous ? Choisissez a, b ou c. « anderer Stock » veut dire : un autre étage que les deux proposés.',
     minutes: 6,
     text: 'Kaufhaus Becker – Wegweiser\n\nUG (Untergeschoss): Lebensmittel · Getränke · Drogerie\nEG (Erdgeschoss): Taschen · Schmuck · Uhren · Information · Kasse\n1. Stock: Damenmode · Damenschuhe\n2. Stock: Herrenmode · Herrenschuhe · Sportbekleidung und Sportschuhe\n3. Stock: Kinderabteilung · Spielwaren · Schreibwaren\n4. Stock: Elektro · Handys · Computer · Restaurant mit Terrasse',
     items: [
-      { q: 'Sie möchten eine Geburtstagskarte und Stifte kaufen.', options: ['EG', '3. Stock', 'anderes Stockwerk'], answer: 1, why: 'Karten et stylos = Schreibwaren, au 3e étage.' },
-      { q: 'Sie brauchen ein Ladekabel für Ihr Handy.', options: ['2. Stock', '4. Stock', 'anderes Stockwerk'], answer: 1, why: 'Elektro, Handys : 4e étage.' },
-      { q: 'Ihr Mann braucht neue Laufschuhe zum Joggen.', options: ['1. Stock', '2. Stock', 'anderes Stockwerk'], answer: 1, why: 'Sportschuhe : 2e étage.' },
-      { q: 'Sie möchten Shampoo und Zahnpasta kaufen.', options: ['UG', 'EG', 'anderes Stockwerk'], answer: 0, why: 'Shampooing et dentifrice = Drogerie, au sous-sol (UG).' },
-      { q: 'Sie möchten Ihr Fahrrad reparieren lassen.', options: ['UG', '4. Stock', 'anderes Stockwerk'], answer: 2, why: 'Aucun rayon ne répare les vélos : il faut répondre « anderes Stockwerk ».' },
+      { q: 'Sie möchten eine Geburtstagskarte und Stifte kaufen.', options: ['EG', '3. Stock', 'anderer Stock'], answer: 1, why: 'Karten et stylos = Schreibwaren, au 3e étage.' },
+      { q: 'Sie brauchen ein Ladekabel für Ihr Handy.', options: ['2. Stock', '4. Stock', 'anderer Stock'], answer: 1, why: 'Elektro, Handys : 4e étage.' },
+      { q: 'Ihr Mann braucht neue Laufschuhe zum Joggen.', options: ['1. Stock', '2. Stock', 'anderer Stock'], answer: 1, why: 'Sportschuhe : 2e étage.' },
+      { q: 'Sie möchten Shampoo und Zahnpasta kaufen.', options: ['UG', 'EG', 'anderer Stock'], answer: 0, why: 'Shampooing et dentifrice = Drogerie, au sous-sol (UG).' },
+      { q: 'Sie möchten Ihr Fahrrad reparieren lassen.', options: ['UG', '4. Stock', 'anderer Stock'], answer: 2, why: 'Aucun rayon ne répare les vélos : il faut répondre « anderer Stock ».' },
     ],
   },
   {
@@ -111,12 +114,13 @@ export const A2_EXERCICES: Exercise[] = [
     module: 'horen',
     teil: 2,
     title: 'Une conversation : la semaine de Lena',
-    consigne: 'Écoutez la conversation une seule fois. Que fait Lena chaque jour ? Choisissez la bonne réponse.',
+    consigne: 'Lisez d’abord les activités a à i. Écoutez ensuite la conversation, une seule fois. Que fait Lena chaque jour ? Choisissez une activité par jour. Chaque lettre ne sert qu’une fois ; quatre activités ne servent pas.',
     plays: 1,
     sharedAudio: true,
     minutes: 5,
+    ads: LENA,
     items: [
-      { q: 'Montag', options: ['Schwimmbad', 'Deutschkurs', 'Arbeit'], answer: 1, why: '« Am Montag habe ich meinen Deutschkurs. »', script: [
+      { q: 'Montag', options: AI, answer: 6, why: 'g : « Am Montag habe ich meinen Deutschkurs. »', script: [
         { v: 'm', text: 'Lena, wollen wir diese Woche mal zusammen schwimmen gehen?' },
         { v: 'f', text: 'Gern, aber diese Woche ist schwierig. Am Montag habe ich meinen Deutschkurs.' },
         { v: 'm', text: 'Und am Dienstag?' },
@@ -125,10 +129,10 @@ export const A2_EXERCICES: Exercise[] = [
         { v: 'f', text: 'Am Donnerstag gehe ich mit meiner Schwester Kleider kaufen. Aber am Freitag habe ich frei. Da können wir schwimmen gehen!' },
         { v: 'm', text: 'Super, dann bis Freitag!' },
       ] },
-      { q: 'Dienstag', options: ['Kino', 'Sport', 'Oma besuchen'], answer: 2, why: '« Am Dienstag besuche ich meine Oma im Krankenhaus. »' },
-      { q: 'Mittwoch', options: ['arbeiten', 'kochen', 'Deutschkurs'], answer: 0, why: '« am Mittwoch muss ich lange arbeiten ».' },
-      { q: 'Donnerstag', options: ['zum Arzt gehen', 'einkaufen', 'schwimmen'], answer: 1, why: '« Kleider kaufen » avec sa sœur.' },
-      { q: 'Freitag', options: ['schwimmen', 'arbeiten', 'Oma besuchen'], answer: 0, why: '« am Freitag habe ich frei. Da können wir schwimmen gehen! »' },
+      { q: 'Dienstag', options: AI, answer: 4, why: 'e : « Am Dienstag besuche ich meine Oma im Krankenhaus. » Elle va à l’hôpital, mais pas chez le médecin (h).' },
+      { q: 'Mittwoch', options: AI, answer: 1, why: 'b : « am Mittwoch muss ich lange arbeiten ».' },
+      { q: 'Donnerstag', options: AI, answer: 8, why: 'i : « Kleider kaufen » avec sa sœur, elle fait des courses (einkaufen).' },
+      { q: 'Freitag', options: AI, answer: 2, why: 'c : « am Freitag habe ich frei. Da können wir schwimmen gehen! »' },
     ],
   },
   {
@@ -136,8 +140,8 @@ export const A2_EXERCICES: Exercise[] = [
     module: 'horen',
     teil: 3,
     title: 'Courtes conversations',
-    consigne: 'Écoutez chaque conversation (deux fois au maximum) et choisissez la bonne réponse.',
-    plays: 2,
+    consigne: 'Écoutez chaque conversation une seule fois, comme à l’examen, et choisissez la bonne réponse.',
+    plays: 1,
     minutes: 6,
     items: [
       { q: 'Was kauft die Frau?', options: ['Tomaten und Gurken', 'Gurken und Salat', 'nur Tomaten'], answer: 1, why: 'Il n’y a plus de tomates : elle prend les concombres et une salade.', script: [
@@ -205,7 +209,7 @@ export const A2_EXERCICES: Exercise[] = [
         'Dites quand vous arrivez.',
         'Demandez-lui d’acheter déjà les billets.',
       ],
-      model: 'Hallo Felix,\nes tut mir leid, mein Bus hat Verspätung. Ich komme erst um Viertel nach acht. Kannst du schon die Karten kaufen? Ich gebe dir das Geld später.\nBis gleich!\nAmadou',
+      model: 'Hallo Felix,\nes tut mir leid, mein Bus hat Verspätung. Ich komme erst um Viertel nach acht. Kannst du schon die Karten kaufen?\nBis gleich!\nAmadou',
     },
   },
   {

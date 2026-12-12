@@ -129,6 +129,15 @@ export const A1_EXERCICES: Exercise[] = [
         { v: 'm', text: 'Einfach, bitte.' },
         { v: 'f', text: 'Das macht acht Euro zwanzig.' },
       ] },
+      { q: 'Welches Zimmer hat Herr Okafor?', options: ['Zimmer 14', 'Zimmer 40', 'Zimmer 44'], answer: 0, why: '« vierzehn » = 14. Ne confondez pas avec vierzig (40).', script: [
+        { v: 'm', text: 'Guten Abend, ich habe ein Zimmer reserviert. Mein Name ist Okafor.' },
+        { v: 'f', text: 'Guten Abend, Herr Okafor. Sie haben Zimmer vierzehn, im ersten Stock. Das Frühstück ist von sieben bis zehn Uhr.' },
+        { v: 'm', text: 'Vielen Dank.' },
+      ] },
+      { q: 'Was macht die Frau am Samstag?', options: ['Sie geht ins Kino.', 'Sie besucht ihre Eltern.', 'Sie arbeitet.'], answer: 1, why: 'Samedi, elle rend visite à ses parents ; le cinéma, ce sera dimanche.', script: [
+        { v: 'm', text: 'Was machst du am Wochenende? Gehen wir zusammen ins Kino?' },
+        { v: 'f', text: 'Am Samstag kann ich nicht, da besuche ich meine Eltern in Hamburg. Aber am Sonntag gern!' },
+      ] },
     ],
   },
   {
@@ -149,6 +158,9 @@ export const A1_EXERCICES: Exercise[] = [
       { q: 'Der Flug nach Douala startet pünktlich.', options: RF, answer: 1, why: 'Le vol a une heure de retard.', script: [
         { v: 'n', text: 'Eine Information für die Fluggäste nach Douala: Ihr Flug hat eine Stunde Verspätung. Die neue Abflugzeit ist 22 Uhr 40.' },
       ] },
+      { q: 'Der Bus hält heute am Marktplatz.', options: RF, answer: 1, why: 'À cause de travaux, le bus ne s’arrête pas au Marktplatz aujourd’hui : il faut descendre à l’arrêt Rathaus.', script: [
+        { v: 'n', text: 'Liebe Fahrgäste, wegen Bauarbeiten hält die Linie 5 heute nicht am Marktplatz. Bitte steigen Sie an der Haltestelle Rathaus aus.' },
+      ] },
     ],
   },
   {
@@ -165,6 +177,15 @@ export const A1_EXERCICES: Exercise[] = [
       ] },
       { q: 'Wann möchte Tom ins Kino gehen?', options: ['heute Abend', 'morgen Abend', 'am Samstag'], answer: 1, why: '« Hast du morgen Abend Zeit? »', script: [
         { v: 'm', text: 'Hallo Lisa, hier ist Tom. Hast du morgen Abend Zeit? Ich möchte ins Kino gehen. Der Film beginnt um acht. Ruf mich bitte an!' },
+      ] },
+      { q: 'Wann ist der Termin?', options: ['um 10 Uhr', 'um 11 Uhr', 'um 12 Uhr'], answer: 1, why: '« nicht um zehn Uhr, sondern um elf Uhr » : c’est la deuxième heure qui compte.', script: [
+        { v: 'f', text: 'Hallo Herr Schulz, hier ist Andrea Krämer von der Firma Hansen. Unser Termin morgen ist nicht um zehn Uhr, sondern um elf Uhr. Bis morgen!' },
+      ] },
+      { q: 'Wo ist Daniel jetzt?', options: ['zu Hause', 'in der Schule', 'bei einem Freund'], answer: 2, why: '« Ich bin noch bei Paul » : il est chez un ami.', script: [
+        { v: 'm', text: 'Hallo Mama, ich bin’s, Daniel. Ich komme heute später nach Hause, so um acht. Ich bin noch bei Paul, wir lernen zusammen für den Test. Tschüss!' },
+      ] },
+      { q: 'Wann ist die Bibliothek am Samstag geöffnet?', options: ['von 10 bis 14 Uhr', 'von 10 bis 19 Uhr', 'gar nicht'], answer: 0, why: '« samstags von zehn bis vierzehn Uhr ». C’est le dimanche qu’elle est fermée.', script: [
+        { v: 'n', text: 'Guten Tag, hier ist die Stadtbibliothek. Unsere Öffnungszeiten: Montag bis Freitag von zehn bis neunzehn Uhr, samstags von zehn bis vierzehn Uhr. Sonntags ist die Bibliothek geschlossen.' },
       ] },
     ],
   },
@@ -185,6 +206,23 @@ export const A1_EXERCICES: Exercise[] = [
         { label: 'Kurszeit (vormittags / abends)', accept: ['abends', 'am Abend'] },
         { label: 'Zahlungsweise (bar / Überweisung)', accept: ['Überweisung', 'per Überweisung'] },
       ],
+    },
+  },
+  {
+    slug: 'schreiben-2',
+    module: 'schreiben',
+    teil: 2,
+    title: 'Écrire un court message',
+    consigne: 'Samedi, c’est votre anniversaire et vous faites une fête. Écrivez un e-mail à votre ami Jonas. Écrivez une ou deux phrases pour chaque point, avec une formule d’appel et une formule de fin.',
+    minutes: 12,
+    writing: {
+      words: 'environ 30 mots',
+      points: [
+        'Invitez Jonas à votre fête.',
+        'Dites quand et où a lieu la fête.',
+        'Demandez-lui d’apporter quelque chose.',
+      ],
+      model: 'Lieber Jonas,\nam Samstag habe ich Geburtstag und mache eine Party. Kommst du auch? Die Party beginnt um 19 Uhr bei mir zu Hause, in der Gartenstraße 3. Kannst du bitte Musik mitbringen?\nViele Grüße\nAmina',
     },
   },
 ];

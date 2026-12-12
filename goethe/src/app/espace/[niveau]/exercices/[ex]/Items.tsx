@@ -33,6 +33,8 @@ export default function Items({ items, tracks, plays, shared }: { items: Choice[
       {shared && tracks?.[0] && <div key={`p${round}`} className="sticky top-20 z-10"><Player src={tracks[0]} plays={plays ?? 2} /></div>}
       {items.map((item, i) => {
         const p = picked[i];
+        // Answers that are just a letter (a–i, X) sit on one compact row, as on the answer sheet.
+        const letters = item.options.every((o) => o.length === 1);
         return (
           <fieldset key={`${round}-${i}`} className="rounded-xl border border-rule bg-white p-5">
             <legend className="sr-only">Question {i + 1}</legend>
@@ -49,12 +51,12 @@ export default function Items({ items, tracks, plays, shared }: { items: Choice[
                 ))}
               </div>
             )}
-            <div className={`mt-3 grid gap-2 ${item.options.length === 2 ? 'grid-cols-2' : ''}`}>
+            <div className={`mt-3 grid gap-2 ${letters ? 'grid-cols-5 sm:grid-cols-10' : item.options.length === 2 ? 'grid-cols-2' : ''}`}>
               {item.options.map((o, j) => {
                 const state = p === null ? 'idle' : j === item.answer ? 'right' : j === p ? 'wrong' : 'idle';
                 const cls = state === 'right' ? 'border-green bg-green/15 text-navy-deep' : state === 'wrong' ? 'border-red-300 bg-red-50 text-red-800' : 'border-rule hover:border-navy';
                 return (
-                  <button key={j} type="button" lang="de" disabled={p !== null} onClick={() => setPicked((prev) => prev.map((v, k) => (k === i ? j : v)))} className={`rounded-lg border-2 px-4 py-2.5 text-left text-sm font-medium transition disabled:cursor-default ${cls}`}>
+                  <button key={j} type="button" lang="de" disabled={p !== null} onClick={() => setPicked((prev) => prev.map((v, k) => (k === i ? j : v)))} className={`rounded-lg border-2 py-2.5 text-sm font-medium transition disabled:cursor-default ${letters ? 'px-0 text-center' : 'px-4 text-left'} ${cls}`}>
                     {o}
                   </button>
                 );

@@ -196,7 +196,7 @@ export const A2_FICHES: Fiche[] = [
         ['wenn', 'si, quand', '**Wenn** ich Zeit **habe**, besuche ich dich.'],
         ['ob', 'si (question indirecte)', 'Ich weiß nicht, **ob** er morgen **kommt**.'],
       ] },
-      { type: 'p', text: 'Avec un verbe à particule, il se recolle : …, weil der Zug um acht **ankommt**. Avec le Perfekt, l’auxiliaire va tout au bout : …, weil ich krank **gewesen bin**.' },
+      { type: 'p', text: 'Avec un verbe à particule, il se recolle : …, weil der Zug um acht **ankommt**. Avec le Perfekt, l’auxiliaire va tout au bout : …, weil ich den Bus **verpasst habe**.' },
       { type: 'h', text: 'Quand la subordonnée vient en premier' },
       { type: 'p', text: 'La phrase principale commence alors par son verbe : **Wenn** es regnet, **bleibe** ich zu Hause. On a la structure « verbe, verbe ».' },
       { type: 'examples', items: [
