@@ -112,3 +112,16 @@ export const MENTIONS = [
 
 /** Official source to check dates, fees and the latest format. */
 export const GOETHE_URL = 'https://www.goethe.de/de/spr/prf.html';
+
+/**
+ * Course content open to every signed-in candidate, per level. While a level is
+ * closed, only staff accounts (the trainer proofreading it) can read it.
+ */
+export const CONTENT_OPEN: Record<Level['code'], boolean> = { A1: false, A2: false, B1: false, B2: false };
+
+/**
+ * true: the course notes and exercises open for anyone who has the link, without an
+ * account (pages stay out of search engines). A level not yet in CONTENT_OPEN shows a
+ * "version en relecture" banner. false: back to signed-in access as described above.
+ */
+export const OPEN_BY_LINK = true;
