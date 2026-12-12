@@ -79,8 +79,8 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
   const found = find(niveau, slug);
   if (!found) notFound();
   const { level, fiches, index, fiche } = found;
-  const { user, allowed, preview } = await contentAccess(level.code);
-  if (!user) redirect(`/connexion/?suite=/espace/${level.slug}/${fiche.slug}/`);
+  const { login, allowed, preview } = await contentAccess(level.code);
+  if (login) redirect(`/connexion/?suite=/espace/${level.slug}/${fiche.slug}/`);
   if (!allowed) return <Locked code={level.code} />;
   const prev = fiches[index - 1];
   const next = fiches[index + 1];

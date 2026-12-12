@@ -30,8 +30,8 @@ export default async function ExercisePage({ params }: { params: Promise<{ nivea
   const found = find(niveau, slug);
   if (!found) notFound();
   const { level, list, index, ex } = found;
-  const { user, allowed, preview } = await contentAccess(level.code);
-  if (!user) redirect(`/connexion/?suite=/espace/${level.slug}/exercices/${ex.slug}/`);
+  const { login, allowed, preview } = await contentAccess(level.code);
+  if (login) redirect(`/connexion/?suite=/espace/${level.slug}/exercices/${ex.slug}/`);
   if (!allowed) return <Locked code={level.code} />;
   const next = list[index + 1];
   const tracks = ex.module === 'horen' ? horenTracks(level.slug, ex.slug) : undefined;

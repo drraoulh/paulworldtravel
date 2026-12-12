@@ -17,8 +17,8 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
   const level = levelBySlug(niveau);
   const fiches = level && COURS[level.slug];
   if (!level || !fiches) notFound();
-  const { user, allowed, preview } = await contentAccess(level.code);
-  if (!user) redirect(`/connexion/?suite=/espace/${level.slug}/`);
+  const { login, allowed, preview } = await contentAccess(level.code);
+  if (login) redirect(`/connexion/?suite=/espace/${level.slug}/`);
   if (!allowed) return <Locked code={level.code} />;
 
   return (
@@ -26,7 +26,7 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
       {preview && <PreviewBanner />}
       <section className="border-b border-rule bg-white py-12">
         <Container>
-          <p className="text-sm"><Link href="/espace/" className="font-semibold text-slate hover:text-navy">← Mon espace</Link></p>
+          <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href="/espace/" className="font-semibold text-slate hover:text-navy">← Mon espace</Link><Link href={`/espace/${level.slug}/exercices/`} className="font-semibold text-green-ink hover:text-navy">Exercices par épreuve →</Link></p>
           <Overline dot>Goethe {level.code}</Overline>
           <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Fiches de cours {level.code}</h1>
           <p className="mt-3 max-w-2xl text-slate">{fiches.length} fiches pour apprendre les bases, dans l’ordre. Chaque fiche se termine par le vocabulaire à retenir et un petit test. Le bouton <Icon name="sound" className="inline h-4 w-4 text-green-ink" /> lit l’allemand à voix haute.</p>

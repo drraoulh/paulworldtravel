@@ -17,8 +17,8 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
   const level = levelBySlug(niveau);
   const list = level && EXERCICES[level.slug];
   if (!level || !list) notFound();
-  const { user, allowed, preview } = await contentAccess(level.code);
-  if (!user) redirect(`/connexion/?suite=/espace/${level.slug}/exercices/`);
+  const { login, allowed, preview } = await contentAccess(level.code);
+  if (login) redirect(`/connexion/?suite=/espace/${level.slug}/exercices/`);
   if (!allowed) return <Locked code={level.code} />;
 
   return (
@@ -26,7 +26,7 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
       {preview && <PreviewBanner />}
       <section className="border-b border-rule bg-white py-12">
         <Container>
-          <p className="text-sm"><Link href="/espace/" className="font-semibold text-slate hover:text-navy">← Mon espace</Link></p>
+          <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href="/espace/" className="font-semibold text-slate hover:text-navy">← Mon espace</Link><Link href={`/espace/${level.slug}/`} className="font-semibold text-green-ink hover:text-navy">Fiches de cours →</Link></p>
           <Overline dot>Goethe {level.code}</Overline>
           <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Exercices par épreuve</h1>
           <p className="mt-3 max-w-2xl text-slate">Chaque exercice reprend le format d’une partie de l’examen. Les enregistrements de l’épreuve Hören ne s’écoutent que le nombre de fois autorisé le jour de l’examen.</p>
