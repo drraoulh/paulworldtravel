@@ -238,7 +238,7 @@ export const A1_FICHES: Fiche[] = [
         { de: 'Wie spät ist es? – Es ist Viertel nach zehn.', fr: 'Quelle heure est-il ? – Il est 10 h 15.' },
         { de: 'Wann beginnt der Kurs? – Am Montag um 18 Uhr.', fr: 'Quand commence le cours ? – Lundi à 18 h.' },
         { de: 'Ich habe am 14. Februar Geburtstag.', fr: 'Mon anniversaire est le 14 février.' },
-        { de: 'Der Arzt hat von 8 bis 12 Uhr geöffnet.', fr: 'Le médecin est ouvert de 8 h à 12 h.' },
+        { de: 'Die Praxis ist von 8 bis 12 Uhr geöffnet.', fr: 'Le cabinet médical est ouvert de 8 h à 12 h.' },
       ] },
     ],
     vocab: [
@@ -714,7 +714,7 @@ export const A1_FICHES: Fiche[] = [
       { de: 'die Praxis', fr: 'le cabinet médical' },
       { de: 'die Tablette, -n', fr: 'le comprimé' },
       { de: 'das Rezept', fr: 'l’ordonnance' },
-      { de: 'die Schmerzen (pl.)', fr: 'la douleur' },
+      { de: 'die Schmerzen (pl.)', fr: 'les douleurs' },
       { de: 'die Versichertenkarte', fr: 'la carte d’assurance maladie' },
     ],
     quiz: [

@@ -4,7 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import Icon from '@/components/Icon';
 import { Container, Overline } from '@/components/ui';
 import { MODULES, levelBySlug, type ModuleKey } from '@/content/goethe';
-import { EXERCICES } from '@/content/cours';
+import { EXERCICES, courseHome } from '@/content/cours';
 import { contentAccess } from '@/lib/access';
 import Locked from '../Locked';
 import PreviewBanner from '../PreviewBanner';
@@ -21,12 +21,13 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
   if (login) redirect(`/connexion/?suite=/espace/${level.slug}/exercices/`);
   if (!allowed) return <Locked code={level.code} />;
 
+  const back = courseHome(level.slug, level.code);
   return (
     <>
       {preview && <PreviewBanner />}
       <section className="border-b border-rule bg-white py-12">
         <Container>
-          <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href="/espace/" className="font-semibold text-slate hover:text-navy">← Mon espace</Link><Link href={`/espace/${level.slug}/`} className="font-semibold text-green-ink hover:text-navy">Fiches de cours →</Link></p>
+          <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href={back.href} className="font-semibold text-slate hover:text-navy">{back.label}</Link><Link href={`/espace/${level.slug}/`} className="font-semibold text-green-ink hover:text-navy">Fiches de cours →</Link></p>
           <Overline dot>Goethe {level.code}</Overline>
           <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Exercices par épreuve</h1>
           <p className="mt-3 max-w-2xl text-slate">Chaque exercice reprend le format d’une partie de l’examen. Les enregistrements de l’épreuve Hören ne s’écoutent que le nombre de fois autorisé le jour de l’examen.</p>
@@ -49,7 +50,7 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
                         <Link href={`/espace/${level.slug}/exercices/${e.slug}/`} className="flex h-full flex-col rounded-2xl border border-rule bg-white p-5 shadow-sm transition hover:border-navy">
                           <span className="text-xs font-bold uppercase tracking-wide text-green-ink">Teil {e.teil}</span>
                           <span className="mt-1 font-bold text-navy-deep">{e.title}</span>
-                          <span className="mt-auto pt-3 text-sm text-slate">{e.items?.length ?? e.form?.fields.length} questions · environ {e.minutes} min</span>
+                          <span className="mt-auto pt-3 text-sm text-slate">{e.writing ? `1 texte, ${e.writing.words}` : `${e.items?.length ?? e.form?.fields.length} questions`} · environ {e.minutes} min</span>
                         </Link>
                       </li>
                     ))}
@@ -57,7 +58,7 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
                 ) : (
                   <p className="mt-4 rounded-2xl border border-dashed border-rule bg-white p-5 text-sm text-slate">{m.key === 'sprechen' ? 'L’entraînement à l’oral, avec enregistrement de votre voix et correction, arrive bientôt.' : 'Bientôt disponible.'}</p>
                 )}
-                {m.key === 'schreiben' && ex.length > 0 && <p className="mt-3 text-sm text-slate">Le Teil 2 (écrire un court message), corrigé automatiquement, arrive bientôt.</p>}
+                {m.key === 'schreiben' && ex.length > 0 && !ex.some((e) => e.writing) && <p className="mt-3 text-sm text-slate">Le Teil 2 (écrire un court message), corrigé automatiquement, arrive bientôt.</p>}
               </div>
             );
           })}
