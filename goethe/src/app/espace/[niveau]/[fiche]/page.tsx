@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import Rich from '@/components/Rich';
 import Say from '@/components/Say';
+import Speed from '@/components/Speed';
 import { Container, Overline } from '@/components/ui';
 import { MODULES, levelBySlug } from '@/content/goethe';
 import { COURS } from '@/content/cours';
@@ -96,6 +97,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
           <p lang="de" className="mt-1 text-lg italic text-slate">{fiche.de}</p>
           <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-navy"><strong>Objectif :</strong> {fiche.goal}</p>
           <p className="mt-3 flex flex-wrap gap-1.5 text-xs">Utile pour :{fiche.modules.map((m) => <span key={m} className="rounded-full bg-mist px-2.5 py-0.5 font-semibold text-navy">{MODULES[m].name}</span>)}</p>
+          <div className="mt-4"><Speed /></div>
         </Container>
       </section>
 
