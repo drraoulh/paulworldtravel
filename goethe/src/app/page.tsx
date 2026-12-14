@@ -4,6 +4,7 @@ import Icon from '@/components/Icon';
 import { Container, GlanceCard, OutlineLink, Overline, GreenLink } from '@/components/ui';
 import { LEVELS, MODULES } from '@/content/goethe';
 import { contact } from '@/content/contact';
+import { isOnline } from '@/content/cours';
 
 const levelPhotos: Record<string, { src: string; alt: string }> = {
   a1: { src: '/images/famille.jpg', alt: 'Une famille réunie qui se serre dans les bras' },
@@ -15,15 +16,15 @@ const levelPhotos: Record<string, { src: string; alt: string }> = {
 const platform = [
   { icon: 'book', title: 'Fiches de cours', text: 'Grammaire, vocabulaire par thème et méthode de chaque partie de l’épreuve, en français.' },
   { icon: 'check', title: 'Exercices', text: 'Des séries courtes par module pour fixer chaque point, avec la correction expliquée.' },
-  { icon: 'doc', title: 'Examens blancs', text: 'Le format réel : mêmes parties, même minutage, pour arriver serein le jour de l’examen.' },
-  { icon: 'chart', title: 'Suivi de progression', text: 'Vos points sur 100 par module et ce qu’il reste à travailler pour atteindre 60.' },
+  { icon: 'doc', title: 'Examens blancs', text: 'Le format réel : mêmes parties, même minutage, pour arriver serein le jour de l’examen. Bientôt en ligne.' },
+  { icon: 'chart', title: 'Suivi de progression', text: 'Vos points sur 100 par module et ce qu’il reste à travailler pour atteindre 60. Bientôt en ligne.' },
 ];
 
 const faq = [
   { q: 'Quel niveau dois-je passer ?', a: 'Cela dépend de votre projet : A1 pour le regroupement familial, B1 pour l’Ausbildung et la plupart des emplois, B2 pour les études et les métiers qualifiés. Un conseiller vous oriente gratuitement sur WhatsApp.' },
   { q: 'Les cours sont-ils en ligne ou en présentiel ?', a: 'Les deux. La plateforme fonctionne sur téléphone et ordinateur, et des cours en salle ont lieu dans nos bureaux de Douala (Bonabo) et de Yaoundé (Essos).' },
   { q: 'Est-ce que vous délivrez le Goethe-Zertifikat ?', a: 'Non. L’examen est organisé par le Goethe-Institut et ses centres agréés. Nous vous y préparons et vous aidons à vous inscrire à une session.' },
-  { q: 'Quand la plateforme ouvre-t-elle ?', a: 'Les entraînements en ligne ouvrent très bientôt. Laissez-nous votre numéro sur WhatsApp : vous serez prévenu dès l’ouverture, avec le tarif de lancement.' },
+  { q: 'La plateforme est-elle ouverte ?', a: 'Oui pour l’A1 et l’A2 : les fiches de cours avec audio et les exercices au format de l’examen sont en ligne. Le B1 et le B2 sont en préparation ; laissez-nous votre numéro sur WhatsApp pour être prévenu de leur ouverture.' },
 ];
 
 export default function Home() {
@@ -71,6 +72,7 @@ export default function Home() {
                   <div className="flex flex-1 flex-col p-5">
                     <h3 className="text-lg font-bold">Goethe {l.code}</h3>
                     <p className="mt-1 text-sm text-slate">{l.uses.join(' · ')}</p>
+                    {isOnline(l.slug) && <p className="mt-3 self-start rounded-full bg-green/20 px-2.5 py-0.5 text-xs font-bold text-green-ink">Cours en ligne</p>}
                     <span className="mt-auto pt-4 text-sm font-bold text-green-ink">Explorer ›</span>
                   </div>
                 </Link>
@@ -129,8 +131,17 @@ export default function Home() {
                 <div className="flex flex-1 flex-col p-5 text-center">
                   <h3 className="font-bold">Préparation Goethe {l.code}</h3>
                   <p className="mt-1 text-sm text-slate">{Object.values(MODULES).map((m) => m.name).join(' · ')}</p>
-                  <p className="mt-3 text-sm font-bold text-navy">Ouverture prochaine</p>
-                  <a href={`${contact.whatsapp}?text=${encodeURIComponent(`Bonjour, je souhaite être prévenu de l’ouverture de la préparation Goethe ${l.code}.`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 rounded-full bg-green px-5 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover">Être prévenu</a>
+                  {isOnline(l.slug) ? (
+                    <>
+                      <p className="mt-3 text-sm font-bold text-green-ink">Cours et exercices en ligne</p>
+                      <Link href={`/espace/${l.slug}/`} className="mt-4 rounded-full bg-green px-5 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover">Commencer</Link>
+                    </>
+                  ) : (
+                    <>
+                      <p className="mt-3 text-sm font-bold text-navy">Ouverture prochaine</p>
+                      <a href={`${contact.whatsapp}?text=${encodeURIComponent(`Bonjour, je souhaite être prévenu de l’ouverture de la préparation Goethe ${l.code}.`)}`} target="_blank" rel="noopener noreferrer" className="mt-4 rounded-full bg-green px-5 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover">Être prévenu</a>
+                    </>
+                  )}
                 </div>
               </li>
             ))}

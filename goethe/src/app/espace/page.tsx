@@ -5,7 +5,7 @@ import Icon from '@/components/Icon';
 import { Container, Overline } from '@/components/ui';
 import { LEVELS, MODULES } from '@/content/goethe';
 import { contact } from '@/content/contact';
-import { COURS, EXERCICES } from '@/content/cours';
+import { COURS, EXERCICES, isOnline } from '@/content/cours';
 import { contentAccess } from '@/lib/access';
 import { supabaseConfigured } from '@/lib/supabase/config';
 import { createClient } from '@/lib/supabase/server';
@@ -86,6 +86,10 @@ export default async function Espace() {
               })}
             </ul>
           </div>
+
+          {LEVELS.some((l) => l.slug !== level.slug && isOnline(l.slug)) && (
+            <p className="mt-4 text-sm text-slate">Aussi en ligne : {LEVELS.filter((l) => l.slug !== level.slug && isOnline(l.slug)).map((l, i) => <span key={l.slug}>{i > 0 && ' · '}<Link href={`/espace/${l.slug}/`} className="font-semibold text-navy underline underline-offset-4">cours Goethe {l.code}</Link></span>)}</p>
+          )}
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-rule bg-white p-6 shadow-sm sm:p-8">

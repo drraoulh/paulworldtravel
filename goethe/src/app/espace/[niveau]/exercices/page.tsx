@@ -4,7 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import Icon from '@/components/Icon';
 import { Container, Overline } from '@/components/ui';
 import { MODULES, levelBySlug, type ModuleKey } from '@/content/goethe';
-import { EXERCICES } from '@/content/cours';
+import { EXERCICES, courseHome } from '@/content/cours';
 import { contentAccess } from '@/lib/access';
 import Locked from '../Locked';
 import PreviewBanner from '../PreviewBanner';
@@ -21,12 +21,13 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
   if (login) redirect(`/connexion/?suite=/espace/${level.slug}/exercices/`);
   if (!allowed) return <Locked code={level.code} />;
 
+  const back = courseHome(level.slug, level.code);
   return (
     <>
       {preview && <PreviewBanner />}
       <section className="border-b border-rule bg-white py-12">
         <Container>
-          <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href="/espace/" className="font-semibold text-slate hover:text-navy">← Mon espace</Link><Link href={`/espace/${level.slug}/`} className="font-semibold text-green-ink hover:text-navy">Fiches de cours →</Link></p>
+          <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href={back.href} className="font-semibold text-slate hover:text-navy">{back.label}</Link><Link href={`/espace/${level.slug}/`} className="font-semibold text-green-ink hover:text-navy">Fiches de cours →</Link></p>
           <Overline dot>Goethe {level.code}</Overline>
           <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Exercices par épreuve</h1>
           <p className="mt-3 max-w-2xl text-slate">Chaque exercice reprend le format d’une partie de l’examen. Les enregistrements de l’épreuve Hören ne s’écoutent que le nombre de fois autorisé le jour de l’examen.</p>

@@ -119,7 +119,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
 
           <nav className="flex flex-wrap justify-between gap-3 pt-8 text-sm font-semibold">
             {prev ? <Link href={`/espace/${level.slug}/${prev.slug}/`} className="rounded-full border-2 border-navy px-5 py-2 text-navy hover:bg-navy hover:text-white">← {prev.title}</Link> : <span />}
-            {next ? <Link href={`/espace/${level.slug}/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{next.title} →</Link> : <Link href={`/espace/${level.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">Toutes les fiches</Link>}
+            {next ? <Link href={`/espace/${level.slug}/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{next.title} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">Passer aux exercices →</Link>}
           </nav>
         </Container>
       </article>
