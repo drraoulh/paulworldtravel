@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import Rich from '@/components/Rich';
 import Say from '@/components/Say';
+import Letter from '@/components/Letter';
 import Speed from '@/components/Speed';
 import { Container, Overline } from '@/components/ui';
 import { MODULES, levelBySlug } from '@/content/goethe';
@@ -51,12 +52,18 @@ function BlockView({ b, level }: { b: Block; level: string }) {
             <table className="w-full min-w-[28rem] text-left text-sm">
               {b.head.some(Boolean) && <thead className="bg-navy text-white"><tr>{b.head.map((h, i) => <th key={i} className="px-4 py-2.5 font-semibold">{h}</th>)}</tr></thead>}
               <tbody className="divide-y divide-rule">
-                {b.rows.map((r, i) => <tr key={i} className="even:bg-mist/50">{r.map((c, j) => <td key={j} className={`px-4 py-2.5 align-top ${j === 0 ? 'font-semibold text-navy' : 'text-slate'}`}><Rich text={c} /></td>)}</tr>)}
+                {b.rows.map((r, i) => <tr key={i} className="even:bg-mist/50">{r.map((c, j) => <td key={j} className={`px-4 py-2.5 align-top ${j === 0 ? 'font-semibold text-navy' : 'text-slate'}`}>{b.say?.includes(j) ? <span className="flex items-start gap-1"><Say {...sayProps(c, level)} /><span lang="de" className="pt-1"><Rich text={c} /></span></span> : <Rich text={c} />}</td>)}</tr>)}
               </tbody>
             </table>
           </div>
           {b.note && <figcaption className="mt-2 text-xs text-slate">{b.note}</figcaption>}
         </figure>
+      );
+    case 'letters':
+      return (
+        <div className="grid grid-cols-5 gap-2 sm:grid-cols-6">
+          {b.items.map((x) => <Letter key={x.l} l={x.l} fr={x.fr} say={x.say} src={sayProps(x.say, level).src} />)}
+        </div>
       );
     case 'examples':
       return (
@@ -110,7 +117,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
             {fiche.vocab.map((v) => (
               <li key={v.de} className="flex items-center gap-2 bg-white px-4 py-2.5">
                 <Say {...sayProps(v.de, level.slug)} />
-                <span lang="de" className="font-semibold text-navy">{v.de}</span>
+                <span><span lang="de" className="block font-semibold text-navy">{v.de}</span>{v.pron && <span className="block text-xs italic text-slate">« {v.pron} »</span>}</span>
                 <span className="ml-auto text-right text-sm text-slate">{v.fr}</span>
               </li>
             ))}
