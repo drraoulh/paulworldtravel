@@ -24,7 +24,7 @@ const faq = [
   { q: 'Quel niveau dois-je passer ?', a: 'Cela dépend de votre projet : A1 pour le regroupement familial, B1 pour l’Ausbildung et la plupart des emplois, B2 pour les études et les métiers qualifiés. Un conseiller vous oriente gratuitement sur WhatsApp.' },
   { q: 'Les cours sont-ils en ligne ou en présentiel ?', a: 'Les deux. La plateforme fonctionne sur téléphone et ordinateur, et des cours en salle ont lieu dans nos bureaux de Douala (Bonabo) et de Yaoundé (Essos).' },
   { q: 'Est-ce que vous délivrez le Goethe-Zertifikat ?', a: 'Non. L’examen est organisé par le Goethe-Institut et ses centres agréés. Nous vous y préparons et vous aidons à vous inscrire à une session.' },
-  { q: 'La plateforme est-elle ouverte ?', a: 'Oui pour l’A1 et l’A2 : les fiches de cours avec audio et les exercices au format de l’examen sont en ligne. Le B1 et le B2 sont en préparation ; laissez-nous votre numéro sur WhatsApp pour être prévenu de leur ouverture.' },
+  { q: 'La plateforme est-elle ouverte ?', a: 'Oui pour l’A1, l’A2 et le B1 : les fiches de cours avec audio et les exercices au format de l’examen sont en ligne. Le B2 est en préparation ; laissez-nous votre numéro sur WhatsApp pour être prévenu de son ouverture.' },
 ];
 
 export default function Home() {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Icon from './Icon';
+import { applySpeed, getSpeed } from './Speed';
 
 let current: HTMLAudioElement | null = null;
 
@@ -15,12 +16,13 @@ export default function Say({ text, src }: { text: string; src?: string }) {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     if (src) {
       current = new Audio(src);
+      applySpeed(current);
       current.play().catch(() => {});
       return;
     }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'de-DE';
-    u.rate = 0.85;
+    u.rate = 0.85 * getSpeed();
     const voice = window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith('de'));
     if (voice) u.voice = voice;
     window.speechSynthesis.speak(u);

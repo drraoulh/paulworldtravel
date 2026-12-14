@@ -14,6 +14,8 @@ export interface Choice {
   why: string;
   /** Hören: who says what, in order. f = female voice, m = male voice, n = announcer. */
   script?: { v: 'f' | 'm' | 'n'; text: string }[];
+  /** Hören B1 part 1: second question on the previous item's recording (no player of its own). */
+  sameAudio?: boolean;
   /** Lesen part 2: the two short texts to choose from (a, b). */
   docs?: string[];
   /** Lesen part 3: the notice the statement is about. */
