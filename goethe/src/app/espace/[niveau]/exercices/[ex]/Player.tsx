@@ -6,8 +6,8 @@ import Speed, { applySpeed } from '@/components/Speed';
 
 let current: HTMLAudioElement | null = null;
 
-/** Plays a Hören track at most `plays` times, as in the exam. */
-export default function Player({ src, plays }: { src: string; plays: number }) {
+/** Plays a Hören track at most `plays` times, as in the exam. exam: natural speed only, as on exam day. */
+export default function Player({ src, plays, exam }: { src: string; plays: number; exam?: boolean }) {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [used, setUsed] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -19,7 +19,7 @@ export default function Player({ src, plays }: { src: string; plays: number }) {
     if (playing || left <= 0) return;
     current?.pause();
     const a = new Audio(src);
-    applySpeed(a);
+    if (exam) a.preservesPitch = true; else applySpeed(a);
     audio.current = a;
     current = a;
     a.ontimeupdate = () => setProgress(a.duration ? a.currentTime / a.duration : 0);
@@ -38,7 +38,7 @@ export default function Player({ src, plays }: { src: string; plays: number }) {
         <div className="h-1.5 overflow-hidden rounded-full bg-white/20"><div className="h-full bg-green transition-[width]" style={{ width: `${progress * 100}%` }} /></div>
         <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-white/80">{playing ? 'Écoute en cours…' : left > 0 ? `${left} écoute${left > 1 ? 's' : ''} restante${left > 1 ? 's' : ''}` : 'Plus d’écoute possible, comme à l’examen.'}</p>
-        {!playing && left > 0 && <Speed dark />}
+        {!playing && left > 0 && !exam && <Speed dark />}
         </div>
       </div>
     </div>
