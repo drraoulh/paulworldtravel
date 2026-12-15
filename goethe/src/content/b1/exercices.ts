@@ -8,7 +8,7 @@ import type { Exercise } from '../a1/exercices';
 
 const RF = ['Richtig', 'Falsch'];
 const JN = ['Ja', 'Nein'];
-const AJ = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'X'];
+const AJ = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', '0'];
 const WHO = ['Moderatorin', 'Herr Becker', 'Frau Yilmaz'];
 
 export const B1_EXERCICES: Exercise[] = [
@@ -51,7 +51,7 @@ export const B1_EXERCICES: Exercise[] = [
     module: 'lesen',
     teil: 3,
     title: 'Trouver la bonne annonce',
-    consigne: 'Lisez les sept situations et les dix annonces a à j. Quelle annonce correspond ? Chaque annonce ne sert qu’une fois. Pour une situation, aucune annonce ne convient : répondez X.',
+    consigne: 'Lisez les sept situations et les dix annonces a à j. Quelle annonce correspond ? Chaque annonce ne sert qu’une fois. Pour une situation, aucune annonce ne convient : répondez 0, comme à l’examen.',
     minutes: 12,
     ads: [
       'Gitarrenunterricht für Erwachsene – Anfänger willkommen! Abends, kleine Gruppen. Musikschule Klang',
@@ -72,7 +72,7 @@ export const B1_EXERCICES: Exercise[] = [
       { q: 'Ein Freund sucht einen Job nur für das Wochenende.', options: AJ, answer: 6, why: 'g : le samedi au supermarché.' },
       { q: 'Sie haben eine Stelle gefunden und brauchen Hilfe beim Umzug in die neue Stadt.', options: AJ, answer: 9, why: 'j : aide au déménagement avec camionnette.' },
       { q: 'Ihre Kollegin möchte ein Instrument lernen, hat aber nur abends Zeit.', options: AJ, answer: 0, why: 'a : guitare pour adultes débutants, le soir.' },
-      { q: 'Sie suchen einen Yogakurs am Morgen.', options: AJ, answer: 10, why: 'Aucune annonce ne propose de yoga : X. Le groupe de course (i) n’est pas du yoga.' },
+      { q: 'Sie suchen einen Yogakurs am Morgen.', options: AJ, answer: 10, why: 'Aucune annonce ne propose de yoga : 0. Le groupe de course (i) n’est pas du yoga.' },
     ],
   },
   {
@@ -189,6 +189,7 @@ export const B1_EXERCICES: Exercise[] = [
       { q: 'Tim ist wegen seiner eigenen Arbeit nach Bonn gezogen.', options: RF, answer: 1, why: 'C’est sa femme qui a trouvé un poste à l’université.' },
       { q: 'Tim arbeitet zurzeit nicht.', options: RF, answer: 0, why: '« Im Moment bin ich in Elternzeit » : congé parental.' },
       { q: 'Die Tochter geht schon in die Kita.', options: RF, answer: 1, why: 'Elle ira à la crèche à partir de mars.' },
+      { q: 'Sabine und Tim möchten sich in Zukunft öfter treffen.', options: RF, answer: 0, why: '« können wir uns öfter treffen! » — « Unbedingt! »' },
     ],
   },
   {
