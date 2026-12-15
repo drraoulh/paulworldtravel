@@ -31,6 +31,10 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
           <Overline dot>Goethe {level.code}</Overline>
           <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Fiches de cours {level.code}</h1>
           <p className="mt-3 max-w-2xl text-slate">{fiches.length} fiches pour apprendre les bases, dans l’ordre. Chaque fiche se termine par le vocabulaire à retenir et un petit test. Le bouton <Icon name="sound" className="inline h-4 w-4 text-green-ink" /> lit l’allemand à voix haute.</p>
+          <Link href={`/espace/${level.slug}/examen/`} className="mt-6 flex max-w-2xl flex-wrap items-center justify-between gap-4 rounded-xl bg-navy p-5 text-white transition hover:bg-navy-deep">
+            <span><span className="block text-lg font-bold">Examen blanc Goethe {level.code}</span><span className="text-sm text-white/80">Lesen, Hören, Schreiben, Sprechen : le format réel, chronométré et noté</span></span>
+            <span className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep">Passer l’examen</span>
+          </Link>
         </Container>
       </section>
       <section className="bg-mist py-12">
