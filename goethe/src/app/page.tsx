@@ -16,7 +16,7 @@ const levelPhotos: Record<string, { src: string; alt: string }> = {
 const platform = [
   { icon: 'book', title: 'Fiches de cours', text: 'Grammaire, vocabulaire par thème et méthode de chaque partie de l’épreuve, en français.' },
   { icon: 'check', title: 'Exercices', text: 'Des séries courtes par module pour fixer chaque point, avec la correction expliquée.' },
-  { icon: 'doc', title: 'Examens blancs', text: 'Le format réel : mêmes parties, même minutage, pour arriver serein le jour de l’examen. Bientôt en ligne.' },
+  { icon: 'doc', title: 'Examens blancs', text: 'Le format réel : mêmes parties, même minutage, pour arriver serein le jour de l’examen. Un examen complet par niveau, en ligne.' },
   { icon: 'chart', title: 'Suivi de progression', text: 'Vos points sur 100 par module et ce qu’il reste à travailler pour atteindre 60. Bientôt en ligne.' },
 ];
 
@@ -24,7 +24,7 @@ const faq = [
   { q: 'Quel niveau dois-je passer ?', a: 'Cela dépend de votre projet : A1 pour le regroupement familial, B1 pour l’Ausbildung et la plupart des emplois, B2 pour les études et les métiers qualifiés. Un conseiller vous oriente gratuitement sur WhatsApp.' },
   { q: 'Les cours sont-ils en ligne ou en présentiel ?', a: 'Les deux. La plateforme fonctionne sur téléphone et ordinateur, et des cours en salle ont lieu dans nos bureaux de Douala (Bonabo) et de Yaoundé (Essos).' },
   { q: 'Est-ce que vous délivrez le Goethe-Zertifikat ?', a: 'Non. L’examen est organisé par le Goethe-Institut et ses centres agréés. Nous vous y préparons et vous aidons à vous inscrire à une session.' },
-  { q: 'La plateforme est-elle ouverte ?', a: 'Oui, pour les quatre niveaux : A1, A2, B1 et B2. Les fiches de cours avec audio et les exercices au format de l’examen sont en ligne. Les examens blancs chronométrés arrivent ensuite.' },
+  { q: 'La plateforme est-elle ouverte ?', a: 'Oui, pour les quatre niveaux : A1, A2, B1 et B2. Les fiches de cours avec audio et les exercices au format de l’examen sont en ligne. Chaque niveau a aussi son examen blanc complet et chronométré, avec la note sur le barème du Goethe.' },
 ];
 
 export default function Home() {

@@ -1,0 +1,22 @@
+/** The candidate's last mock-exam result per module, kept in this browser only. */
+export type Result = { points: number; max: number; date: string };
+
+const key = (level: string) => `goethe-examen-${level}`;
+
+export function loadResults(level: string): Record<string, Result> {
+  try {
+    return JSON.parse(localStorage.getItem(key(level)) ?? '{}');
+  } catch {
+    return {};
+  }
+}
+
+export function saveResult(level: string, module: string, points: number, max: number) {
+  try {
+    const all = loadResults(level);
+    all[module] = { points: Math.round(points), max, date: new Date().toISOString() };
+    localStorage.setItem(key(level), JSON.stringify(all));
+  } catch {
+    /* private browsing: the result is simply not kept */
+  }
+}

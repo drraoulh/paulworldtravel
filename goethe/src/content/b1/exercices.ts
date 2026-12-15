@@ -189,7 +189,6 @@ export const B1_EXERCICES: Exercise[] = [
       { q: 'Tim ist wegen seiner eigenen Arbeit nach Bonn gezogen.', options: RF, answer: 1, why: 'C’est sa femme qui a trouvé un poste à l’université.' },
       { q: 'Tim arbeitet zurzeit nicht.', options: RF, answer: 0, why: '« Im Moment bin ich in Elternzeit » : congé parental.' },
       { q: 'Die Tochter geht schon in die Kita.', options: RF, answer: 1, why: 'Elle ira à la crèche à partir de mars.' },
-      { q: 'Sabine und Tim möchten sich in Zukunft öfter treffen.', options: RF, answer: 0, why: '« können wir uns öfter treffen! » — « Unbedingt! »' },
     ],
   },
   {
