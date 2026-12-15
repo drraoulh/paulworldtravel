@@ -22,6 +22,12 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
   if (!allowed) return <Locked code={level.code} />;
 
   const back = courseHome(level.slug, level.code);
+  // The first step of the path: the alphabet (A1) or a review of the level below.
+  const intro = fiches[0]?.slug === 'alphabet'
+    ? { n: 2, t: 'Commencer par l’alphabet', d: 'Les lettres, puis comment elles forment les mots' }
+    : fiches[0]?.slug.startsWith('bases-')
+      ? { n: 1, t: 'Revoir les bases', d: 'L’essentiel du niveau précédent, en 10 minutes' }
+      : null;
   return (
     <>
       {preview && <PreviewBanner />}
@@ -33,8 +39,8 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
           <p className="mt-3 max-w-2xl text-slate">{fiches.length} fiches pour apprendre les bases, dans l’ordre. Chaque fiche se termine par le vocabulaire à retenir et un petit test. Le bouton <Icon name="sound" className="inline h-4 w-4 text-green-ink" /> lit l’allemand à voix haute.</p>
           <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ...(fiches[0]?.slug === 'alphabet' ? [{ href: `/espace/${level.slug}/alphabet/`, t: 'Commencer par l’alphabet', d: 'Les lettres, puis comment elles forment les mots' }] : []),
-              { href: `/espace/${level.slug}/${fiches[0]?.slug === 'alphabet' ? fiches[2]?.slug ?? '' : fiches[0]?.slug ?? ''}/`, t: 'Suivre les fiches de cours', d: `${fiches[0]?.slug === 'alphabet' ? fiches.length - 2 : fiches.length} fiches dans l’ordre, avec audio` },
+              ...(intro ? [{ href: `/espace/${level.slug}/${fiches[0].slug}/`, t: intro.t, d: intro.d }] : []),
+              { href: `/espace/${level.slug}/${fiches[intro?.n ?? 0]?.slug ?? ''}/`, t: 'Suivre les fiches de cours', d: `${fiches.length - (intro?.n ?? 0)} fiches dans l’ordre, avec audio` },
               { href: `/espace/${level.slug}/exercices/`, t: 'S’entraîner par épreuve', d: 'Lesen, Hören, Schreiben, Sprechen' },
               { href: `/espace/${level.slug}/examen/`, t: 'Passer l’examen blanc', d: 'Le format réel, chronométré et noté' },
             ].map((s, i) => (
