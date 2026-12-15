@@ -10,8 +10,8 @@ import b2 from '../b2/audio.json';
 
 const CLIPS: Record<string, Record<string, string>> = { a1, a2, b1, b2 };
 
-/** The text actually read aloud: drops plural marks (", -e") and French notes in brackets. */
-export const spoken = (s: string) => s.split(/\s*\(/)[0].replace(/,\s*(¨?-\w*|-|¨)$/, '').replace(/([,.!?])\n/g, '$1 ').replace(/\n/g, ', ').trim();
+/** The text actually read aloud: drops plural marks (", -e") and French notes in brackets; reads an arrow as a pause. */
+export const spoken = (s: string) => s.split(/\s*\(/)[0].replace(/,\s*(¨?-\w*|-|¨)$/, '').replace(/([,.!?])\n/g, '$1 ').replace(/\n/g, ', ').replace(/\s*→\s*/g, ', ').trim();
 
 export function audioFor(text: string, level = 'a1'): { say: string; src?: string } {
   const say = spoken(text);

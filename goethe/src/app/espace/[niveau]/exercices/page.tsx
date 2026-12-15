@@ -62,6 +62,10 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
               </div>
             );
           })}
+          <Link href={`/espace/${level.slug}/examen/`} className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-navy p-6 text-white transition hover:bg-navy-deep">
+            <span><span className="block text-lg font-bold">Prêt ? Passez l’examen blanc {level.code}</span><span className="text-sm text-white/80">Les 4 épreuves dans les conditions du jour J, avec votre note à la fin</span></span>
+            <span className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep">Passer l’examen</span>
+          </Link>
         </Container>
       </section>
     </>
