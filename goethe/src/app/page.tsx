@@ -14,7 +14,7 @@ const levelPhotos: Record<string, { src: string; alt: string }> = {
 };
 
 const platform = [
-  { icon: 'book', title: 'Fiches de cours', text: 'Grammaire, vocabulaire par thème et méthode de chaque partie de l’épreuve, en français.' },
+  { icon: 'book', title: 'Leçons par niveau', text: 'Chaque leçon : un objectif, la grammaire, le vocabulaire, une écoute et un exercice type examen. Explications en français jusqu’à l’A2.' },
   { icon: 'check', title: 'Exercices', text: 'Des séries courtes par module pour fixer chaque point, avec la correction expliquée.' },
   { icon: 'doc', title: 'Examens blancs', text: 'Le format réel : mêmes parties, même minutage, pour arriver serein le jour de l’examen. Un examen complet par niveau, en ligne.' },
   { icon: 'chart', title: 'Suivi de progression', text: 'Vos points sur 100 par module et ce qu’il reste à travailler pour atteindre 60. Bientôt en ligne.' },
@@ -24,7 +24,7 @@ const faq = [
   { q: 'Quel niveau dois-je passer ?', a: 'Cela dépend de votre projet : A1 pour le regroupement familial, B1 pour l’Ausbildung et la plupart des emplois, B2 pour les études et les métiers qualifiés. Un conseiller vous oriente gratuitement sur WhatsApp.' },
   { q: 'Les cours sont-ils en ligne ou en présentiel ?', a: 'Les deux. La plateforme fonctionne sur téléphone et ordinateur, et des cours en salle ont lieu dans nos bureaux de Douala (Bonabo) et de Yaoundé (Essos).' },
   { q: 'Est-ce que vous délivrez le Goethe-Zertifikat ?', a: 'Non. L’examen est organisé par le Goethe-Institut et ses centres agréés. Nous vous y préparons et vous aidons à vous inscrire à une session.' },
-  { q: 'La plateforme est-elle ouverte ?', a: 'Oui, pour les quatre niveaux : A1, A2, B1 et B2. Les fiches de cours avec audio et les exercices au format de l’examen sont en ligne. Chaque niveau a aussi son examen blanc complet et chronométré, avec la note sur le barème du Goethe.' },
+  { q: 'La plateforme est-elle ouverte ?', a: 'Oui, pour les quatre niveaux : A1, A2, B1 et B2. Les leçons avec audio et les exercices au format de l’examen sont en ligne. Chaque niveau a aussi son examen blanc complet et chronométré, avec la note sur le barème du Goethe.' },
 ];
 
 export default function Home() {
@@ -34,7 +34,8 @@ export default function Home() {
       <section className="border-b border-rule">
         <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
           <div>
-            <Overline dot>Goethe-Zertifikat · A1 à B2</Overline>
+            <Overline dot>Allemand · niveaux A1 à B2</Overline>
+            <p className="mt-5 rounded-xl border-2 border-navy bg-mist p-4 text-base font-bold leading-snug text-navy-deep sm:text-lg">Site d’apprentissage complémentaire, non affilié au Goethe-Institut. Il prépare aux examens Goethe-Zertifikat A1 à B2.</p>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] sm:text-5xl">La préparation qui vous mène au certificat d’allemand dont votre projet a besoin.</h1>
             <p className="mt-6 max-w-xl text-lg text-slate">Un parcours pas à pas pour chaque niveau, des examens blancs au format réel et un suivi de vos points, pour réussir les quatre modules du premier coup.</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -48,7 +49,7 @@ export default function Home() {
               <Image src="/images/cours-en-ligne.jpg" alt="Une candidate suit un cours d’allemand en ligne avec un casque-micro" fill priority sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
             </div>
             <div className="relative z-10 mt-4 w-full sm:-mt-24 sm:ml-auto sm:w-72 lg:absolute lg:-bottom-8 lg:-left-10 lg:mt-0">
-              <GlanceCard title="Le Goethe en bref" rows={[['Langue', 'Allemand'], ['Niveaux préparés', 'A1 à B2'], ['Modules', 'Lesen · Hören · Schreiben · Sprechen'], ['Réussite', '60 / 100']]} />
+              <GlanceCard title="L’examen en bref" rows={[['Langue', 'Allemand'], ['Niveaux préparés', 'A1 à B2'], ['Modules', 'Lesen · Hören · Schreiben · Sprechen'], ['Réussite', '60 / 100']]} />
             </div>
           </div>
         </Container>
@@ -70,7 +71,7 @@ export default function Home() {
                     <span className="absolute left-3 top-3 rounded-md bg-green px-2.5 py-1 text-sm font-extrabold text-navy-deep">{l.code}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <h3 className="text-lg font-bold">Goethe {l.code}</h3>
+                    <h3 className="text-lg font-bold">Niveau {l.code}</h3>
                     <p className="mt-1 text-sm text-slate">{l.uses.join(' · ')}</p>
                     {isOnline(l.slug) && <p className="mt-3 self-start rounded-full bg-green/20 px-2.5 py-0.5 text-xs font-bold text-green-ink">Cours en ligne</p>}
                     <span className="mt-auto pt-4 text-sm font-bold text-green-ink">Explorer ›</span>

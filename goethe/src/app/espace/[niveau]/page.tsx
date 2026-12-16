@@ -34,13 +34,13 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
       <section className="border-b border-rule bg-white py-12">
         <Container>
           <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href={back.href} className="font-semibold text-slate hover:text-navy">{back.label}</Link><span className="flex flex-wrap gap-x-5 gap-y-2"><Link href={`/espace/${level.slug}/exercices/`} className="font-semibold text-green-ink hover:text-navy">Exercices par épreuve →</Link><Link href={`/espace/${level.slug}/examen/`} className="font-semibold text-green-ink hover:text-navy">Examen blanc →</Link></span></p>
-          <Overline dot>Goethe {level.code}</Overline>
-          <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Fiches de cours {level.code}</h1>
-          <p className="mt-3 max-w-2xl text-slate">{fiches.length} fiches pour apprendre les bases, dans l’ordre. Chaque fiche se termine par le vocabulaire à retenir et un petit test. Le bouton <Icon name="sound" className="inline h-4 w-4 text-green-ink" /> lit l’allemand à voix haute.</p>
+          <Overline dot>Niveau {level.code} (CECR)</Overline>
+          <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Leçons {level.code}</h1>
+          <p className="mt-3 max-w-2xl text-slate">{fiches.length} leçons à suivre dans l’ordre. Chaque leçon donne un objectif clair, puis la grammaire, le vocabulaire, un exercice d’écoute, un exercice type examen et un petit test. Le bouton <Icon name="sound" className="inline h-4 w-4 text-green-ink" /> lit l’allemand à voix haute.</p>
           <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ...(intro ? [{ href: `/espace/${level.slug}/${fiches[0].slug}/`, t: intro.t, d: intro.d }] : []),
-              { href: `/espace/${level.slug}/${fiches[intro?.n ?? 0]?.slug ?? ''}/`, t: 'Suivre les fiches de cours', d: `${fiches.length - (intro?.n ?? 0)} fiches dans l’ordre, avec audio` },
+              { href: `/espace/${level.slug}/${fiches[intro?.n ?? 0]?.slug ?? ''}/`, t: 'Suivre les leçons', d: `${fiches.length - (intro?.n ?? 0)} leçons dans l’ordre, avec audio` },
               { href: `/espace/${level.slug}/exercices/`, t: 'S’entraîner par épreuve', d: 'Lesen, Hören, Schreiben, Sprechen' },
               { href: `/espace/${level.slug}/examen/`, t: 'Passer l’examen blanc', d: 'Le format réel, chronométré et noté' },
             ].map((s, i) => (

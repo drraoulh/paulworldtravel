@@ -60,7 +60,7 @@ export default async function Espace() {
             <h2 className="text-xl font-bold text-navy-deep">Votre préparation {level.code}</h2>
             {fiches && allowed ? (
               <Link href={`/espace/${level.slug}/`} className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-navy p-5 text-white transition hover:bg-navy-deep">
-                <span><span className="block text-lg font-bold">Fiches de cours {level.code}</span><span className="text-sm text-white/80">{fiches.length} fiches, avec vocabulaire audio et petits tests</span></span>
+                <span><span className="block text-lg font-bold">Leçons {level.code}</span><span className="text-sm text-white/80">{fiches.length} leçons, avec audio, écoute et exercices d’examen</span></span>
                 <span className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep">Commencer</span>
               </Link>
             ) : null}
@@ -71,7 +71,7 @@ export default async function Espace() {
               </Link>
             )}
             {fiches && allowed ? null : (
-              <p className="mt-2 text-slate">Les fiches de cours, les exercices et les examens blancs ouvrent très bientôt. Vous serez prévenu par email et sur WhatsApp.</p>
+              <p className="mt-2 text-slate">Les leçons, les exercices et les examens blancs ouvrent très bientôt. Vous serez prévenu par email et sur WhatsApp.</p>
             )}
             <p className="mt-6 text-sm font-semibold text-navy">Entraînement par épreuve</p>
             <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

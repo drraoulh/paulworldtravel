@@ -27,7 +27,7 @@ export default async function Exercices({ params }: { params: Promise<{ niveau: 
       {preview && <PreviewBanner />}
       <section className="border-b border-rule bg-white py-12">
         <Container>
-          <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href={back.href} className="font-semibold text-slate hover:text-navy">{back.label}</Link><span className="flex flex-wrap gap-x-5 gap-y-2"><Link href={`/espace/${level.slug}/`} className="font-semibold text-green-ink hover:text-navy">Fiches de cours →</Link><Link href={`/espace/${level.slug}/examen/`} className="font-semibold text-green-ink hover:text-navy">Examen blanc →</Link></span></p>
+          <p className="flex flex-wrap justify-between gap-3 text-sm"><Link href={back.href} className="font-semibold text-slate hover:text-navy">{back.label}</Link><span className="flex flex-wrap gap-x-5 gap-y-2"><Link href={`/espace/${level.slug}/`} className="font-semibold text-green-ink hover:text-navy">Leçons →</Link><Link href={`/espace/${level.slug}/examen/`} className="font-semibold text-green-ink hover:text-navy">Examen blanc →</Link></span></p>
           <Overline dot>Goethe {level.code}</Overline>
           <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Exercices par épreuve</h1>
           <p className="mt-3 max-w-2xl text-slate">Chaque exercice reprend le format d’une partie de l’examen. Les enregistrements de l’épreuve Hören ne s’écoutent que le nombre de fois autorisé le jour de l’examen.</p>
