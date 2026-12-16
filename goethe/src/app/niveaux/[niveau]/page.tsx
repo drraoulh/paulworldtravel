@@ -30,7 +30,7 @@ export default async function LevelPage({ params }: { params: Promise<{ niveau: 
             <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl">Entraînement au Goethe {level.code}</h1>
             <p className="mt-5 text-lg text-slate">{level.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">{online ? <GreenLink href={`/espace/${level.slug}/`} arrow>Commencer les cours</GreenLink> : <GreenLink href={`/inscription/?niveau=${level.code}`}>Créer mon compte gratuit</GreenLink>}<OutlineLink href="#epreuves">Voir les épreuves</OutlineLink></div>
-            {online && <p className="mt-4 text-sm text-slate">En ligne dès maintenant : {COURS[level.slug as 'a1']?.length} fiches de cours avec audio et {EXERCICES[level.slug as 'a1']?.length} exercices au format de l’examen.</p>}
+            {online && <p className="mt-4 text-sm text-slate">En ligne dès maintenant : {COURS[level.slug as 'a1']?.length} leçons avec audio et {EXERCICES[level.slug as 'a1']?.length} exercices au format de l’examen.</p>}
           </div>
           <GlanceCard title={`Le Goethe ${level.code} en bref`} rows={[
             ['Examen', level.exam.replace('Goethe-Zertifikat ', '')],
@@ -81,9 +81,9 @@ export default async function LevelPage({ params }: { params: Promise<{ niveau: 
         <Container className="max-w-4xl">
           <Overline>04</Overline>
           <h2 className="mt-2 text-3xl font-bold">Comment nous vous préparons</h2>
-          <ul className="mt-6 space-y-3">{['Un test de niveau pour partir du bon endroit', `Des fiches de cours et des exercices pour chacun des quatre modules du ${level.code}`, 'Des examens blancs chronométrés au format réel', 'Une correction de vos textes et de votre oral avec des conseils précis', 'Un suivi de vos points sur 100, module par module'].map((t) => <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-green-ink" />{t}</li>)}</ul>
+          <ul className="mt-6 space-y-3">{['Un test de niveau pour partir du bon endroit', `Des leçons et des exercices pour chacun des quatre modules du ${level.code}`, 'Des examens blancs chronométrés au format réel', 'Une correction de vos textes et de votre oral avec des conseils précis', 'Un suivi de vos points sur 100, module par module'].map((t) => <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-green-ink" />{t}</li>)}</ul>
           <div className="mt-10 rounded-3xl bg-navy p-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
-            <div><p className="text-xl font-bold text-white">Prêt à préparer le Goethe {level.code} ?</p><p className="mt-1 text-sm text-blue-100">{online ? 'Les fiches de cours, les exercices et l’examen blanc chronométré sont en ligne. La correction de vos textes arrive ensuite.' : 'Les cours de ce niveau sont en préparation. Réservez votre place : vous serez prévenu en premier.'}</p></div>
+            <div><p className="text-xl font-bold text-white">Prêt à préparer le Goethe {level.code} ?</p><p className="mt-1 text-sm text-blue-100">{online ? 'Les leçons, les exercices et l’examen blanc chronométré sont en ligne. La correction de vos textes arrive ensuite.' : 'Les cours de ce niveau sont en préparation. Réservez votre place : vous serez prévenu en premier.'}</p></div>
             {online ? <Link href={`/espace/${level.slug}/`} className="mt-5 inline-flex shrink-0 rounded-full bg-green px-6 py-3 text-sm font-bold text-navy-deep hover:bg-green-hover sm:mt-0">Commencer</Link> : <a href={notify} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex shrink-0 rounded-full bg-green px-6 py-3 text-sm font-bold text-navy-deep hover:bg-green-hover sm:mt-0">Réserver ma place</a>}
           </div>
           <p className="mt-10 text-sm font-bold text-navy">Autres niveaux : {others.map((o, i) => <span key={o.slug}>{i > 0 && ' · '}<Link href={`/niveaux/${o.slug}/`} className="text-green-ink hover:underline">Goethe {o.code}</Link></span>)}</p>

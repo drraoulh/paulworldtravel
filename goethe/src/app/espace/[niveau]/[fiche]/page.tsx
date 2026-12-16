@@ -7,13 +7,14 @@ import Letter from '@/components/Letter';
 import Speed from '@/components/Speed';
 import { Container, Overline } from '@/components/ui';
 import { MODULES, levelBySlug } from '@/content/goethe';
-import { COURS } from '@/content/cours';
-import type { Block } from '@/content/a1/fiches';
+import { COURS, EXERCICES } from '@/content/cours';
+import type { Block, Fiche } from '@/content/a1/fiches';
 import { audioFor } from '@/content/a1/audio';
 import { contentAccess } from '@/lib/access';
 import Locked from '../Locked';
 import PreviewBanner from '../PreviewBanner';
 import Quiz from './Quiz';
+import Listening, { type ListenItem } from './Listening';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,17 +28,42 @@ function find(niveau: string, slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ niveau: string; fiche: string }> }): Promise<Metadata> {
   const { niveau, fiche } = await params;
   const found = find(niveau, fiche);
-  return { title: found ? `${found.fiche.title} · ${found.level.code}` : 'Fiche', robots: { index: false } };
+  return { title: found ? `Leçon ${found.index + 1} · ${found.fiche.title} · ${found.level.code}` : 'Leçon', robots: { index: false } };
 }
 
 const sayProps = (de: string, level: string) => { const a = audioFor(de, level); return { text: a.say, src: a.src }; };
+
+/** Three listening items built from the lesson's own recorded examples (vocabulary when there are too few). */
+function listening(fiche: Fiche, level: string): ListenItem[] {
+  const pool: { de: string; fr: string }[] = [];
+  const add = (de: string, fr: string) => { if (de.length < 120 && !de.includes('\n') && !pool.some((x) => x.fr === fr || x.de === de)) pool.push({ de, fr }); };
+  fiche.blocks.forEach((b) => { if (b.type === 'examples') b.items.forEach((e) => add(e.de, e.fr)); });
+  if (pool.length < 5) fiche.vocab.forEach((v) => add(v.de, v.fr));
+  const n = pool.length;
+  if (n < 3) return [];
+  return [0, 1, 2].map((k) => {
+    const at = Math.floor((k * n) / 3);
+    const right = pool[at];
+    const others = [pool[(at + 1) % n], pool[(at + 2) % n]];
+    const options = others.map((o) => o.fr);
+    options.splice(k % 3, 0, right.fr);
+    const a = audioFor(right.de, level);
+    return { de: right.de, src: a.src, options, answer: k % 3 };
+  });
+}
+
+/** Section labels: French up to A2, German from B1 (candidates read German instructions at the exam). */
+const LABELS = {
+  fr: { lesson: 'Leçon', of: 'sur', back: 'Leçons', goal: 'Objectif :', plan: 'Dans cette leçon :', parts: ['Grammaire', 'Vocabulaire', 'Écoute', 'Exercice type examen', 'Test'], grammar: '1. Grammaire et explications', vocab: '2. Vocabulaire à retenir', listen: '3. Exercice d’écoute', exam: '4. Exercice type examen', examText: 'Entraînez-vous sur une vraie partie de l’épreuve, au format du Goethe-Zertifikat.', quiz: '5. Vérifiez vos acquis', useful: 'Utile pour :', go: 'Faire l’exercice', next: 'Leçon suivante', toEx: 'Passer aux exercices' },
+  de: { lesson: 'Lektion', of: 'von', back: 'Lektionen', goal: 'Lernziel:', plan: 'In dieser Lektion:', parts: ['Grammatik', 'Wortschatz', 'Hören', 'Prüfungsaufgabe', 'Test'], grammar: '1. Grammatik und Erklärungen', vocab: '2. Wortschatz', listen: '3. Hörübung', exam: '4. Prüfungsaufgabe', examText: 'Üben Sie mit einem Prüfungsteil im Format des Goethe-Zertifikats.', quiz: '5. Testen Sie sich', useful: 'Wichtig für:', go: 'Zur Aufgabe', next: 'Nächste Lektion', toEx: 'Zu den Übungen' },
+};
 
 function BlockView({ b, level }: { b: Block; level: string }) {
   switch (b.type) {
     case 'p':
       return <p className="leading-relaxed text-slate"><Rich text={b.text} /></p>;
     case 'h':
-      return <h2 className="pt-4 text-xl font-bold text-navy-deep">{b.text}</h2>;
+      return <h3 className="pt-3 text-lg font-bold text-navy">{b.text}</h3>;
     case 'tip':
       return (
         <aside className="rounded-xl border-l-4 border-green bg-green/10 p-5">
@@ -92,27 +118,34 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
   if (!allowed) return <Locked code={level.code} />;
   const prev = fiches[index - 1];
   const next = fiches[index + 1];
+  const L = LABELS[level.slug === 'b1' || level.slug === 'b2' ? 'de' : 'fr'];
+  const listen = listening(fiche, level.slug);
+  const exercises = EXERCICES[level.slug] ?? [];
+  const matching = exercises.filter((e) => fiche.modules.includes(e.module));
+  const task = (matching.length ? matching : exercises)[index % Math.max(1, (matching.length ? matching : exercises).length)];
 
   return (
     <>
       {preview && <PreviewBanner />}
       <section className="border-b border-rule bg-white py-10">
         <Container className="max-w-3xl">
-          <p className="text-sm"><Link href={`/espace/${level.slug}/`} className="font-semibold text-slate hover:text-navy">← Fiches {level.code}</Link></p>
-          <Overline dot>Fiche {index + 1} sur {fiches.length}</Overline>
+          <p className="text-sm"><Link href={`/espace/${level.slug}/`} className="font-semibold text-slate hover:text-navy">← {L.back} {level.code}</Link></p>
+          <Overline dot>{L.lesson} {index + 1} {L.of} {fiches.length}</Overline>
           <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">{fiche.title}</h1>
           <p lang="de" className="mt-1 text-lg italic text-slate">{fiche.de}</p>
-          <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-navy"><strong>Objectif :</strong> {fiche.goal}</p>
-          <p className="mt-3 flex flex-wrap gap-1.5 text-xs">Utile pour :{fiche.modules.map((m) => <span key={m} className="rounded-full bg-mist px-2.5 py-0.5 font-semibold text-navy">{MODULES[m].name}</span>)}</p>
+          <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-navy"><strong>{L.goal}</strong> {fiche.goal}</p>
+          <p className="mt-3 text-sm text-slate"><strong className="text-navy">{L.plan}</strong> {L.parts.join(' · ')}</p>
+          <p className="mt-3 flex flex-wrap gap-1.5 text-xs">{L.useful}{fiche.modules.map((m) => <span key={m} className="rounded-full bg-mist px-2.5 py-0.5 font-semibold text-navy">{MODULES[m].name}</span>)}</p>
           <div className="mt-4"><Speed /></div>
         </Container>
       </section>
 
       <article className="bg-mist/40 py-10">
         <Container className="max-w-3xl space-y-5">
+          <h2 className="text-2xl font-bold text-navy-deep">{L.grammar}</h2>
           {fiche.blocks.map((b, i) => <BlockView key={i} b={b} level={level.slug} />)}
 
-          <h2 className="pt-6 text-xl font-bold text-navy-deep">Vocabulaire à retenir</h2>
+          <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.vocab}</h2>
           <ul className="grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2">
             {fiche.vocab.map((v) => (
               <li key={v.de} className="flex items-center gap-2 bg-white px-4 py-2.5">
@@ -123,12 +156,25 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
             ))}
           </ul>
 
-          <h2 className="pt-6 text-xl font-bold text-navy-deep">Vérifiez vos acquis</h2>
+          {listen.length > 0 && <>
+            <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.listen}</h2>
+            <Listening items={listen} de={L === LABELS.de} />
+          </>}
+
+          {task && <>
+            <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.exam}</h2>
+            <Link href={`/espace/${level.slug}/exercices/${task.slug}/`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy p-5 text-white transition hover:bg-navy-deep">
+              <span><span className="block text-xs font-bold uppercase tracking-wider text-green">{MODULES[task.module].name} · Teil {task.teil}</span><span className="mt-1 block font-bold">{task.title}</span><span className="mt-1 block text-sm text-white/80">{L.examText}</span></span>
+              <span className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep">{L.go} →</span>
+            </Link>
+          </>}
+
+          <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.quiz}</h2>
           <Quiz items={fiche.quiz} />
 
           <nav className="flex flex-wrap justify-between gap-3 pt-8 text-sm font-semibold">
             {prev ? <Link href={`/espace/${level.slug}/${prev.slug}/`} className="rounded-full border-2 border-navy px-5 py-2 text-navy hover:bg-navy hover:text-white">← {prev.title}</Link> : <span />}
-            {next ? <Link href={`/espace/${level.slug}/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{next.title} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">Passer aux exercices →</Link>}
+            {next ? <Link href={`/espace/${level.slug}/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{L.next} : {next.title} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{L.toEx} →</Link>}
           </nav>
         </Container>
       </article>

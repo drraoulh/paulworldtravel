@@ -1,2 +1,2 @@
-/** Public address of the Goethe site, for canonical links and the sitemap. */
-export const SITE_URL = 'https://goethe.paulworldtravel.com';
+/** Public address of the German-learning site, for canonical links and the sitemap. */
+export const SITE_URL = 'https://deutsch.paulworldtravel.com';
