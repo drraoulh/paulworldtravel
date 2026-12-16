@@ -18,7 +18,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="fr">
       <body className={`${poppins.variable} antialiased`}>
         <div className="flex min-h-screen flex-col">
-          <p className="bg-navy-deep px-4 py-1.5 text-center text-xs text-white">Site d’apprentissage complémentaire, <strong>non affilié au Goethe-Institut</strong>.</p>
           <Header />
           <main id="main" className="flex-1">{children}</main>
           <Footer />

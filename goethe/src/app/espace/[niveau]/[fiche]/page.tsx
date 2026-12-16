@@ -14,6 +14,9 @@ import { contentAccess } from '@/lib/access';
 import Locked from '../Locked';
 import PreviewBanner from '../PreviewBanner';
 import Quiz from './Quiz';
+import deA2 from '@/content/a2/de.json';
+import deB1 from '@/content/b1/de.json';
+import deB2 from '@/content/b2/de.json';
 import Listening, { type ListenItem } from './Listening';
 
 export const dynamic = 'force-dynamic';
@@ -58,19 +61,55 @@ const LABELS = {
   de: { lesson: 'Lektion', of: 'von', back: 'Lektionen', goal: 'Lernziel:', plan: 'In dieser Lektion:', parts: ['Grammatik', 'Wortschatz', 'Hören', 'Prüfungsaufgabe', 'Test'], grammar: '1. Grammatik und Erklärungen', vocab: '2. Wortschatz', listen: '3. Hörübung', exam: '4. Prüfungsaufgabe', examText: 'Üben Sie mit einem Prüfungsteil im Format des Goethe-Zertifikats.', quiz: '5. Testen Sie sich', useful: 'Wichtig für:', go: 'Zur Aufgabe', next: 'Nächste Lektion', toEx: 'Zu den Übungen' },
 };
 
+/** German versions of the explanations: a little at A2 (headings, tips, goal), most of the text from B1. */
+const DE: Record<string, Record<string, string>> = { a2: deA2, b1: deB1, b2: deB2 };
+const de = (level: string, fr: string) => DE[level]?.[fr];
+const germanFirst = (level: string) => level === 'b1' || level === 'b2';
+
+/** The French text, folded away under the German one from B1. */
+function InFrench({ text }: { text: string }) {
+  return (
+    <details className="mt-1 text-sm text-slate">
+      <summary className="cursor-pointer select-none text-xs font-semibold text-green-ink">Explication en français</summary>
+      <p className="mt-1 leading-relaxed"><Rich text={text} /></p>
+    </details>
+  );
+}
+
 function BlockView({ b, level }: { b: Block; level: string }) {
+  const main = germanFirst(level);
   switch (b.type) {
-    case 'p':
-      return <p className="leading-relaxed text-slate"><Rich text={b.text} /></p>;
-    case 'h':
-      return <h3 className="pt-3 text-lg font-bold text-navy">{b.text}</h3>;
-    case 'tip':
-      return (
+    case 'p': {
+      const d = main ? de(level, b.text) : undefined;
+      return d
+        ? <div><p lang="de" className="leading-relaxed text-navy"><Rich text={d} /></p><InFrench text={b.text} /></div>
+        : <p className="leading-relaxed text-slate"><Rich text={b.text} /></p>;
+    }
+    case 'h': {
+      const d = de(level, b.text);
+      if (!d) return <h3 className="pt-3 text-lg font-bold text-navy">{b.text}</h3>;
+      return main
+        ? <h3 lang="de" className="pt-3 text-lg font-bold text-navy">{d}</h3>
+        : <h3 className="pt-3 text-lg font-bold text-navy">{b.text} <span lang="de" className="block text-sm font-semibold italic text-slate">{d}</span></h3>;
+    }
+    case 'tip': {
+      const dt = de(level, b.title);
+      const dx = de(level, b.text);
+      if (main && dx) return (
         <aside className="rounded-xl border-l-4 border-green bg-green/10 p-5">
-          <p className="text-sm font-bold text-navy-deep">{b.title}</p>
-          <p className="mt-1 text-sm leading-relaxed text-navy"><Rich text={b.text} /></p>
+          <p lang="de" className="text-sm font-bold text-navy-deep">{dt ?? b.title}</p>
+          <p lang="de" className="mt-1 text-sm leading-relaxed text-navy"><Rich text={dx} /></p>
+          <InFrench text={b.text} />
         </aside>
       );
+      return (
+        <aside className="rounded-xl border-l-4 border-green bg-green/10 p-5">
+          <p className="text-sm font-bold text-navy-deep">{b.title}{dt && <span lang="de" className="font-semibold italic text-slate"> · {dt}</span>}</p>
+          <p className="mt-1 text-sm leading-relaxed text-navy"><Rich text={b.text} /></p>
+          {dx && <p lang="de" className="mt-2 border-t border-green/30 pt-2 text-sm leading-relaxed text-navy"><span className="font-bold">Auf Deutsch : </span><Rich text={dx} /></p>}
+        </aside>
+      );
+    }
     case 'table':
       return (
         <figure>
@@ -131,9 +170,14 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
         <Container className="max-w-3xl">
           <p className="text-sm"><Link href={`/espace/${level.slug}/`} className="font-semibold text-slate hover:text-navy">← {L.back} {level.code}</Link></p>
           <Overline dot>{L.lesson} {index + 1} {L.of} {fiches.length}</Overline>
-          <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">{fiche.title}</h1>
-          <p lang="de" className="mt-1 text-lg italic text-slate">{fiche.de}</p>
-          <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-navy"><strong>{L.goal}</strong> {fiche.goal}</p>
+          {germanFirst(level.slug)
+            ? <><h1 lang="de" className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">{fiche.de}</h1><p className="mt-1 text-lg italic text-slate">{fiche.title}</p></>
+            : <><h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">{fiche.title}</h1><p lang="de" className="mt-1 text-lg italic text-slate">{fiche.de}</p></>}
+          <div className="mt-4 rounded-xl bg-mist p-4 text-sm text-navy">
+            {germanFirst(level.slug) && de(level.slug, fiche.goal)
+              ? <><p lang="de"><strong>{L.goal}</strong> {de(level.slug, fiche.goal)}</p><p className="mt-1 text-xs text-slate">{fiche.goal}</p></>
+              : <><p><strong>{L.goal}</strong> {fiche.goal}</p>{de(level.slug, fiche.goal) && <p lang="de" className="mt-1 italic text-slate">Lernziel: {de(level.slug, fiche.goal)}</p>}</>}
+          </div>
           <p className="mt-3 text-sm text-slate"><strong className="text-navy">{L.plan}</strong> {L.parts.join(' · ')}</p>
           <p className="mt-3 flex flex-wrap gap-1.5 text-xs">{L.useful}{fiche.modules.map((m) => <span key={m} className="rounded-full bg-mist px-2.5 py-0.5 font-semibold text-navy">{MODULES[m].name}</span>)}</p>
           <div className="mt-4"><Speed /></div>
