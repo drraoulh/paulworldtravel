@@ -23,6 +23,10 @@ module.exports = {
   trailingSlash: true,
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
+  // Ancienne adresse : tout renvoie vers deutsch.paulworldtravel.com, en gardant le chemin.
+  async redirects() {
+    return [{ source: '/:path*', has: [{ type: 'host', value: 'goethe.paulworldtravel.com' }], destination: 'https://deutsch.paulworldtravel.com/:path*', permanent: true }];
+  },
   async headers() {
     return [{
       source: '/:path*',
