@@ -1,12 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { headers } from 'next/headers';
 import ForAudience from '@/components/access/ForAudience';
 import { ButtonLink, Container } from '@/components/ui';
 import Icon from '@/components/academy/Icon';
 import PromoBanner from '@/components/packs/PromoBanner';
 import { tier } from '@/components/packs/PackGrid';
-import { formatFullPrice, formatPrice, packDuration, packs, zoneForCountry } from '@/content/offers';
+import { formatFullPrice, formatPrice, packDuration, packs, zones } from '@/content/offers';
 import { mockNumbers, seriesFor } from '@/content/series/catalog';
 import { sessionCombinaisons } from '@/content/combinaisons-sessions';
 import { oralMonths } from '@/content/sujets-oraux';
@@ -15,8 +14,7 @@ import { NCLC_TABLE } from '@/lib/nclc';
 
 const nf = (n: number) => n.toLocaleString('fr-FR').replace(/ | /g, ' ');
 
-export default async function Home() {
-  const zone = zoneForCountry((await headers()).get('x-vercel-ip-country'));
+export default function Home() {
   const ce = seriesFor('ce');
   const co = seriesFor('co');
   const questions = [...ce, ...co].reduce((n, s) => n + s.questions.length, 0);
@@ -182,8 +180,13 @@ export default async function Home() {
               <p className={`flex items-center justify-between px-5 py-3 font-bold ${tier[p.id].band} ${tier[p.id].text}`}>{p.name}{p.featured && <span className="rounded-full bg-night px-2 py-0.5 text-xs font-medium text-[#ffd84a]">Recommandé</span>}</p>
               <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
                 <p className="flex-1 text-sm text-slate">{p.tagline}</p>
-                {formatFullPrice(p, zone) && <p className="mt-3 text-sm text-slate"><s>{formatFullPrice(p, zone)}</s></p>}
-                <p className={`display text-2xl text-night ${formatFullPrice(p, zone) ? '' : 'mt-4'}`}>{formatPrice(p, zone)}</p>
+                {/* Prices for every zone are in the static page; the visitor's zone (cookie set by the middleware) picks one. */}
+                {zones.map(({ id: zone }) => (
+                  <div key={zone} className={`zp-${zone}`}>
+                    {formatFullPrice(p, zone) && <p className="mt-3 text-sm text-slate"><s>{formatFullPrice(p, zone)}</s></p>}
+                    <p className={`display text-2xl text-night ${formatFullPrice(p, zone) ? '' : 'mt-4'}`}>{formatPrice(p, zone)}</p>
+                  </div>
+                ))}
                 <p className="mt-1 text-sm text-slate">{packDuration(p)} d’accès</p>
                 <p className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-ocean">Voir le pack <Icon name="arrow" className="h-4 w-4" /></p>
               </div>

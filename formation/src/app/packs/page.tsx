@@ -5,8 +5,7 @@ import Link from 'next/link';
 import { ButtonLink, Container, PageHeader } from '@/components/ui';
 import PackGrid from '@/components/packs/PackGrid';
 import PromoBanner from '@/components/packs/PromoBanner';
-import { freeSeriesRange } from '@/content/offers';
-import { visitorZone } from '@/lib/zone';
+import { freeSeriesRange, zones } from '@/content/offers';
 import { contact } from '@/content/contact';
 import { stripeConfigured, stripeTestMode } from '@/lib/stripe';
 
@@ -15,9 +14,9 @@ export const metadata: Metadata = {
   description: 'Cinq packs pour préparer le TCF Canada, dès 7 jours : Express, Essentiel, Silver, Gold et Platinum, avec des prix pour le Cameroun, le Canada et les autres pays.',
 };
 
-export default async function Packs() {
-  // Prices follow the visitor's country (Vercel geolocation): FCFA, CAD, otherwise USD.
-  const zone = await visitorZone();
+export default function Packs() {
+  // Prices follow the visitor's country (Vercel geolocation, cookie set by the middleware): FCFA, CAD, otherwise USD.
+  // Every zone is in the static page and CSS shows the visitor's one.
   return (
     <>
       <PageHeader image={{ src: '/images/groupe-tuteur.jpg', alt: 'Deux étudiants préparent un examen sur ordinateur avec l’aide d’une formatrice' }}
@@ -40,7 +39,7 @@ export default async function Packs() {
               <Link href="/espace/" className="mt-3 inline-flex font-bold text-ocean underline decoration-ocean/30 decoration-2 underline-offset-4 hover:decoration-ocean">Voir mon espace</Link>
             </div>
           )} />
-          <PackGrid zone={zone} />
+          {zones.map(({ id }) => <div key={id} className={`zp-${id}`}><PackGrid zone={id} /></div>)}
           <ForAudience visitor={<p className="mt-8 text-slate">
             Pas encore décidé ? Le compte gratuit comprend le test de niveau, les leçons, {freeSeriesRange} de chaque compréhension (avec un compte gratuit) sans accès à l’IA. Les corrections et le tuteur nécessitent un pack payant actif.{' '}
             <Link href="/test-de-niveau/" className="font-semibold text-ocean underline decoration-ocean/30 decoration-2 underline-offset-4 hover:decoration-ocean">Commencer par le test de niveau</Link>

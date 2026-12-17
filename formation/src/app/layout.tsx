@@ -22,7 +22,11 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const modules = await publishedModules();
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        {/* Price zone from the cookie the middleware sets, applied before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var z=(document.cookie.match(/(?:^|; )pwt_zone=(cm|ca|intl)/)||[])[1];if(z)document.documentElement.dataset.zone=z}catch(e){}` }} />
+      </head>
       <body className={`${literata.variable} ${atkinson.variable} antialiased`}>
         <div className="flex min-h-screen flex-col">
           <SiteFrame lessons={modules.flatMap((m) => m.lessons.map((l) => ({ title: l.title, module: m.name, href: `/epreuve/${m.slug}/methodologie/${l.slug}/` })))}>{children}</SiteFrame>
