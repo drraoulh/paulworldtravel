@@ -14,6 +14,7 @@ import { contentAccess } from '@/lib/access';
 import Locked from '../Locked';
 import PreviewBanner from '../PreviewBanner';
 import Quiz from './Quiz';
+import { LessonTrack, VocabList } from './Track';
 import deA2 from '@/content/a2/de.json';
 import deB1 from '@/content/b1/de.json';
 import deB2 from '@/content/b2/de.json';
@@ -192,7 +193,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
           </div>
           <p className="mt-3 text-sm text-slate"><strong className="text-navy">{L.plan}</strong> {L.parts.join(' · ')}</p>
           <p className="mt-3 flex flex-wrap gap-1.5 text-xs">{L.useful}{fiche.modules.map((m) => <span key={m} className="rounded-full bg-mist px-2.5 py-0.5 font-semibold text-navy">{MODULES[m].name}</span>)}</p>
-          <div className="mt-4"><Speed /></div>
+          <div className="mt-4 flex flex-wrap items-center gap-3"><Speed /><LessonTrack level={level.slug} lesson={fiche.slug} title={fiche.title} /></div>
         </Container>
       </section>
 
@@ -202,15 +203,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
           {fiche.blocks.map((b, i) => <BlockView key={i} b={b} level={level.slug} />)}
 
           <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.vocab}</h2>
-          <ul className="grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2">
-            {fiche.vocab.map((v) => (
-              <li key={v.de} className="flex items-center gap-2 bg-white px-4 py-2.5">
-                <Say {...sayProps(v.de, level.slug)} />
-                <span><span lang="de" className="block font-semibold text-navy">{v.de}</span>{v.pron && <span className="block text-xs italic text-slate">« {v.pron} »</span>}</span>
-                <span className="ml-auto text-right text-sm text-slate">{v.fr}</span>
-              </li>
-            ))}
-          </ul>
+          <VocabList level={level.slug} words={fiche.vocab.map((v) => ({ fr: v.fr, pron: v.pron, ...sayProps(v.de, level.slug), de: v.de }))} />
 
           {listen.length > 0 && <>
             <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.listen}</h2>
@@ -226,7 +219,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
           </>}
 
           <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.quiz}</h2>
-          <Quiz items={fiche.quiz} />
+          <Quiz items={fiche.quiz} level={level.slug} lesson={fiche.slug} />
 
           <nav className="flex flex-wrap justify-between gap-3 pt-8 text-sm font-semibold">
             {prev ? <Link href={`/espace/${level.slug}/${prev.slug}/`} className="rounded-full border-2 border-navy px-5 py-2 text-navy hover:bg-navy hover:text-white">← {prev.title}</Link> : <span />}

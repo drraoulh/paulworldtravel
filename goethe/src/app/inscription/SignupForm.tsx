@@ -10,7 +10,7 @@ import { LEGAL_VERSION } from '@/content/legal';
 
 export const inputCls = 'mt-1.5 w-full rounded-lg border border-rule bg-white px-4 py-3 text-navy focus:border-navy focus:outline-none';
 export const submitCls = 'mt-8 inline-flex w-full items-center justify-center rounded-full bg-green px-6 py-3.5 font-bold text-navy-deep hover:bg-green-hover disabled:opacity-60';
-const LEVEL_CODES = ['A1', 'A2', 'B1', 'B2'] as const;
+const LEVEL_CODES = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 
 const empty = { firstName: '', lastName: '', email: '', phone: '', city: '', level: '', password: '', password2: '', website: '' };
 

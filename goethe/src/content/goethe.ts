@@ -154,4 +154,4 @@ export const CONTENT_OPEN: Record<Level['code'], boolean> = { A1: false, A2: fal
  * account (pages stay out of search engines). A level not yet in CONTENT_OPEN shows a
  * "version en relecture" banner. false: back to signed-in access as described above.
  */
-export const OPEN_BY_LINK = true;
+export const OPEN_BY_LINK = false;

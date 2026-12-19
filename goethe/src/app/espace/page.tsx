@@ -1,21 +1,16 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import Icon from '@/components/Icon';
-import { Container, Overline } from '@/components/ui';
-import { LEVELS, MODULES } from '@/content/goethe';
-import { contact } from '@/content/contact';
-import { COURS, EXERCICES, isOnline } from '@/content/cours';
-import { contentAccess } from '@/lib/access';
+import { Container } from '@/components/ui';
+import { LEVELS } from '@/content/goethe';
 import { supabaseConfigured } from '@/lib/supabase/config';
 import { createClient } from '@/lib/supabase/server';
 import CompleteProfile from './CompleteProfile';
-import SignOut from './SignOut';
+import Dashboard, { type ExamRow, type Fav, type Notice, type Payment, type Progress, type Purchase, type Session } from './Dashboard';
 
 export const metadata: Metadata = { title: 'Mon espace', robots: { index: false } };
 export const dynamic = 'force-dynamic';
 
-export default async function Espace() {
+export default async function Espace({ searchParams }: { searchParams: Promise<{ niveau?: string }> }) {
   if (!supabaseConfigured) redirect('/');
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -38,85 +33,35 @@ export default async function Espace() {
   }
 
   const level = LEVELS.find((l) => l.code === profile.target_level) ?? LEVELS[0];
-  const fiches = COURS[level.slug];
-  const exercices = EXERCICES[level.slug];
-  const { allowed } = fiches ? await contentAccess(level.code) : { allowed: false };
+  const { niveau } = await searchParams;
+  const current = LEVELS.find((l) => l.slug === niveau) ?? level;
+
+  // Each list is empty when its table is missing or unreadable: the page still renders.
+  const rows = async <T,>(q: PromiseLike<{ data: unknown }>) => ((await q).data as T[] | null) ?? [];
+  const since = new Date(Date.now() - 400 * 86400000).toLocaleDateString('en-CA');
+  const [progress, days, exams, favorites, notices, reads, purchases, payments, sessions] = await Promise.all([
+    rows<Progress>(supabase.from('goethe_progress').select('level, lesson, last_seen, score, completed_at').eq('user_id', user.id)),
+    rows<{ day: string }>(supabase.from('goethe_activity').select('day').eq('user_id', user.id).gte('day', since)),
+    rows<ExamRow>(supabase.from('goethe_exam_results').select('level, module, points, max, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(200)),
+    rows<Fav>(supabase.from('goethe_favorites').select('kind, level, ref, label').eq('user_id', user.id).order('created_at', { ascending: false })),
+    rows<Omit<Notice, 'read'>>(supabase.from('goethe_notifications').select('id, title, body, link, created_at').order('created_at', { ascending: false }).limit(20)),
+    rows<{ notification_id: number }>(supabase.from('goethe_notification_reads').select('notification_id').eq('user_id', user.id)),
+    rows<Purchase>(supabase.from('goethe_purchases').select('id, title, level, starts_on, ends_on').eq('user_id', user.id).order('created_at', { ascending: false })),
+    rows<Payment>(supabase.from('goethe_payments').select('id, label, amount, currency, method, status, paid_at').eq('user_id', user.id).order('paid_at', { ascending: false })),
+    rows<Session>(supabase.from('goethe_sessions').select('id, teacher, title, starts_at, minutes, link').eq('user_id', user.id).order('starts_at')),
+  ]);
+  const read = new Set(reads.map((r) => r.notification_id));
+
   return (
-    <>
-      <section className="border-b border-rule bg-white py-12">
-        <Container className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Overline dot>Mon espace Goethe</Overline>
-            <h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">Bonjour {profile.first_name || ''} !</h1>
-            <p className="mt-2 text-slate">Vous préparez le <strong className="text-navy">{level.exam}</strong>.</p>
-          </div>
-          <SignOut />
-        </Container>
-      </section>
-
-      <section className="bg-mist py-12">
-        <Container>
-          <div className="rounded-2xl border border-rule bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-navy-deep">Votre préparation {level.code}</h2>
-            {fiches && allowed ? (
-              <Link href={`/espace/${level.slug}/`} className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-navy p-5 text-white transition hover:bg-navy-deep">
-                <span><span className="block text-lg font-bold">Leçons {level.code}</span><span className="text-sm text-white/80">{fiches.length} leçons, avec audio, écoute et exercices d’examen</span></span>
-                <span className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep">Commencer</span>
-              </Link>
-            ) : null}
-            {fiches && allowed && (
-              <Link href={`/espace/${level.slug}/examen/`} className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-green bg-white p-5 transition hover:border-navy">
-                <span><span className="block text-lg font-bold text-navy-deep">Examen blanc {level.code}</span><span className="text-sm text-slate">Les 4 épreuves du Goethe {level.code}, chronométrées et notées comme le jour J</span></span>
-                <span className="rounded-full bg-navy px-5 py-2 text-sm font-bold text-white">Passer l’examen</span>
-              </Link>
-            )}
-            {fiches && allowed ? null : (
-              <p className="mt-2 text-slate">Les leçons, les exercices et les examens blancs ouvrent très bientôt. Vous serez prévenu par email et sur WhatsApp.</p>
-            )}
-            <p className="mt-6 text-sm font-semibold text-navy">Entraînement par épreuve</p>
-            <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {level.modules.map((m) => {
-                const n = allowed ? exercices?.filter((e) => e.module === m.key).length ?? 0 : 0;
-                const body = (
-                  <>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-mist text-navy"><Icon name={MODULES[m.key].icon} className="h-5 w-5" /></span>
-                    <p className="mt-3 font-bold text-navy">{m.name}</p>
-                    <p className="text-sm text-slate">{m.label}</p>
-                    <p className="mt-3 text-xs font-bold uppercase tracking-wide text-green-ink">{n ? `${n} exercice${n > 1 ? 's' : ''} →` : 'Bientôt disponible'}</p>
-                  </>
-                );
-                return (
-                  <li key={m.key}>
-                    {n ? <Link href={`/espace/${level.slug}/exercices/#${m.key}`} className="block h-full rounded-xl border border-rule p-5 transition hover:border-navy">{body}</Link> : <div className="h-full rounded-xl border border-rule p-5">{body}</div>}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {LEVELS.some((l) => l.slug !== level.slug && isOnline(l.slug)) && (
-            <p className="mt-4 text-sm text-slate">Aussi en ligne : {LEVELS.filter((l) => l.slug !== level.slug && isOnline(l.slug)).map((l, i) => <span key={l.slug}>{i > 0 && ' · '}<Link href={`/espace/${l.slug}/`} className="font-semibold text-navy underline underline-offset-4">cours Goethe {l.code}</Link></span>)}</p>
-          )}
-
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-rule bg-white p-6 shadow-sm sm:p-8">
-              <h2 className="text-lg font-bold text-navy-deep">Mes informations</h2>
-              <dl className="mt-4 divide-y divide-rule text-sm">
-                {[['Nom', `${profile.first_name ?? ''} ${profile.last_name ?? ''}`.trim()], ['Email', user.email ?? ''], ['Téléphone', profile.phone ?? ''], ['Ville', profile.city ?? ''], ['Niveau préparé', level.code]].map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="text-slate">{k}</dt><dd className="text-right font-semibold text-navy">{v || '—'}</dd></div>
-                ))}
-              </dl>
-              <p className="mt-4 text-xs text-slate">Une correction ? Écrivez-nous sur WhatsApp.</p>
-            </div>
-            <div className="rounded-2xl bg-navy p-6 text-white sm:p-8">
-              <h2 className="text-lg font-bold">Une question sur votre préparation ?</h2>
-              <p className="mt-2 text-sm text-white/80">Un conseiller vous répond sur WhatsApp : choix du niveau, cours en salle à Douala et Yaoundé, inscription à l’examen.</p>
-              <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-full bg-green px-6 py-3 text-sm font-bold text-navy-deep hover:bg-green-hover">Écrire sur WhatsApp</a>
-              <p className="mt-6 text-sm"><Link href={`/niveaux/${level.slug}/`} className="font-semibold underline underline-offset-4">Revoir le format du {level.code}</Link></p>
-            </div>
-          </div>
-        </Container>
-      </section>
-    </>
+    <Dashboard
+      current={current}
+      data={{
+        firstName: profile.first_name ?? '',
+        level,
+        info: [['Nom', `${profile.first_name ?? ''} ${profile.last_name ?? ''}`.trim()], ['Email', user.email ?? ''], ['Téléphone', profile.phone ?? ''], ['Ville', profile.city ?? ''], ['Niveau préparé', level.code]],
+        progress, days: days.map((d) => d.day), exams, favorites, purchases, payments, sessions,
+        notices: notices.map((n) => ({ ...n, read: read.has(n.id) })),
+      }}
+    />
   );
 }
