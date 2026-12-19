@@ -29,8 +29,8 @@ export async function studyDay() {
   await s.supabase.from('goethe_activity').upsert({ user_id: s.id, day }, { onConflict: 'user_id,day', ignoreDuplicates: true });
 }
 
-/** Pass mark for the end-of-lesson test: the lesson counts as done from this score. */
-export const LESSON_PASS = 60;
+import { LESSON_PASS } from '@/lib/pass';
+export { LESSON_PASS };
 
 /** Records the end-of-lesson test; the lesson is completed when the score reaches the pass mark. */
 export async function finishLesson(level: string, lesson: string, score: number) {

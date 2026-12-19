@@ -12,7 +12,9 @@ import type { Block, Fiche } from '@/content/a1/fiches';
 import { audioFor } from '@/content/a1/audio';
 import { illustrationFor } from '@/content/illustrations';
 import Image from 'next/image';
-import { contentAccess } from '@/lib/access';
+import Icon from '@/components/Icon';
+import { LESSON_PASS } from '@/lib/pass';
+import { contentAccess, lessonOpen, lessonProgress } from '@/lib/access';
 import Locked from '../Locked';
 import PreviewBanner from '../PreviewBanner';
 import Quiz from './Quiz';
@@ -170,6 +172,11 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
   if (!allowed) return <Locked code={level.code} />;
   const prev = fiches[index - 1];
   const next = fiches[index + 1];
+  const progress = await lessonProgress(level.slug);
+  const slugs = fiches.map((f) => f.slug);
+  if (!lessonOpen(progress, slugs, index)) return <LessonLocked level={level.slug} code={level.code} prev={prev} index={index} />;
+  // The next lesson opens once this one's test is passed; until then the quiz shows the way on.
+  const nextOpen = lessonOpen(progress, slugs, index + 1);
   const L = LABELS[germanFirst(level.slug) ? 'de' : 'fr'];
   const listen = listening(fiche, level.slug);
   const picture = illustrationFor(level.slug, fiche.slug);
@@ -223,14 +230,31 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
           </>}
 
           <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.quiz}</h2>
-          <Quiz items={fiche.quiz} level={level.slug} lesson={fiche.slug} />
+          <Quiz items={fiche.quiz} level={level.slug} lesson={fiche.slug} next={next && !nextOpen ? { href: `/espace/${level.slug}/${next.slug}/`, title: next.title } : undefined} />
 
           <nav className="flex flex-wrap justify-between gap-3 pt-8 text-sm font-semibold">
             {prev ? <Link href={`/espace/${level.slug}/${prev.slug}/`} className="rounded-full border-2 border-navy px-5 py-2 text-navy hover:bg-navy hover:text-white">← {prev.title}</Link> : <span />}
-            {next ? <Link href={`/espace/${level.slug}/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{L.next} : {next.title} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{L.toEx} →</Link>}
+            {next && !nextOpen ? <span className="flex items-center gap-2 rounded-full bg-mist px-5 py-2.5 text-slate"><Icon name="lock" className="h-4 w-4" />{L.next} : réussissez le test ({LESSON_PASS} %)</span>
+              : next ? <Link href={`/espace/${level.slug}/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{L.next} : {next.title} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{L.toEx} →</Link>}
           </nav>
         </Container>
       </article>
     </>
+  );
+}
+
+function LessonLocked({ level, code, prev, index }: { level: string; code: string; prev?: { slug: string; title: string }; index: number }) {
+  return (
+    <section className="bg-mist/40 py-16">
+      <Container className="max-w-xl text-center">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-navy text-white"><Icon name="lock" className="h-6 w-6" /></span>
+        <h1 className="mt-5 text-2xl font-extrabold text-navy-deep">Leçon {index + 1} pas encore ouverte</h1>
+        <p className="mt-3 text-slate">Le parcours {code} se suit dans l’ordre. Cette leçon s’ouvre quand vous avez réussi le test de la leçon précédente avec au moins {LESSON_PASS} % de bonnes réponses.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold">
+          {prev && <Link href={`/espace/${level}/${prev.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">Reprendre : {prev.title} →</Link>}
+          <Link href={`/espace/${level}/`} className="rounded-full border-2 border-navy px-5 py-2 text-navy hover:bg-navy hover:text-white">Toutes les leçons {code}</Link>
+        </div>
+      </Container>
+    </section>
   );
 }
