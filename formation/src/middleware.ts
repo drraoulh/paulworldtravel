@@ -1,9 +1,17 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { SUPABASE_KEY, SUPABASE_URL, supabaseConfigured } from '@/lib/supabase/config';
+import { zoneForCountry } from '@/content/offers';
 
 // Keeps the Supabase session fresh and sends signed-out visitors to the login page.
 export async function middleware(request: NextRequest) {
+  // Home and packs pages: static HTML, only the price zone is attached (cookie read by an inline script).
+  if (request.nextUrl.pathname === '/' || request.nextUrl.pathname.startsWith('/packs')) {
+    const res = NextResponse.next();
+    const zone = zoneForCountry(request.headers.get('x-vercel-ip-country'));
+    if (request.cookies.get('pwt_zone')?.value !== zone) res.cookies.set('pwt_zone', zone, { path: '/', maxAge: 60 * 60 * 24, sameSite: 'lax' });
+    return res;
+  }
   let response = NextResponse.next({ request });
   if (!supabaseConfigured) return response;
 
@@ -30,5 +38,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/espace/:path*', '/admin/:path*', '/connexion/:path*', '/auth/:path*'],
+  matcher: ['/', '/packs/:path*', '/espace/:path*', '/admin/:path*', '/connexion/:path*', '/auth/:path*'],
 };

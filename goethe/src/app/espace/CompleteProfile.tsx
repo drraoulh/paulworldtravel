@@ -45,7 +45,7 @@ export default function CompleteProfile({ email, initial }: { email: string; ini
         <label className="block sm:col-span-2"><span className="text-sm font-semibold text-navy">Niveau que vous préparez</span>
           <select name="level" value={form.level} onChange={set} required className={inputCls}>
             <option value="" disabled>Choisir…</option>
-            {['A1', 'A2', 'B1', 'B2'].map((c) => <option key={c} value={c}>Goethe-Zertifikat {c}</option>)}
+            {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((c) => <option key={c} value={c}>Goethe-Zertifikat {c}</option>)}
           </select>
         </label>
       </div>

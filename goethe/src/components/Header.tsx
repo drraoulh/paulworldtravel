@@ -39,7 +39,7 @@ export default function Header() {
       <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="Paul World Travel Deutsch, accueil" className="flex shrink-0 items-center gap-2">
           <Image src="/brand/symbole-nav.png" alt="" width={42} height={35} className="h-9 w-auto" />
-          <span className="text-sm font-bold leading-tight text-navy">Paul World Travel<span className="block text-xs font-semibold text-green-ink">Allemand A1 à B2</span></span>
+          <span className="text-sm font-bold leading-tight text-navy">Paul World Travel<span className="block text-xs font-semibold text-green-ink">Allemand A1 à C2</span></span>
         </Link>
         <nav aria-label="Navigation principale" className="ml-4 hidden items-center gap-6 text-[13px] font-bold uppercase tracking-wide text-navy lg:flex">
           <div className="group relative">

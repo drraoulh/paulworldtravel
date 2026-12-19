@@ -26,7 +26,7 @@ export default function Guide() {
             <p className="mt-5 text-lg text-slate">Le certificat d’allemand le plus connu au monde. Voici ses niveaux, ses épreuves, sa notation et nos conseils pour le réussir.</p>
             <div className="mt-8 flex flex-wrap gap-3"><GreenLink href="/#niveaux" arrow>Choisir mon niveau</GreenLink><OutlineLink href="#sommaire">Sommaire</OutlineLink></div>
           </div>
-          <GlanceCard title="Le Goethe en bref" rows={[['Langue', 'Allemand'], ['Niveaux', 'A1 à C2'], ['Préparés ici', 'A1 à B2'], ['Modules', 'Lesen · Hören · Schreiben · Sprechen'], ['Réussite', '60 / 100'], ['Validité', 'Sans date d’expiration']]} />
+          <GlanceCard title="Le Goethe en bref" rows={[['Langue', 'Allemand'], ['Niveaux', 'A1 à C2'], ['Préparés ici', 'A1 à C2'], ['Modules', 'Lesen · Hören · Schreiben · Sprechen'], ['Réussite', '60 / 100'], ['Validité', 'Sans date d’expiration']]} />
         </Container>
       </section>
 

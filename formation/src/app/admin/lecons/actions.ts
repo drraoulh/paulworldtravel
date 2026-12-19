@@ -1,5 +1,6 @@
 'use server';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
+import { LESSONS_TAG } from '@/lib/training-content';
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/staff';
 import { modules } from '@/content/parcours';
@@ -30,6 +31,7 @@ export async function saveLesson(previous: LessonSaveState, form: FormData): Pro
     const { error } = await supabase.rpc('publish_training_lesson', { p_id: id, p_revision: nextRevision });
     if (error) { revalidatePath('/admin/lecons/'); return fail('Le brouillon est enregistré, mais la publication n’a pas abouti. Rechargez la page avant de réessayer.', nextRevision); }
   }
+  revalidateTag(LESSONS_TAG);
   revalidatePath('/', 'layout');
   if (form.get('creating') === 'yes') redirect(`/admin/lecons/${id}/?succes=${intent}`);
   return { ok: true, message: intent === 'publish' ? 'Leçon publiée. Les apprenants voient cette version.' : 'Brouillon enregistré. La version apprenant reste inchangée.', revision: nextRevision };
@@ -52,6 +54,7 @@ export async function archiveLesson(form: FormData) {
     const result = await supabase.from('lesson_publications').insert({ id, content: lesson, revision: 1, archived });
     if (result.error) redirect('/admin/lecons/?erreur=enregistrement');
   }
+  revalidateTag(LESSONS_TAG);
   revalidatePath('/', 'layout');
   redirect('/admin/lecons/?succes=statut');
 }

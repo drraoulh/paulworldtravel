@@ -113,8 +113,8 @@ function Comparison({ zone }: { zone: Zone }) {
     ['Coaching individuel et oral face à un examinateur', (p) => (p.id === 'platinum' ? yes : no)],
   ];
   return (
-    <section className="mt-12" aria-labelledby="comparatif">
-      <h2 id="comparatif" className="heading text-2xl text-night">Comparer les packs</h2>
+    <section className="mt-12" aria-labelledby={`comparatif-${zone}`}>
+      <h2 id={`comparatif-${zone}`} className="heading text-2xl text-night">Comparer les packs</h2>
       <div className="mt-5 overflow-x-auto rounded-2xl bg-white shadow-[0_10px_30px_rgba(20,33,61,.08)]">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>

@@ -128,3 +128,9 @@ button:not(:disabled), [role="button"], summary, label[for], select { cursor: po
 .card-link:hover { border-color: var(--ocean); }
 @media (prefers-reduced-motion: reduce) { .card-link, .card-link::after { transition: none; } .card-link:hover { transform: none; } }
 }
+
+/* Zone prices on static pages: the intl price shows by default. */
+html:not([data-zone='cm']) .zp-cm,
+html:not([data-zone='ca']) .zp-ca,
+html[data-zone='cm'] .zp-intl,
+html[data-zone='ca'] .zp-intl { display: none; }

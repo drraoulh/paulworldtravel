@@ -11,6 +11,8 @@ const levelPhotos: Record<string, { src: string; alt: string }> = {
   a2: { src: '/images/test-niveau.jpg', alt: 'Une jeune femme prend des notes devant son ordinateur' },
   b1: { src: '/images/groupe-tuteur.jpg', alt: 'Deux étudiants travaillent avec une formatrice' },
   b2: { src: '/images/diplomes.jpg', alt: 'De jeunes diplômés célèbrent leur réussite' },
+  c1: { src: '/images/revision-maison.jpg', alt: 'Une jeune femme révise chez elle' },
+  c2: { src: '/images/classe-groupe.jpg', alt: 'Un formateur et des étudiants en salle de cours' },
 };
 
 const platform = [
@@ -21,10 +23,10 @@ const platform = [
 ];
 
 const faq = [
-  { q: 'Quel niveau dois-je passer ?', a: 'Cela dépend de votre projet : A1 pour le regroupement familial, B1 pour l’Ausbildung et la plupart des emplois, B2 pour les études et les métiers qualifiés. Un conseiller vous oriente gratuitement sur WhatsApp.' },
+  { q: 'Quel niveau dois-je passer ?', a: 'Cela dépend de votre projet : A1 pour le regroupement familial, B1 pour l’Ausbildung et la plupart des emplois, B2 pour les études et les métiers qualifiés, C1 ou C2 pour la médecine, l’enseignement et les postes exigeants. Un conseiller vous oriente gratuitement sur WhatsApp.' },
   { q: 'Les cours sont-ils en ligne ou en présentiel ?', a: 'Les deux. La plateforme fonctionne sur téléphone et ordinateur, et des cours en salle ont lieu dans nos bureaux de Douala (Bonabo) et de Yaoundé (Essos).' },
   { q: 'Est-ce que vous délivrez le Goethe-Zertifikat ?', a: 'Non. L’examen est organisé par le Goethe-Institut et ses centres agréés. Nous vous y préparons et vous aidons à vous inscrire à une session.' },
-  { q: 'La plateforme est-elle ouverte ?', a: 'Oui, pour les quatre niveaux : A1, A2, B1 et B2. Les leçons avec audio et les exercices au format de l’examen sont en ligne. Chaque niveau a aussi son examen blanc complet et chronométré, avec la note sur le barème du Goethe.' },
+  { q: 'La plateforme est-elle ouverte ?', a: 'Oui, pour les six niveaux : A1, A2, B1, B2, C1 et C2. Les leçons avec audio et les exercices au format de l’examen sont en ligne. Chaque niveau a aussi son examen blanc complet et chronométré, avec la note sur le barème du Goethe.' },
 ];
 
 export default function Home() {
@@ -34,8 +36,8 @@ export default function Home() {
       <section className="border-b border-rule">
         <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
           <div>
-            <Overline dot>Allemand · niveaux A1 à B2</Overline>
-            <p className="mt-5 rounded-xl border-2 border-navy bg-mist p-4 text-base font-bold leading-snug text-navy-deep sm:text-lg">Site d’apprentissage complémentaire, non affilié au Goethe-Institut. Il prépare aux examens Goethe-Zertifikat A1 à B2.</p>
+            <Overline dot>Allemand · niveaux A1 à C2</Overline>
+            <p className="mt-5 rounded-xl border-2 border-navy bg-mist p-4 text-base font-bold leading-snug text-navy-deep sm:text-lg">Site d’apprentissage complémentaire, non affilié au Goethe-Institut. Il prépare aux examens Goethe-Zertifikat A1 à C2.</p>
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] sm:text-5xl">La préparation qui vous mène au certificat d’allemand dont votre projet a besoin.</h1>
             <p className="mt-6 max-w-xl text-lg text-slate">Un parcours pas à pas pour chaque niveau, des examens blancs au format réel et un suivi de vos points, pour réussir les quatre modules du premier coup.</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -49,7 +51,7 @@ export default function Home() {
               <Image src="/images/cours-en-ligne.jpg" alt="Une candidate suit un cours d’allemand en ligne avec un casque-micro" fill priority sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
             </div>
             <div className="relative z-10 mt-4 w-full sm:-mt-24 sm:ml-auto sm:w-72 lg:absolute lg:-bottom-8 lg:-left-10 lg:mt-0">
-              <GlanceCard title="L’examen en bref" rows={[['Langue', 'Allemand'], ['Niveaux préparés', 'A1 à B2'], ['Modules', 'Lesen · Hören · Schreiben · Sprechen'], ['Réussite', '60 / 100']]} />
+              <GlanceCard title="L’examen en bref" rows={[['Langue', 'Allemand'], ['Niveaux préparés', 'A1 à C2'], ['Modules', 'Lesen · Hören · Schreiben · Sprechen'], ['Réussite', '60 / 100']]} />
             </div>
           </div>
         </Container>
@@ -62,12 +64,12 @@ export default function Home() {
             <h2 className="text-3xl font-bold sm:text-4xl">Choisissez votre niveau</h2>
             <p className="mx-auto mt-3 max-w-xl text-slate">Partez de votre projet en Allemagne : chaque démarche demande un niveau précis.</p>
           </div>
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {LEVELS.map((l) => (
               <li key={l.slug}>
                 <Link href={`/niveaux/${l.slug}/`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                   <div className="relative aspect-[16/10]">
-                    <Image src={levelPhotos[l.slug].src} alt={levelPhotos[l.slug].alt} fill sizes="(min-width: 1024px) 270px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                    <Image src={levelPhotos[l.slug].src} alt={levelPhotos[l.slug].alt} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                     <span className="absolute left-3 top-3 rounded-md bg-green px-2.5 py-1 text-sm font-extrabold text-navy-deep">{l.code}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">

@@ -9,7 +9,7 @@ const poppins = Poppins({ variable: '--font-poppins', subsets: ['latin'], weight
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Préparation au Goethe-Zertifikat A1 à B2 | Paul World Travel', template: '%s | Paul World Travel Deutsch' },
+  title: { default: 'Préparation au Goethe-Zertifikat A1 à C2 | Paul World Travel', template: '%s | Paul World Travel Deutsch' },
   description: 'Préparez le Goethe-Zertifikat A1, A2, B1 ou B2 en ligne ou à Douala et Yaoundé : fiches de cours, exercices, examens blancs chronométrés et suivi de progression.',
 };
 
