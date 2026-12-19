@@ -64,7 +64,9 @@ const LABELS = {
 /** German versions of the explanations: a little at A2 (headings, tips, goal), most of the text from B1. */
 const DE: Record<string, Record<string, string>> = { a2: deA2, b1: deB1, b2: deB2 };
 const de = (level: string, fr: string) => DE[level]?.[fr];
-const germanFirst = (level: string) => level === 'b1' || level === 'b2';
+/** C1 and C2: the lessons are written in German only. */
+const allGerman = (level: string) => level === 'c1' || level === 'c2';
+const germanFirst = (level: string) => level === 'b1' || level === 'b2' || allGerman(level);
 
 /** The French text, folded away under the German one from B1. */
 function InFrench({ text }: { text: string }) {
@@ -78,6 +80,14 @@ function InFrench({ text }: { text: string }) {
 
 function BlockView({ b, level }: { b: Block; level: string }) {
   const main = germanFirst(level);
+  if (allGerman(level) && b.type === 'p') return <p lang="de" className="leading-relaxed text-navy"><Rich text={b.text} /></p>;
+  if (allGerman(level) && b.type === 'h') return <h3 lang="de" className="pt-3 text-lg font-bold text-navy">{b.text}</h3>;
+  if (allGerman(level) && b.type === 'tip') return (
+    <aside lang="de" className="rounded-xl border-l-4 border-green bg-green/10 p-5">
+      <p className="text-sm font-bold text-navy-deep">{b.title}</p>
+      <p className="mt-1 text-sm leading-relaxed text-navy"><Rich text={b.text} /></p>
+    </aside>
+  );
   switch (b.type) {
     case 'p': {
       const d = main ? de(level, b.text) : undefined;
@@ -157,7 +167,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
   if (!allowed) return <Locked code={level.code} />;
   const prev = fiches[index - 1];
   const next = fiches[index + 1];
-  const L = LABELS[level.slug === 'b1' || level.slug === 'b2' ? 'de' : 'fr'];
+  const L = LABELS[germanFirst(level.slug) ? 'de' : 'fr'];
   const listen = listening(fiche, level.slug);
   const exercises = EXERCICES[level.slug] ?? [];
   const matching = exercises.filter((e) => fiche.modules.includes(e.module));
@@ -174,7 +184,9 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
             ? <><h1 lang="de" className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">{fiche.de}</h1><p className="mt-1 text-lg italic text-slate">{fiche.title}</p></>
             : <><h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">{fiche.title}</h1><p lang="de" className="mt-1 text-lg italic text-slate">{fiche.de}</p></>}
           <div className="mt-4 rounded-xl bg-mist p-4 text-sm text-navy">
-            {germanFirst(level.slug) && de(level.slug, fiche.goal)
+            {allGerman(level.slug)
+              ? <p lang="de"><strong>{L.goal}</strong> {fiche.goal}</p>
+              : germanFirst(level.slug) && de(level.slug, fiche.goal)
               ? <><p lang="de"><strong>{L.goal}</strong> {de(level.slug, fiche.goal)}</p><p className="mt-1 text-xs text-slate">{fiche.goal}</p></>
               : <><p><strong>{L.goal}</strong> {fiche.goal}</p>{de(level.slug, fiche.goal) && <p lang="de" className="mt-1 italic text-slate">Lernziel: {de(level.slug, fiche.goal)}</p>}</>}
           </div>

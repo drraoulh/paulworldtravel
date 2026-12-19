@@ -16,8 +16,8 @@ export interface ExamModule {
 }
 
 export interface Level {
-  slug: 'a1' | 'a2' | 'b1' | 'b2';
-  code: 'A1' | 'A2' | 'B1' | 'B2';
+  slug: 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
+  code: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2';
   exam: string;
   tagline: string;
   /** What candidates usually need this level for. */
@@ -98,6 +98,36 @@ export const LEVELS: Level[] = [
       mod('sprechen', 'environ 15 min, en binôme (+ 15 min de préparation)', '2 parties', 'Présenter un sujet, puis en discuter et défendre son point de vue.'),
     ],
   },
+  {
+    slug: 'c1',
+    code: 'C1',
+    exam: 'Goethe-Zertifikat C1',
+    tagline: 'Un allemand autonome : études exigeantes, médecine, enseignement, postes à responsabilité.',
+    uses: ['Admission dans de nombreuses universités et facultés de médecine', 'Professions réglementées et postes de cadre'],
+    modular: true,
+    pass: 'Au moins 60 points sur 100 dans chaque module.',
+    modules: [
+      mod('lesen', '65 min', '4 parties', 'Texte à trous, article, commentaire à phrases manquantes et opinions d’experts.'),
+      mod('horen', '40 min', '4 parties', 'Podcast, interview, discussion et conférence : certains textes ne passent qu’une fois.'),
+      mod('schreiben', '75 min', '2 parties', 'Une contribution argumentée d’environ 230 mots et un message formel d’environ 120 mots.'),
+      mod('sprechen', 'environ 20 min, en binôme (+ 15 min de préparation)', '2 parties', 'Un exposé de 3 à 4 minutes avec questions, puis une discussion argumentée.'),
+    ],
+  },
+  {
+    slug: 'c2',
+    code: 'C2',
+    exam: 'Goethe-Zertifikat C2 : Großes Deutsches Sprachdiplom',
+    tagline: 'Le niveau le plus élevé : une maîtrise proche de celle d’un locuteur natif cultivé.',
+    uses: ['Enseignement de l’allemand et métiers de la langue', 'Preuve de maîtrise pour toute université ou employeur'],
+    modular: true,
+    pass: 'Au moins 60 points sur 100 dans chaque module.',
+    modules: [
+      mod('lesen', '80 min', '4 parties', 'Commentaire, texte à phrases manquantes, reportage et annonces.'),
+      mod('horen', 'environ 35 min', '3 parties', 'Extraits radio entendus une seule fois, conversation et interview d’expert.'),
+      mod('schreiben', '80 min', '2 parties', 'Reformuler les passages d’un exposé, puis un texte d’environ 350 mots (lettre de lecteur…).'),
+      mod('sprechen', 'environ 15 min, individuel (+ 15 min de préparation)', '2 parties', 'Un exposé d’environ 5 minutes avec questions, puis une discussion pour ou contre.'),
+    ],
+  },
 ];
 
 export const levelBySlug = (slug: string) => LEVELS.find((l) => l.slug === slug);
@@ -117,7 +147,7 @@ export const GOETHE_URL = 'https://www.goethe.de/de/spr/prf.html';
  * Course content open to every signed-in candidate, per level. While a level is
  * closed, only staff accounts (the trainer proofreading it) can read it.
  */
-export const CONTENT_OPEN: Record<Level['code'], boolean> = { A1: false, A2: false, B1: false, B2: false };
+export const CONTENT_OPEN: Record<Level['code'], boolean> = { A1: false, A2: false, B1: false, B2: false, C1: false, C2: false };
 
 /**
  * true: the course notes and exercises open for anyone who has the link, without an
