@@ -202,7 +202,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
 
       <article className="bg-mist/40 py-10">
         <Container className="max-w-3xl space-y-5">
-          {picture && <figure className="mx-auto max-w-md overflow-hidden rounded-2xl border border-rule bg-white shadow-sm"><Image src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} sizes="(min-width: 640px) 448px, 100vw" className="h-auto w-full" priority /></figure>}
+          {picture && <figure className={`mx-auto overflow-hidden rounded-2xl border border-rule bg-white shadow-sm ${picture.width > picture.height ? 'max-w-2xl' : 'max-w-md'}`}><Image src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} sizes={picture.width > picture.height ? '(min-width: 704px) 672px, 100vw' : '(min-width: 640px) 448px, 100vw'} className="h-auto w-full" priority /></figure>}
           <h2 className="text-2xl font-bold text-navy-deep">{L.grammar}</h2>
           {fiche.blocks.map((b, i) => <BlockView key={i} b={b} level={level.slug} />)}
 
