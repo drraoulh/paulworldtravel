@@ -10,6 +10,8 @@ import { MODULES, levelBySlug } from '@/content/goethe';
 import { COURS, EXERCICES } from '@/content/cours';
 import type { Block, Fiche } from '@/content/a1/fiches';
 import { audioFor } from '@/content/a1/audio';
+import { illustrationFor } from '@/content/illustrations';
+import Image from 'next/image';
 import { contentAccess } from '@/lib/access';
 import Locked from '../Locked';
 import PreviewBanner from '../PreviewBanner';
@@ -170,6 +172,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
   const next = fiches[index + 1];
   const L = LABELS[germanFirst(level.slug) ? 'de' : 'fr'];
   const listen = listening(fiche, level.slug);
+  const picture = illustrationFor(level.slug, fiche.slug);
   const exercises = EXERCICES[level.slug] ?? [];
   const matching = exercises.filter((e) => fiche.modules.includes(e.module));
   const task = (matching.length ? matching : exercises)[index % Math.max(1, (matching.length ? matching : exercises).length)];
@@ -199,6 +202,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
 
       <article className="bg-mist/40 py-10">
         <Container className="max-w-3xl space-y-5">
+          {picture && <figure className="mx-auto max-w-md overflow-hidden rounded-2xl border border-rule bg-white shadow-sm"><Image src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} sizes="(min-width: 640px) 448px, 100vw" className="h-auto w-full" priority /></figure>}
           <h2 className="text-2xl font-bold text-navy-deep">{L.grammar}</h2>
           {fiche.blocks.map((b, i) => <BlockView key={i} b={b} level={level.slug} />)}
 
