@@ -1,16 +1,22 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { LESSON_PASS, finishLesson } from '@/lib/student';
 import type { QuizItem } from '@/content/a1/fiches';
 
-export default function Quiz({ items, level, lesson }: { items: QuizItem[]; level?: string; lesson?: string }) {
+export default function Quiz({ items, level, lesson, next }: { items: QuizItem[]; level?: string; lesson?: string; next?: { href: string; title: string } }) {
+  const [saved, setSaved] = useState(false);
   const [picked, setPicked] = useState<(number | null)[]>(() => items.map(() => null));
   const done = picked.filter((p) => p !== null).length;
   const score = picked.filter((p, i) => p === items[i].answer).length;
   const pct = items.length ? Math.round((score / items.length) * 100) : 0;
   const finished = done === items.length;
-  useEffect(() => { if (finished && level && lesson) finishLesson(level, lesson, pct).catch(() => {}); }, [finished, level, lesson, pct]);
+  useEffect(() => {
+    if (!finished || !level || !lesson) return;
+    // The next lesson opens on the server once the pass is saved, so its link waits for the write.
+    finishLesson(level, lesson, pct).then(() => setSaved(true), () => {});
+  }, [finished, level, lesson, pct]);
   return (
     <div className="space-y-5">
       {items.map((item, i) => {
@@ -37,7 +43,10 @@ export default function Quiz({ items, level, lesson }: { items: QuizItem[]; leve
       {done === items.length && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy p-5 text-white">
           <div><p className="font-bold">Score : {score} / {items.length}</p>{level && <p className="text-sm text-white/80">{pct >= LESSON_PASS ? 'Leçon validée : elle compte dans votre progression.' : `Il faut ${LESSON_PASS} % de bonnes réponses pour valider la leçon. Relisez-la et recommencez.`}</p>}</div>
-          <button type="button" onClick={() => setPicked(items.map(() => null))} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep hover:bg-green-hover">Recommencer</button>
+          {next && pct >= LESSON_PASS && (saved
+            ? <Link href={next.href} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep hover:bg-green-hover">Leçon suivante débloquée : {next.title} →</Link>
+            : <span className="text-sm text-white/80">Enregistrement…</span>)}
+          <button type="button" onClick={() => { setPicked(items.map(() => null)); setSaved(false); }} className={pct >= LESSON_PASS && next ? 'rounded-full border border-white/40 px-5 py-2 text-sm font-bold text-white hover:bg-white/10' : 'rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep hover:bg-green-hover'}>Recommencer</button>
         </div>
       )}
     </div>

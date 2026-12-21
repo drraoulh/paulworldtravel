@@ -5,7 +5,7 @@ import Icon from '@/components/Icon';
 import { Container, Overline } from '@/components/ui';
 import { MODULES, levelBySlug } from '@/content/goethe';
 import { COURS, courseHome } from '@/content/cours';
-import { contentAccess } from '@/lib/access';
+import { contentAccess, lessonOpen, lessonProgress } from '@/lib/access';
 import Locked from './Locked';
 import PreviewBanner from './PreviewBanner';
 
@@ -22,6 +22,9 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
   if (!allowed) return <Locked code={level.code} />;
 
   const back = courseHome(level.slug, level.code);
+  const progress = await lessonProgress(level.slug);
+  const slugs = fiches.map((f) => f.slug);
+  const gated = !!progress && !progress.staff;
   // The first step of the path: the alphabet (A1) or a review of the level below.
   const intro = fiches[0]?.slug === 'alphabet'
     ? { n: 2, t: 'Commencer par l’alphabet', d: 'Les lettres, puis comment elles forment les mots' }
@@ -56,23 +59,33 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
       </section>
       <section className="bg-mist py-12">
         <Container>
+          {gated && <p className="mb-5 rounded-xl bg-white px-4 py-3 text-sm text-slate shadow-sm"><strong className="text-navy">{progress.done.size} / {fiches.length} leçons validées.</strong> Chaque leçon s’ouvre quand le test de la précédente est réussi.</p>}
           <ol className="grid gap-4 md:grid-cols-2">
-            {fiches.map((f, i) => (
+            {fiches.map((f, i) => {
+              const done = !!progress?.done.has(f.slug);
+              const open = lessonOpen(progress, slugs, i);
+              return (
               <li key={f.slug}>
-                <Link href={`/espace/${level.slug}/${f.slug}/`} className="flex h-full gap-4 rounded-2xl border border-rule bg-white p-5 shadow-sm transition hover:border-navy">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green text-sm font-extrabold text-navy-deep">{i + 1}</span>
+                <LessonCard href={open ? `/espace/${level.slug}/${f.slug}/` : undefined} className={`flex h-full gap-4 rounded-2xl border p-5 shadow-sm transition ${open ? 'border-rule bg-white hover:border-navy' : 'border-transparent bg-white/60 opacity-70'}`}>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${done ? 'bg-navy text-white' : open ? 'bg-green text-navy-deep' : 'bg-mist text-slate'}`}>{done ? <Icon name="check" className="h-5 w-5" /> : open ? i + 1 : <Icon name="lock" className="h-4 w-4" />}<span className="sr-only">{done ? 'Validée' : open ? '' : 'Verrouillée'}</span></span>
                   <span>
                     <span className="block font-bold text-navy-deep">{f.title}</span>
                     <span lang="de" className="block text-sm italic text-slate">{f.de}</span>
                     <span className="mt-2 block text-sm text-slate">{f.goal}</span>
                     <span className="mt-3 flex flex-wrap gap-1.5">{f.modules.map((m) => <span key={m} className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-navy">{MODULES[m].name}</span>)}</span>
                   </span>
-                </Link>
+                </LessonCard>
               </li>
-            ))}
+              );
+            })}
           </ol>
         </Container>
       </section>
     </>
   );
+}
+
+/** A lesson tile: a link when the lesson is open, plain text while it is locked. */
+function LessonCard({ href, className, children }: { href?: string; className: string; children: React.ReactNode }) {
+  return href ? <Link href={href} className={className}>{children}</Link> : <div className={className}>{children}</div>;
 }
