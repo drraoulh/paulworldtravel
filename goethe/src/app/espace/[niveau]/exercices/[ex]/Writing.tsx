@@ -1,11 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import SendToTeacher from '@/components/SendToTeacher';
 
 const count = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 /** Free writing: the candidate writes, ticks the points covered, then compares with a model answer. */
-export default function Writing({ points, words, model }: { points: string[]; words: string; model: string }) {
+type Send = { level: string; refId: string; title: string; prompt: string };
+
+export default function Writing({ points, words, model, send }: { points: string[]; words: string; model: string; send?: Send }) {
   const [text, setText] = useState('');
   const [ticked, setTicked] = useState<boolean[]>(() => points.map(() => false));
   const [shown, setShown] = useState(false);
@@ -38,12 +41,14 @@ export default function Writing({ points, words, model }: { points: string[]; wo
         </ul>
       </fieldset>
 
+      {send && <SendToTeacher source="exercice" text={text} {...send} />}
+
       <div>
         <button type="button" onClick={() => setShown((s) => !s)} className="rounded-full bg-green px-6 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover">{shown ? 'Masquer le modèle' : 'Voir un modèle de réponse'}</button>
         {shown && (
           <div className="mt-4 rounded-xl border-l-4 border-green bg-green/10 p-5">
             <p lang="de" className="whitespace-pre-line leading-relaxed text-navy">{model}</p>
-            <p className="mt-3 text-xs text-slate">Un modèle parmi d’autres : votre texte peut être différent et tout aussi juste. La correction automatique de votre texte arrive bientôt.</p>
+            <p className="mt-3 text-xs text-slate">Un modèle parmi d’autres : votre texte peut être différent et tout aussi juste. Pour un avis sur votre texte, envoyez-le à un enseignant.</p>
           </div>
         )}
       </div>

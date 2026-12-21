@@ -69,3 +69,16 @@ export async function setFavorite(kind: FavKind, level: string, ref: string, lab
   const { error } = await q;
   return error ? null : on;
 }
+
+/** Sends a written text to the teachers for correction. Returns false when it could not be saved. */
+export async function sendWriting(w: { level: string; source: 'exercice' | 'examen'; ref: string; title: string; prompt: string; content: string }) {
+  const s = await me();
+  if (!s) return false;
+  const content = w.content.trim().slice(0, 8000);
+  const { error } = await s.supabase.from('goethe_writings').insert({
+    user_id: s.id, level: w.level, source: w.source, ref: w.ref.slice(0, 120), title: w.title.slice(0, 200),
+    prompt: w.prompt.slice(0, 3000), content, word_count: content.split(/\s+/).filter(Boolean).length,
+  });
+  if (!error) await studyDay();
+  return !error;
+}

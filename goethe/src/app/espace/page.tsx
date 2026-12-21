@@ -5,7 +5,7 @@ import { LEVELS } from '@/content/goethe';
 import { supabaseConfigured } from '@/lib/supabase/config';
 import { createClient } from '@/lib/supabase/server';
 import CompleteProfile from './CompleteProfile';
-import Dashboard, { type ExamRow, type Fav, type Notice, type Payment, type Progress, type Purchase, type Session } from './Dashboard';
+import Dashboard, { type Assignment, type ClassInfo, type ExamRow, type Fav, type Notice, type Payment, type Progress, type Purchase, type Session, type WritingRow } from './Dashboard';
 
 export const metadata: Metadata = { title: 'Mon espace', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -39,7 +39,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
   // Each list is empty when its table is missing or unreadable: the page still renders.
   const rows = async <T,>(q: PromiseLike<{ data: unknown }>) => ((await q).data as T[] | null) ?? [];
   const since = new Date(Date.now() - 400 * 86400000).toLocaleDateString('en-CA');
-  const [progress, days, exams, favorites, notices, reads, purchases, payments, sessions] = await Promise.all([
+  const [progress, days, exams, favorites, notices, reads, purchases, payments, sessions, memberships, writings, staff] = await Promise.all([
     rows<Progress>(supabase.from('goethe_progress').select('level, lesson, last_seen, score, completed_at').eq('user_id', user.id)),
     rows<{ day: string }>(supabase.from('goethe_activity').select('day').eq('user_id', user.id).gte('day', since)),
     rows<ExamRow>(supabase.from('goethe_exam_results').select('level, module, points, max, created_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(200)),
@@ -49,7 +49,14 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
     rows<Purchase>(supabase.from('goethe_purchases').select('id, title, level, starts_on, ends_on').eq('user_id', user.id).order('created_at', { ascending: false })),
     rows<Payment>(supabase.from('goethe_payments').select('id, label, amount, currency, method, status, paid_at').eq('user_id', user.id).order('paid_at', { ascending: false })),
     rows<Session>(supabase.from('goethe_sessions').select('id, teacher, title, starts_at, minutes, link').eq('user_id', user.id).order('starts_at')),
+    rows<{ goethe_classes: ClassInfo | null }>(supabase.from('goethe_class_members').select('goethe_classes(id, name, level, teacher_name, archived)').eq('user_id', user.id)),
+    rows<WritingRow>(supabase.from('goethe_writings').select('id, title, status, teacher_score, teacher_comment, created_at, reviewed_at').eq('user_id', user.id).order('created_at', { ascending: false }).limit(20)),
+    supabase.rpc('is_staff').then((r) => r.data === true),
   ]);
+  const classes = memberships.map((m) => m.goethe_classes).filter((c): c is ClassInfo => Boolean(c && !c.archived));
+  const assignments = classes.length
+    ? await rows<Assignment>(supabase.from('goethe_assignments').select('id, class_id, level, lesson, due_on, note').in('class_id', classes.map((c) => c.id)).order('due_on', { ascending: true, nullsFirst: false }))
+    : [];
   const read = new Set(reads.map((r) => r.notification_id));
 
   return (
@@ -59,7 +66,7 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
         firstName: profile.first_name ?? '',
         level,
         info: [['Nom', `${profile.first_name ?? ''} ${profile.last_name ?? ''}`.trim()], ['Email', user.email ?? ''], ['Téléphone', profile.phone ?? ''], ['Ville', profile.city ?? ''], ['Niveau préparé', level.code]],
-        progress, days: days.map((d) => d.day), exams, favorites, purchases, payments, sessions,
+        progress, days: days.map((d) => d.day), exams, favorites, purchases, payments, sessions, classes, assignments, writings, teacher: staff,
         notices: notices.map((n) => ({ ...n, read: read.has(n.id) })),
       }}
     />
