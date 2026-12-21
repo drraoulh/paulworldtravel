@@ -2,7 +2,7 @@ import type { Fiche } from './a1/fiches';
 import { A1_FICHES, A1_UNITS, type Unit } from './a1/unites';
 import { A1_EXERCICES, type Exercise } from './a1/exercices';
 import horenA1 from './a1/horen-audio.json';
-import { A2_FICHES } from './a2/fiches';
+import { A2_FICHES, A2_UNITS } from './a2/unites';
 import { A2_EXERCICES } from './a2/exercices';
 import horenA2 from './a2/horen-audio.json';
 import { B1_FICHES } from './b1/fiches';
@@ -23,10 +23,31 @@ import { OPEN_BY_LINK } from './goethe';
 type Slug = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
 
 /** Course notes available per level slug. Levels without notes yet are absent. */
-export const COURS: Partial<Record<Slug, Fiche[]>> = { a1: A1_FICHES, a2: A2_FICHES, b1: B1_FICHES, b2: B2_FICHES, c1: C1_FICHES, c2: C2_FICHES };
+/*
+ * Quiz options are written with the right answer mostly first or second. Mix them once, the same way on every
+ * render (seeded by lesson and question), so the answer's position gives nothing away.
+ */
+function mixed(f: Fiche): Fiche {
+  const quiz = f.quiz.map((x) => {
+    let seed = 0;
+    for (const c of f.slug + x.q) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+    const order = x.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      seed = (seed * 1103515245 + 12345) >>> 0;
+      const j = (seed >>> 16) % (i + 1);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return { ...x, options: order.map((i) => x.options[i]), answer: order.indexOf(x.answer) };
+  });
+  return { ...f, quiz };
+}
 
-/** Levels organised in units (A1 for now): the lessons of COURS grouped by eight, each closed by a unit test. */
-export const UNITS: Partial<Record<Slug, Unit[]>> = { a1: A1_UNITS };
+export const COURS: Partial<Record<Slug, Fiche[]>> = Object.fromEntries(
+  Object.entries({ a1: A1_FICHES, a2: A2_FICHES, b1: B1_FICHES, b2: B2_FICHES, c1: C1_FICHES, c2: C2_FICHES }).map(([k, v]) => [k, v.map(mixed)]),
+);
+
+/** Levels organised in units (A1 and A2 for now): the lessons of COURS grouped by eight, each closed by a unit test. */
+export const UNITS: Partial<Record<Slug, Unit[]>> = { a1: A1_UNITS, a2: A2_UNITS };
 export type { Unit };
 
 /** The unit a lesson belongs to, and its place in it (1 to 8, or 0 for the unit test). */
