@@ -5,6 +5,7 @@ import { Container } from '@/components/ui';
 import { LEVELS, MODULES, type Level, type ModuleKey } from '@/content/goethe';
 import { COURS } from '@/content/cours';
 import { contact } from '@/content/contact';
+import JoinClass from './JoinClass';
 import SignOut from './SignOut';
 
 export type Progress = { level: string; lesson: string; last_seen: string; score: number | null; completed_at: string | null };
@@ -14,6 +15,10 @@ export type Notice = { id: number; title: string; body: string | null; link: str
 export type Purchase = { id: number; title: string; level: string | null; starts_on: string | null; ends_on: string | null };
 export type Payment = { id: number; label: string; amount: number; currency: string; method: string | null; status: string; paid_at: string };
 export type Session = { id: number; teacher: string; title: string; starts_at: string; minutes: number; link: string | null };
+
+export type ClassInfo = { id: string; name: string; level: string; teacher_name: string; archived: boolean };
+export type Assignment = { id: number; class_id: string; level: string; lesson: string; due_on: string | null; note: string | null };
+export type WritingRow = { id: number; title: string; status: string; teacher_score: number | null; teacher_comment: string | null; created_at: string; reviewed_at: string | null };
 
 export type DashboardData = {
   firstName: string;
@@ -27,6 +32,10 @@ export type DashboardData = {
   purchases: Purchase[];
   payments: Payment[];
   sessions: Session[];
+  classes: ClassInfo[];
+  assignments: Assignment[];
+  writings: WritingRow[];
+  teacher: boolean;
 };
 
 const date = (iso: string, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(iso).toLocaleDateString('fr-FR', { timeZone: 'Africa/Douala', ...opts });
@@ -95,6 +104,10 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
   const lessons = data.favorites.filter((f) => f.kind === 'lesson');
   const upcoming = data.sessions.filter((s) => new Date(s.starts_at).getTime() + s.minutes * 60000 > Date.now());
   const unread = data.notices.filter((n) => !n.read).length;
+  const completed = new Set(data.progress.filter((p) => p.completed_at).map((p) => `${p.level}/${p.lesson}`));
+  const todo = data.assignments.filter((a) => !completed.has(`${a.level}/${a.lesson}`));
+  const today = new Date().toLocaleDateString('en-CA');
+  const lessonTitle = (a: Assignment) => COURS[a.level as keyof typeof COURS]?.find((f) => f.slug === a.lesson)?.title ?? a.lesson;
 
   return (
     <div className="bg-mist/60 py-10 sm:py-14">
@@ -106,6 +119,7 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
               <Icon name="bell" className="h-5 w-5" />
               {unread > 0 && <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-orange-500 ring-2 ring-white" />}
             </a>
+            {data.teacher && <Link href="/enseignant/" className="rounded-full bg-navy px-4 py-2 text-sm font-bold text-white hover:bg-navy-deep">Espace enseignant</Link>}
             <SignOut />
           </div>
         </div>
@@ -177,6 +191,27 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
               )}
             </Card>
 
+            <Card title="Mes textes corrigés" className="scroll-mt-24 md:col-span-2">
+              <div id="corrections" />
+              {data.writings.length ? (
+                <ul className="divide-y divide-rule">
+                  {data.writings.map((w) => (
+                    <li key={w.id} className="py-3 text-sm">
+                      <details className="group">
+                        <summary className="flex cursor-pointer list-none items-center gap-3">
+                          <span className="min-w-0 flex-1"><span className="block truncate font-semibold text-navy">{w.title}</span><span className="text-xs text-slate">Envoyé le {date(w.created_at)}</span></span>
+                          {w.status === 'reviewed'
+                            ? <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${(w.teacher_score ?? 0) >= 60 ? 'bg-green/25 text-green-ink' : 'bg-orange-100 text-orange-700'}`}>{w.teacher_score} / 100</span>
+                            : <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-slate">En attente</span>}
+                        </summary>
+                        {w.status === 'reviewed' && <p className="mt-3 whitespace-pre-line rounded-2xl bg-mist p-4 text-navy">{w.teacher_comment || 'Pas de commentaire.'}</p>}
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+              ) : <Empty>Dans les exercices d’écriture (Schreiben) et à l’examen blanc, envoyez votre texte à un enseignant : sa note et son commentaire s’afficheront ici.</Empty>}
+            </Card>
+
             <Card title="Mes cours achetés">
               {data.purchases.length ? (
                 <ul className="space-y-2">
@@ -205,6 +240,40 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
           </div>
 
           <div className="grid content-start gap-6">
+            <Card title="Ma classe">
+              {data.classes.length ? (
+                <>
+                  <ul className="space-y-2">
+                    {data.classes.map((c) => (
+                      <li key={c.id} className="rounded-2xl bg-mist px-4 py-3 text-sm">
+                        <span className="font-semibold text-navy">{c.name}</span>
+                        <span className="block text-xs text-slate">{LEVELS.find((l) => l.slug === c.level)?.code}{c.teacher_name ? ` · avec ${c.teacher_name}` : ''}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mb-2 mt-5 text-sm font-semibold text-navy">Leçons à faire</p>
+                  {todo.length ? (
+                    <ul className="space-y-2">
+                      {todo.slice(0, 6).map((a) => (
+                        <li key={a.id}>
+                          <Link href={`/espace/${a.level}/${a.lesson}/`} className="block rounded-2xl border border-rule px-4 py-3 text-sm hover:border-navy">
+                            <span className="block font-semibold text-navy">{lessonTitle(a)}</span>
+                            <span className={`block text-xs ${a.due_on && a.due_on < today ? 'font-semibold text-orange-700' : 'text-slate'}`}>{a.due_on ? `Pour le ${date(a.due_on)}` : 'Sans date limite'}{a.note ? ` · ${a.note}` : ''}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : <Empty>{data.assignments.length ? 'Tout est fait : bravo !' : 'Votre enseignant ne vous a rien assigné pour l’instant.'}</Empty>}
+                  <JoinClass compact />
+                </>
+              ) : (
+                <>
+                  <p className="mb-4 text-sm text-slate">Vous suivez un cours avec un enseignant ? Saisissez le code de votre classe : il suivra vos progrès et vous assignera des leçons.</p>
+                  <JoinClass />
+                </>
+              )}
+            </Card>
+
             <Card title="Activité" action={<Icon name="calendar" className="h-5 w-5 text-slate" />}>
               <p className="flex items-baseline gap-2"><span className="text-5xl font-extrabold text-navy-deep">{days.size}</span><span className="text-sm leading-tight text-slate">jour{days.size > 1 ? 's' : ''}<br />d’activité</span></p>
               <ul className="mt-4 grid grid-cols-7 gap-1.5">

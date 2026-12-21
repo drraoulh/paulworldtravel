@@ -63,7 +63,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ nivea
             </ul>
           )}
           {ex.items && <Items items={ex.items} tracks={tracks} plays={ex.plays} shared={ex.sharedAudio} />}
-          {ex.writing && <Writing {...ex.writing} />}
+          {ex.writing && <Writing {...ex.writing} send={{ level: level.slug, refId: `${level.slug}/exercices/${ex.slug}`, title: `${level.code} · ${MODULES[ex.module].name} Teil ${ex.teil} · ${ex.title}`, prompt: [ex.consigne, ex.text, ...ex.writing.points.map((pt, i) => `${i + 1}. ${pt}`)].filter(Boolean).join('\n\n') }} />}
           {ex.form && <Form intro={ex.form.intro} fields={ex.form.fields} />}
 
           <nav className="flex flex-wrap justify-end gap-3 pt-6 text-sm font-semibold">

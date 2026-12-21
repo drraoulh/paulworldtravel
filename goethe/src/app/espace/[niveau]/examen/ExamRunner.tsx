@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Exercise } from '@/content/a1/exercices';
+import SendToTeacher from '@/components/SendToTeacher';
 import ExamItems from './ExamItems';
 import SelfGrid, { WRITING, gridPoints } from './SelfGrid';
 import Timer from './Timer';
@@ -169,6 +170,7 @@ export default function ExamRunner({ level, code, module, name, label, minutes, 
                     <p className="text-sm font-semibold text-navy">Un modèle de réponse :</p>
                     <p lang="de" className="mt-2 whitespace-pre-line leading-relaxed text-navy">{p.writing.model}</p>
                   </div>
+                  <SendToTeacher source="examen" level={level} refId={`${level}/examen/${module}/${i + 1}`} title={`${code} · Examen blanc ${name} · Teil ${p.teil}`} prompt={[p.consigne, p.text, ...p.writing.points.map((pt, k) => `${k + 1}. ${pt}`)].filter(Boolean).join('\n\n')} text={texts[i]} />
                   <SelfGrid criteria={WRITING} max={w[i]} marks={marks[i]} onMark={(k, v) => setMarks((all) => all.map((a, x) => (x === i ? a.map((m, y) => (y === k ? v : m)) : a)))} />
                 </>
               )}

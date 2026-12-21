@@ -7,7 +7,7 @@ import Letter from '@/components/Letter';
 import Speed from '@/components/Speed';
 import { Container, Overline } from '@/components/ui';
 import { MODULES, levelBySlug } from '@/content/goethe';
-import { COURS, EXERCICES } from '@/content/cours';
+import { COURS, EXERCICES, unitOf } from '@/content/cours';
 import type { Block, Fiche } from '@/content/a1/fiches';
 import { audioFor } from '@/content/a1/audio';
 import { illustrationFor } from '@/content/illustrations';
@@ -183,6 +183,8 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
   const exercises = EXERCICES[level.slug] ?? [];
   const matching = exercises.filter((e) => fiche.modules.includes(e.module));
   const task = (matching.length ? matching : exercises)[index % Math.max(1, (matching.length ? matching : exercises).length)];
+  const inUnit = unitOf(level.slug, fiche.slug);
+  const isBilan = !!inUnit && inUnit.step === 0;
 
   return (
     <>
@@ -190,7 +192,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
       <section className="border-b border-rule bg-white py-10">
         <Container className="max-w-3xl">
           <p className="text-sm"><Link href={`/espace/${level.slug}/`} className="font-semibold text-slate hover:text-navy">← {L.back} {level.code}</Link></p>
-          <Overline dot>{L.lesson} {index + 1} {L.of} {fiches.length}</Overline>
+          <Overline dot>{inUnit ? (isBilan ? `Unité ${inUnit.unit.n} · Bilan` : `Unité ${inUnit.unit.n} · ${L.lesson} ${inUnit.step} ${L.of} ${inUnit.unit.lessons.length}`) : `${L.lesson} ${index + 1} ${L.of} ${fiches.length}`}</Overline>
           {germanFirst(level.slug)
             ? <><h1 lang="de" className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">{fiche.de}</h1><p className="mt-1 text-lg italic text-slate">{fiche.title}</p></>
             : <><h1 className="mt-3 text-3xl font-extrabold text-navy-deep sm:text-4xl">{fiche.title}</h1><p lang="de" className="mt-1 text-lg italic text-slate">{fiche.de}</p></>}
@@ -201,7 +203,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
               ? <><p lang="de"><strong>{L.goal}</strong> {de(level.slug, fiche.goal)}</p><p className="mt-1 text-xs text-slate">{fiche.goal}</p></>
               : <><p><strong>{L.goal}</strong> {fiche.goal}</p>{de(level.slug, fiche.goal) && <p lang="de" className="mt-1 italic text-slate">Lernziel: {de(level.slug, fiche.goal)}</p>}</>}
           </div>
-          <p className="mt-3 text-sm text-slate"><strong className="text-navy">{L.plan}</strong> {L.parts.join(' · ')}</p>
+          {!isBilan && <p className="mt-3 text-sm text-slate"><strong className="text-navy">{L.plan}</strong> {L.parts.join(' · ')}</p>}
           <p className="mt-3 flex flex-wrap gap-1.5 text-xs">{L.useful}{fiche.modules.map((m) => <span key={m} className="rounded-full bg-mist px-2.5 py-0.5 font-semibold text-navy">{MODULES[m].name}</span>)}</p>
           <div className="mt-4 flex flex-wrap items-center gap-3"><Speed /><LessonTrack level={level.slug} lesson={fiche.slug} title={fiche.title} /></div>
         </Container>
@@ -210,18 +212,20 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
       <article className="bg-mist/40 py-10">
         <Container className="max-w-3xl space-y-5">
           {picture && <figure className={`mx-auto overflow-hidden rounded-2xl border border-rule bg-white shadow-sm ${picture.width > picture.height ? 'max-w-2xl' : 'max-w-md'}`}><Image src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} sizes={picture.width > picture.height ? '(min-width: 704px) 672px, 100vw' : '(min-width: 640px) 448px, 100vw'} className="h-auto w-full" priority /></figure>}
-          <h2 className="text-2xl font-bold text-navy-deep">{L.grammar}</h2>
+          <h2 className="text-2xl font-bold text-navy-deep">{isBilan ? 'Les phrases clés de l’unité' : L.grammar}</h2>
           {fiche.blocks.map((b, i) => <BlockView key={i} b={b} level={level.slug} />)}
 
-          <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.vocab}</h2>
-          <VocabList level={level.slug} words={fiche.vocab.map((v) => ({ fr: v.fr, pron: v.pron, ...sayProps(v.de, level.slug), de: v.de }))} />
+          {fiche.vocab.length > 0 && <>
+            <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.vocab}</h2>
+            <VocabList level={level.slug} words={fiche.vocab.map((v) => ({ fr: v.fr, pron: v.pron, ...sayProps(v.de, level.slug), de: v.de }))} />
+          </>}
 
           {listen.length > 0 && <>
             <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.listen}</h2>
             <Listening items={listen} de={L === LABELS.de} />
           </>}
 
-          {task && <>
+          {task && !isBilan && <>
             <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.exam}</h2>
             <Link href={`/espace/${level.slug}/exercices/${task.slug}/`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy p-5 text-white transition hover:bg-navy-deep">
               <span><span className="block text-xs font-bold uppercase tracking-wider text-green">{MODULES[task.module].name} · Teil {task.teil}</span><span className="mt-1 block font-bold">{task.title}</span><span className="mt-1 block text-sm text-white/80">{L.examText}</span></span>
@@ -229,7 +233,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
             </Link>
           </>}
 
-          <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.quiz}</h2>
+          <h2 className="pt-6 text-2xl font-bold text-navy-deep">{isBilan ? `Test de l’unité ${inUnit?.unit.n}` : L.quiz}</h2>
           <Quiz items={fiche.quiz} level={level.slug} lesson={fiche.slug} next={next && !nextOpen ? { href: `/espace/${level.slug}/${next.slug}/`, title: next.title } : undefined} />
 
           <nav className="flex flex-wrap justify-between gap-3 pt-8 text-sm font-semibold">
