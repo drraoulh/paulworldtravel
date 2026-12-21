@@ -7,7 +7,7 @@
 
 import type { Fiche } from '../a1/fiches';
 
-export const A2_FICHES: Fiche[] = [
+export const A2_BASE: Fiche[] = [
   {
     slug: 'bases-a1',
     title: 'Les bases de l’A1 à revoir',
