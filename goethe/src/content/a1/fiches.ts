@@ -35,7 +35,8 @@ export interface Fiche {
   quiz: QuizItem[];
 }
 
-export const A1_FICHES: Fiche[] = [
+/** The original A1 notes; the course order (14 units) is set in ./unites/index.ts. */
+export const A1_BASE: Fiche[] = [
   {
     slug: 'alphabet',
     title: 'L’alphabet et les lettres',
@@ -893,4 +894,3 @@ export const A1_FICHES: Fiche[] = [
   },
 ];
 
-export const ficheBySlug = (slug: string) => A1_FICHES.find((f) => f.slug === slug);

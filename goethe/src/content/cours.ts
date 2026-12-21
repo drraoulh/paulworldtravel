@@ -1,4 +1,5 @@
-import { A1_FICHES, type Fiche } from './a1/fiches';
+import type { Fiche } from './a1/fiches';
+import { A1_FICHES, A1_UNITS, type Unit } from './a1/unites';
 import { A1_EXERCICES, type Exercise } from './a1/exercices';
 import horenA1 from './a1/horen-audio.json';
 import { A2_FICHES } from './a2/fiches';
@@ -23,6 +24,16 @@ type Slug = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
 
 /** Course notes available per level slug. Levels without notes yet are absent. */
 export const COURS: Partial<Record<Slug, Fiche[]>> = { a1: A1_FICHES, a2: A2_FICHES, b1: B1_FICHES, b2: B2_FICHES, c1: C1_FICHES, c2: C2_FICHES };
+
+/** Levels organised in units (A1 for now): the lessons of COURS grouped by eight, each closed by a unit test. */
+export const UNITS: Partial<Record<Slug, Unit[]>> = { a1: A1_UNITS };
+export type { Unit };
+
+/** The unit a lesson belongs to, and its place in it (1 to 8, or 0 for the unit test). */
+export function unitOf(level: string, slug: string) {
+  const unit = UNITS[level as Slug]?.find((u) => u.bilan === slug || u.lessons.includes(slug));
+  return unit ? { unit, step: unit.lessons.indexOf(slug) + 1 } : null;
+}
 
 /** Training exercises per level slug, one per exam part. */
 export const EXERCICES: Partial<Record<Slug, Exercise[]>> = { a1: A1_EXERCICES, a2: A2_EXERCICES, b1: B1_EXERCICES, b2: B2_EXERCICES, c1: C1_EXERCICES, c2: C2_EXERCICES };

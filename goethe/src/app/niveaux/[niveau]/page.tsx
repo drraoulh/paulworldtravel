@@ -5,7 +5,7 @@ import Icon from '@/components/Icon';
 import { Container, GlanceCard, OutlineLink, Overline, GreenLink } from '@/components/ui';
 import { GOETHE_URL, LEVELS, MENTIONS, MODULES, levelBySlug } from '@/content/goethe';
 import { contact } from '@/content/contact';
-import { COURS, EXERCICES, isOnline } from '@/content/cours';
+import { COURS, EXERCICES, isOnline, UNITS } from '@/content/cours';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LEVELS.map((l) => ({ niveau: l.slug }));
@@ -30,7 +30,7 @@ export default async function LevelPage({ params }: { params: Promise<{ niveau: 
             <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl">Entraînement au Goethe {level.code}</h1>
             <p className="mt-5 text-lg text-slate">{level.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">{online ? <GreenLink href={`/espace/${level.slug}/`} arrow>Commencer les cours</GreenLink> : <GreenLink href={`/inscription/?niveau=${level.code}`}>Créer mon compte gratuit</GreenLink>}<OutlineLink href="#epreuves">Voir les épreuves</OutlineLink></div>
-            {online && <p className="mt-4 text-sm text-slate">En ligne dès maintenant : {COURS[level.slug as 'a1']?.length} leçons avec audio et {EXERCICES[level.slug as 'a1']?.length} exercices au format de l’examen.</p>}
+            {online && <p className="mt-4 text-sm text-slate">En ligne dès maintenant : {UNITS[level.slug as 'a1'] ? `${UNITS[level.slug as 'a1']!.length} unités, ${UNITS[level.slug as 'a1']!.reduce((n, u) => n + u.lessons.length, 0)} leçons et ${UNITS[level.slug as 'a1']!.length} bilans` : `${COURS[level.slug as 'a1']?.length} leçons`} avec audio et {EXERCICES[level.slug as 'a1']?.length} exercices au format de l’examen.</p>}
           </div>
           <GlanceCard title={`Le Goethe ${level.code} en bref`} rows={[
             ['Examen', level.exam.replace('Goethe-Zertifikat ', '')],
