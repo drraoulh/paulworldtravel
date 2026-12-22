@@ -5,7 +5,7 @@ import horenA1 from './a1/horen-audio.json';
 import { A2_FICHES, A2_UNITS } from './a2/unites';
 import { A2_EXERCICES } from './a2/exercices';
 import horenA2 from './a2/horen-audio.json';
-import { B1_FICHES } from './b1/fiches';
+import { B1_FICHES, B1_UNITS } from './b1/unites';
 import { B1_EXERCICES } from './b1/exercices';
 import horenB1 from './b1/horen-audio.json';
 import { B2_FICHES } from './b2/fiches';
@@ -46,8 +46,8 @@ export const COURS: Partial<Record<Slug, Fiche[]>> = Object.fromEntries(
   Object.entries({ a1: A1_FICHES, a2: A2_FICHES, b1: B1_FICHES, b2: B2_FICHES, c1: C1_FICHES, c2: C2_FICHES }).map(([k, v]) => [k, v.map(mixed)]),
 );
 
-/** Levels organised in units (A1 and A2 for now): the lessons of COURS grouped by eight, each closed by a unit test. */
-export const UNITS: Partial<Record<Slug, Unit[]>> = { a1: A1_UNITS, a2: A2_UNITS };
+/** Levels organised in units (A1, A2 and B1 for now): the lessons of COURS grouped by eight, each closed by a unit test. */
+export const UNITS: Partial<Record<Slug, Unit[]>> = { a1: A1_UNITS, a2: A2_UNITS, b1: B1_UNITS };
 export type { Unit };
 
 /** The unit a lesson belongs to, and its place in it (1 to 8, or 0 for the unit test). */
