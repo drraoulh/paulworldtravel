@@ -16,7 +16,7 @@ export const U17: Fiche[] = [
         ['tâches', 'Ich kann mich um die Getränke kümmern.'],
         ['répartir', 'Und du könntest vielleicht …'],
         ['récapituler', 'Also, wir treffen uns um … und ich bringe …'],
-      ], say: [0, 2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Wir sollen eine Abschiedsparty für unsere Kollegin organisieren.', fr: 'Nous devons organiser une fête d’adieu pour notre collègue.' },
         { de: 'Passt dir Freitagabend oder lieber Samstag?', fr: 'Vendredi soir te convient, ou plutôt samedi ?' },
@@ -90,7 +90,7 @@ export const U17: Fiche[] = [
         ['3 pays', 'Jetzt komme ich zur Situation in meinem Heimatland.'],
         ['4 pour/contre', 'Kommen wir nun zu den Vor- und Nachteilen.'],
         ['5 fin', 'Zum Schluss möchte ich sagen, dass …'],
-      ], say: [2, 3] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Mein Thema ist: Sollte man in der Stadt ein Auto haben?', fr: 'Mon sujet : faut-il avoir une voiture en ville ?' },
         { de: 'Ich selbst habe seit drei Jahren kein Auto mehr.', fr: 'Personnellement, je n’ai plus de voiture depuis trois ans.' },
@@ -127,7 +127,7 @@ export const U17: Fiche[] = [
         ['précision', 'Was meinst du genau mit …?'],
         ['gagner du temps', 'Gute Frage! Lass mich kurz überlegen …'],
         ['ne pas savoir', 'Das weiß ich leider nicht genau, aber ich denke …'],
-      ], say: [1, 3] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Danke, das war sehr interessant.', fr: 'Merci, c’était très intéressant.' },
         { de: 'Mich würde interessieren, wie das in deinem Land ist.', fr: 'J’aimerais savoir comment c’est dans ton pays.' },
@@ -164,7 +164,7 @@ export const U17: Fiche[] = [
         ['moment clé', 'Plötzlich … / Auf einmal …'],
         ['fin', 'Am Ende … / Schließlich …'],
         ['bilan', 'Seitdem … / Daraus habe ich gelernt, dass …'],
-      ], say: [0, 4] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Als ich neu in Deutschland war, konnte ich kaum Deutsch.', fr: 'Quand je suis arrivé en Allemagne, je parlais à peine allemand.' },
         { de: 'Einmal habe ich beim Bäcker statt zwei Brötchen zwanzig bestellt.', fr: 'Une fois, à la boulangerie, j’ai commandé vingt petits pains au lieu de deux.' },
@@ -201,7 +201,7 @@ export const U17: Fiche[] = [
         ['exemple', 'Ein gutes Beispiel ist …'],
         ['objection', 'Natürlich kann man sagen, dass … Aber …'],
         ['insister', 'Für mich ist entscheidend, dass …'],
-      ], say: [0, 1] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Ich bin der Meinung, dass Homeoffice die Zukunft ist.', fr: 'Je suis d’avis que le télétravail est l’avenir.' },
         { de: 'Der Grund dafür ist, dass man viel Zeit spart.', fr: 'La raison en est qu’on gagne beaucoup de temps.' },
@@ -238,7 +238,7 @@ export const U17: Fiche[] = [
         ['faire répéter', 'Entschuldigung, kannst du das bitte wiederholen?'],
         ['mot inconnu', 'Wie sagt man noch mal …? / Das Ding, mit dem man …'],
         ['vérifier', 'Habe ich dich richtig verstanden, dass …?'],
-      ], say: [2, 4] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Darf ich dich kurz unterbrechen?', fr: 'Puis-je t’interrompre un instant ?' },
         { de: 'Und was meinst du dazu?', fr: 'Et toi, qu’en penses-tu ?' },

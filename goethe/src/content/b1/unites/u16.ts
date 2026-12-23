@@ -16,7 +16,7 @@ export const U16: Fiche[] = [
         ['demande', 'Könnten Sie mir bitte mitteilen, ob …?'],
         ['remerciement', 'Vielen Dank im Voraus.'],
         ['fin', 'Mit freundlichen Grüßen'],
-      ], say: [0, 2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Sehr geehrte Damen und Herren, ich interessiere mich für Ihren Deutschkurs.', fr: 'Madame, Monsieur, je m’intéresse à votre cours d’allemand.' },
         { de: 'Könnten Sie mir bitte mitteilen, wann der nächste Kurs beginnt?', fr: 'Pourriez-vous m’indiquer quand commence le prochain cours ?' },
@@ -88,7 +88,7 @@ export const U16: Fiche[] = [
         ['Bitte rufen Sie zurück.', 'Bitte Rückruf.'],
         ['zum Beispiel', 'z. B.'],
         ['bis morgen', 'bis morgen / bis mo.'],
-      ], say: [0] },
+      ], say: [0, 1] },
       { type: 'examples', items: [
         { de: 'Hallo Jana, Herr Maier hat um 10 Uhr angerufen. Bitte ruf ihn zurück!', fr: 'Salut Jana, M. Maier a appelé à 10 h. Rappelle-le s’il te plaît !' },
         { de: 'Paket für Familie Schulz bei mir abgeholt? – Liegt im Flur.', fr: 'Colis pour la famille Schulz récupéré chez moi ? – Il est dans le couloir.' },
@@ -125,7 +125,7 @@ export const U16: Fiche[] = [
         ['hausse', 'Die Zahl ist von 20 auf 35 Prozent gestiegen.'],
         ['baisse', 'Der Anteil ist um 10 Prozent gesunken.'],
         ['comparer', 'Im Vergleich zu 2010 …'],
-      ], say: [0, 2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Die Grafik zeigt, wie die Deutschen zur Arbeit fahren.', fr: 'Le graphique montre comment les Allemands vont au travail.' },
         { de: 'Mehr als die Hälfte der Befragten fährt mit dem Auto.', fr: 'Plus de la moitié des personnes interrogées y va en voiture.' },
@@ -162,7 +162,7 @@ export const U16: Fiche[] = [
         ['ajout', 'Außerdem … / Dazu kommt, dass …'],
         ['exemple', 'Zum Beispiel … / So …'],
         ['conclusion', 'Zusammenfassend kann man sagen, dass … / Zum Schluss …'],
-      ], say: [4] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Heute geht es um die Frage, ob Kinder ein Handy brauchen.', fr: 'Aujourd’hui, il s’agit de savoir si les enfants ont besoin d’un portable.' },
         { de: 'Erstens können Eltern ihre Kinder immer erreichen.', fr: 'Premièrement, les parents peuvent toujours joindre leurs enfants.' },
@@ -199,7 +199,7 @@ export const U16: Fiche[] = [
         ['da- + préposition', 'Ich habe mich darüber gefreut.'],
         ['synonyme', 'das Auto → der Wagen, das Fahrzeug'],
         ['adverbe de temps', 'danach, dann, schließlich'],
-      ], say: [2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Letztes Jahr habe ich ein Praktikum gemacht. Dabei habe ich viel gelernt.', fr: 'L’an dernier, j’ai fait un stage. J’y ai beaucoup appris.' },
         { de: 'Viele Menschen fahren Rad. Das ist gut für die Umwelt.', fr: 'Beaucoup de gens font du vélo. C’est bon pour l’environnement.' },
@@ -236,7 +236,7 @@ export const U16: Fiche[] = [
         ['nom sans majuscule', 'die arbeit → die Arbeit'],
         ['mauvais auxiliaire', 'ich habe gegangen → ich bin gegangen'],
         ['du / Sie mélangés', 'Sehr geehrter Herr …, kannst du → können Sie'],
-      ], say: [0] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Gestern bin ich ins Kino gegangen.', fr: 'Hier, je suis allé au cinéma.' },
         { de: 'Ich komme nicht, weil ich krank bin.', fr: 'Je ne viens pas car je suis malade.' },

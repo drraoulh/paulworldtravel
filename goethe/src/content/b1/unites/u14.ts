@@ -16,7 +16,7 @@ export const U14: Fiche[] = [
         ['retirer de l’argent', 'Geld abheben'],
         ['faire bloquer la carte', 'die Karte sperren lassen'],
         ['le prélèvement automatique', 'die Lastschrift / der Dauerauftrag'],
-      ], say: [0, 2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Ich möchte gern ein Girokonto eröffnen. Was brauche ich dafür?', fr: 'Je voudrais ouvrir un compte courant. De quoi ai-je besoin ?' },
         { de: 'Meine Bankkarte wurde gestohlen. Ich muss sie sofort sperren lassen.', fr: 'On m’a volé ma carte. Je dois la faire bloquer tout de suite.' },
@@ -164,7 +164,7 @@ export const U14: Fiche[] = [
         ['kündigen', 'résilier'],
         ['fristgerecht', 'dans les délais'],
         ['verlängert sich automatisch', 'se renouvelle automatiquement'],
-      ], say: [2] },
+      ], say: [0] },
       { type: 'examples', items: [
         { de: 'Hiermit kündige ich meinen Vertrag fristgerecht zum 31. Juli.', fr: 'Par la présente, je résilie mon contrat dans les délais au 31 juillet.' },
         { de: 'Bitte bestätigen Sie mir die Kündigung schriftlich.', fr: 'Veuillez me confirmer la résiliation par écrit.' },
@@ -199,7 +199,7 @@ export const U14: Fiche[] = [
         ['nicht nur … sondern auch', 'non seulement … mais aussi', 'Das Konto ist nicht nur kostenlos, sondern auch online.'],
         ['sowohl … als auch', 'aussi bien … que', 'Ich spreche sowohl Englisch als auch Deutsch.'],
         ['zwar … aber', 'certes … mais', 'Die Wohnung ist zwar klein, aber günstig.'],
-      ], say: [0] },
+      ], say: [0, 2] },
       { type: 'examples', items: [
         { de: 'Er ist nicht nur mein Kollege, sondern auch mein Freund.', fr: 'Il n’est pas seulement mon collègue, mais aussi mon ami.' },
         { de: 'Sowohl Kinder als auch Erwachsene zahlen den vollen Preis.', fr: 'Enfants comme adultes paient le plein tarif.' },
