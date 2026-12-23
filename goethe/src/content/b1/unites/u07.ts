@@ -15,7 +15,7 @@ export const U07: Fiche[] = [
         ['die Hauptschule / Mittelschule', 'der Hauptschulabschluss'],
         ['die Realschule', 'der Realschulabschluss (Mittlere Reife)'],
         ['das Gymnasium', 'das Abitur'],
-        ['die Gesamtschule', 'tous les diplômes'],
+        ['die Gesamtschule', 'alle Abschlüsse'],
       ], say: [0, 1] },
       { type: 'examples', items: [
         { de: 'Die Schulpflicht dauert in Deutschland neun oder zehn Jahre.', fr: 'La scolarité obligatoire dure neuf ou dix ans en Allemagne.' },
@@ -197,7 +197,7 @@ export const U07: Fiche[] = [
         ['s’informer', 'sich bei der Beratungsstelle informieren'],
         ['déposer une demande', 'einen Antrag auf Anerkennung stellen'],
         ['documents', 'beglaubigte Kopien und Übersetzungen einreichen'],
-        ['résultat', 'Der Abschluss wird (teilweise) anerkannt.'],
+        ['résultat', 'Der Abschluss wird ganz oder teilweise anerkannt.'],
         ['compléter', 'eine Anpassungsqualifizierung machen'],
       ], say: [1] },
       { type: 'examples', items: [

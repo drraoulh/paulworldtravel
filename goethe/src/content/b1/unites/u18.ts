@@ -126,7 +126,7 @@ export const U18: Fiche[] = [
         ['point 2 : justifier', 'Das hat mir so gut gefallen, weil …'],
         ['point 3 : proposer', 'Hast du Lust, nächstes Mal mitzukommen?'],
         ['fin', 'Schreib mir bald! Liebe Grüße, …'],
-      ], say: [2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Liebe Lena, ich muss dir unbedingt von meinem neuen Job erzählen!', fr: 'Chère Lena, il faut absolument que je te parle de mon nouveau travail !' },
         { de: 'Seit Montag arbeite ich in einer Bäckerei im Zentrum.', fr: 'Depuis lundi, je travaille dans une boulangerie du centre.' },
@@ -200,7 +200,7 @@ export const U18: Fiche[] = [
         ['raison', 'weil ich einen wichtigen Termin beim Arzt habe.'],
         ['demande / proposition', 'Wäre es möglich, dass …? / Könnten wir …?'],
         ['fin', 'Mit freundlichen Grüßen / Viele Grüße'],
-      ], say: [3] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Sehr geehrter Herr Wolf, leider kann ich morgen nicht zur Besprechung kommen.', fr: 'Monsieur Wolf, je ne pourrai malheureusement pas venir à la réunion demain.' },
         { de: 'Mein Kind ist krank und ich muss es betreuen.', fr: 'Mon enfant est malade et je dois le garder.' },
@@ -272,7 +272,7 @@ export const U18: Fiche[] = [
         ['Schreiben Sie ca. 80 Wörter.', 'Écrivez environ 80 mots.'],
         ['Benutzen Sie einen Kugelschreiber.', 'Utilisez un stylo à bille.'],
         ['Die Zeit ist um.', 'Le temps est écoulé.'],
-      ], say: [0, 1] },
+      ], say: [0] },
       { type: 'examples', items: [
         { de: 'Handys müssen ausgeschaltet sein.', fr: 'Les portables doivent être éteints.' },
         { de: 'Wörterbücher sind nicht erlaubt.', fr: 'Les dictionnaires ne sont pas autorisés.' },

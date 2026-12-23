@@ -53,7 +53,7 @@ export const U12: Fiche[] = [
         ['service des étrangers', 'die Ausländerbehörde'],
         ['naturalisation', 'die Einbürgerung'],
         ['s’habituer à', 'sich gewöhnen an + acc.'],
-      ], say: [0] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Am Anfang war alles fremd für mich.', fr: 'Au début, tout m’était étranger.' },
         { de: 'Ich habe mich langsam an das Wetter gewöhnt.', fr: 'Je me suis peu à peu habitué au temps.' },
@@ -164,7 +164,7 @@ export const U12: Fiche[] = [
         ['der Bundeskanzler / die Bundeskanzlerin', 'le chef / la cheffe du gouvernement'],
         ['der Bundespräsident', 'le président (rôle représentatif)'],
         ['das Grundgesetz', 'la Loi fondamentale (Constitution)'],
-      ], say: [0, 4] },
+      ], say: [0] },
       { type: 'examples', items: [
         { de: 'Die Bundestagswahl findet alle vier Jahre statt.', fr: 'Les élections législatives ont lieu tous les quatre ans.' },
         { de: 'Jede Partei braucht mindestens fünf Prozent der Stimmen.', fr: 'Chaque parti a besoin d’au moins 5 % des voix.' },
@@ -200,8 +200,8 @@ export const U12: Fiche[] = [
         ['ich bin gekommen', 'ich wäre gekommen (je serais venu)'],
         ['er hat gewusst', 'er hätte gewusst'],
         ['wir sind geblieben', 'wir wären geblieben'],
-        ['avec modal', 'ich hätte kommen können / müssen'],
-      ], say: [1] },
+        ['mit Modalverb', 'ich hätte kommen können / müssen'],
+      ], say: [0, 1] },
       { type: 'examples', items: [
         { de: 'Wenn ich mehr gelernt hätte, hätte ich die Prüfung bestanden.', fr: 'Si j’avais plus travaillé, j’aurais réussi l’examen.' },
         { de: 'Wenn der Zug pünktlich gewesen wäre, wäre ich rechtzeitig gekommen.', fr: 'Si le train avait été à l’heure, je serais arrivé à temps.' },
@@ -238,7 +238,7 @@ export const U12: Fiche[] = [
         ['Ich wünschte …', 'Ich wünschte, ich könnte fliegen.'],
         ['regret (passé)', 'Wenn ich das nur nicht gesagt hätte!'],
         ['regret simple', 'Leider habe ich … / Schade, dass …'],
-      ], say: [0] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Wenn es doch nur Wochenende wäre!', fr: 'Si seulement c’était le week-end !' },
         { de: 'Ich wünschte, ich hätte früher Deutsch gelernt.', fr: 'J’aurais aimé apprendre l’allemand plus tôt.' },

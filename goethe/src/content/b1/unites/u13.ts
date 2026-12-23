@@ -16,7 +16,7 @@ export const U13: Fiche[] = [
         ['er / sie / es', 'wird … machen'],
         ['wir / sie / Sie', 'werden … machen'],
         ['ihr', 'werdet … machen'],
-      ], say: [0, 1, 2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'In zwanzig Jahren werden Autos selbst fahren.', fr: 'Dans vingt ans, les voitures rouleront toutes seules.' },
         { de: 'Ich werde dir morgen helfen, versprochen!', fr: 'Je t’aiderai demain, promis !' },
@@ -53,7 +53,7 @@ export const U13: Fiche[] = [
         ['man muss …', 'Man muss zuerst den Knopf drücken.'],
         ['wird + participe', 'Das Handy wird über USB geladen.'],
         ['funktioniert mit', 'Der Roboter funktioniert mit Akku.'],
-      ], say: [0] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Der Saugroboter putzt die Wohnung, während ich arbeite.', fr: 'Le robot aspirateur nettoie l’appartement pendant que je travaille.' },
         { de: 'Mit der smarten Heizung kann man die Temperatur per App steuern.', fr: 'Avec le chauffage connecté, on règle la température par appli.' },
@@ -89,7 +89,7 @@ export const U13: Fiche[] = [
         ['Krankheiten früher erkennen', 'Daten missbrauchen'],
         ['beim Lernen helfen', 'falsche Informationen verbreiten'],
         ['Texte übersetzen', 'abhängig werden'],
-      ], say: [0] },
+      ], say: [0, 1] },
       { type: 'examples', items: [
         { de: 'Künstliche Intelligenz kann Ärzten bei der Diagnose helfen.', fr: 'L’IA peut aider les médecins à poser un diagnostic.' },
         { de: 'Viele befürchten, dass Maschinen Menschen ersetzen.', fr: 'Beaucoup craignent que les machines remplacent les humains.' },
@@ -126,7 +126,7 @@ export const U13: Fiche[] = [
         ['die Benachrichtigung', 'la notification'],
         ['süchtig nach', 'accro à'],
         ['das Handy weglegen', 'poser son téléphone'],
-      ], say: [1] },
+      ], say: [0] },
       { type: 'examples', items: [
         { de: 'Ich schaue durchschnittlich 80-mal am Tag aufs Handy.', fr: 'Je regarde mon téléphone en moyenne 80 fois par jour.' },
         { de: 'Beim Essen bleibt das Handy bei uns in der Tasche.', fr: 'Pendant les repas, chez nous, le téléphone reste dans le sac.' },
@@ -199,7 +199,7 @@ export const U13: Fiche[] = [
         ['l’automobile', 'Das Auto wurde 1886 von Carl Benz gebaut.'],
         ['le vélo', 'Das Laufrad wurde 1817 von Karl Drais erfunden.'],
         ['le MP3', 'Das MP3-Format wurde in Erlangen entwickelt.'],
-      ], say: [0] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Die Erfindung hat das Leben der Menschen verändert.', fr: 'L’invention a changé la vie des gens.' },
         { de: 'Zuerst wurde sie nicht ernst genommen.', fr: 'Au début, elle n’a pas été prise au sérieux.' },
@@ -236,7 +236,7 @@ export const U13: Fiche[] = [
         ['Partizip II', 'das reparierte Handy', 'le portable réparé'],
         ['Partizip II', 'ein gebrauchtes Auto', 'une voiture d’occasion'],
         ['Partizip II', 'die geschlossene Tür', 'la porte fermée'],
-      ], say: [0, 2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Die wachsende Zahl der Elektroautos ist ein gutes Zeichen.', fr: 'Le nombre croissant de voitures électriques est un bon signe.' },
         { de: 'Ich habe mir ein gebrauchtes Laptop gekauft.', fr: 'Je me suis acheté un ordinateur portable d’occasion.' },
@@ -273,7 +273,7 @@ export const U13: Fiche[] = [
         ['ne pas cliquer', 'nicht auf unbekannte Links klicken'],
         ['mises à jour', 'regelmäßig Updates installieren'],
         ['hameçonnage', 'die Phishing-Mail'],
-      ], say: [0] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Gib dein Passwort auf keinen Fall weiter!', fr: 'Ne donne en aucun cas ton mot de passe !' },
         { de: 'Meine Daten wurden bei einem Hackerangriff gestohlen.', fr: 'Mes données ont été volées lors d’un piratage.' },

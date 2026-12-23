@@ -16,7 +16,7 @@ export const U15: Fiche[] = [
         ['sich ärgern über + acc.', 's’énerver à cause de'],
         ['Angst haben vor + dat.', 'avoir peur de'],
         ['enttäuscht sein von + dat.', 'être déçu par'],
-      ], say: [0, 1] },
+      ], say: [0] },
       { type: 'examples', items: [
         { de: 'Ich freue mich schon auf die Ferien.', fr: 'J’ai hâte d’être en vacances.' },
         { de: 'Ich habe mich sehr über dein Geschenk gefreut.', fr: 'J’ai été très content de ton cadeau.' },
@@ -53,7 +53,7 @@ export const U15: Fiche[] = [
         ['großzügig (généreux)', 'geizig (avare)'],
         ['ehrlich (honnête)', 'unehrlich'],
         ['selbstbewusst (sûr de soi)', 'schüchtern (timide)'],
-      ], say: [0] },
+      ], say: [0, 1] },
       { type: 'examples', items: [
         { de: 'Meine Kollegin ist sehr zuverlässig: Sie hält immer ihre Termine ein.', fr: 'Ma collègue est très fiable : elle respecte toujours ses délais.' },
         { de: 'Als Kind war ich ziemlich schüchtern.', fr: 'Enfant, j’étais assez timide.' },
@@ -90,7 +90,7 @@ export const U15: Fiche[] = [
         ['meistens, oft', 'immer, ganz sicher'],
         ['Ich würde sagen, …', 'Ich bin fest davon überzeugt, …'],
         ['Es kann sein, dass …', 'Es steht fest, dass …'],
-      ], say: [3] },
+      ], say: [0, 1] },
       { type: 'examples', items: [
         { de: 'Das Essen war eher durchschnittlich.', fr: 'Le repas était plutôt moyen.' },
         { de: 'Ich würde sagen, dass das nicht ganz stimmt.', fr: 'Je dirais que ce n’est pas tout à fait exact.' },
@@ -127,7 +127,7 @@ export const U15: Fiche[] = [
         ['joie pour l’autre', 'Wie schön! / Das freut mich für dich!'],
         ['accord', 'Genau! / Da stimme ich dir zu.'],
         ['désaccord poli', 'Na ja, ich weiß nicht … / Das sehe ich etwas anders.'],
-      ], say: [0, 2] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: '– Ich habe die Stelle bekommen! – Wie toll, herzlichen Glückwunsch!', fr: '– J’ai eu le poste ! – Génial, félicitations !' },
         { de: '– Mein Fahrrad wurde gestohlen. – Oh nein, wie ärgerlich!', fr: '– On m’a volé mon vélo. – Oh non, c’est rageant !' },
@@ -164,7 +164,7 @@ export const U15: Fiche[] = [
         ['contre-proposer', 'Und was hältst du davon, wenn …?'],
         ['céder', 'Na gut, einverstanden.'],
         ['conclure', 'Dann machen wir es so.'],
-      ], say: [0, 4] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Wie wäre es, wenn wir uns die Kosten teilen?', fr: 'Et si on partageait les frais ?' },
         { de: 'Das ist eine gute Idee, aber am Samstag kann ich leider nicht.', fr: 'C’est une bonne idée, mais samedi je ne peux malheureusement pas.' },
@@ -201,7 +201,7 @@ export const U15: Fiche[] = [
         ['réparer', 'Kann ich das wiedergutmachen?'],
         ['accepter', 'Schon gut. / Das kann jedem passieren.'],
         ['formel', 'Ich bitte vielmals um Entschuldigung.'],
-      ], say: [0] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Entschuldige bitte, dass ich deinen Geburtstag vergessen habe.', fr: 'Excuse-moi d’avoir oublié ton anniversaire.' },
         { de: 'Ich hatte nämlich so viel Stress bei der Arbeit.', fr: 'C’est que j’avais tellement de stress au travail.' },
@@ -238,7 +238,7 @@ export const U15: Fiche[] = [
         ['maladie', 'Gute Besserung!'],
         ['mariage', 'Alles Liebe zur Hochzeit!'],
         ['deuil', 'Mein herzliches Beileid.'],
-      ], say: [1, 4] },
+      ], say: [1] },
       { type: 'examples', items: [
         { de: 'Ich gratuliere dir herzlich zur neuen Stelle!', fr: 'Je te félicite chaleureusement pour ton nouveau poste !' },
         { de: 'Ich wünsche dir viel Erfolg bei deinem Projekt.', fr: 'Je te souhaite beaucoup de succès pour ton projet.' },
