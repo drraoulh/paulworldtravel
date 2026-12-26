@@ -1,0 +1,33 @@
+/* "Parola del giorno": one word per day, with a French translation and an example. Written for this site. */
+export interface Parola { level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1'; it: string; fr: string; ex: string; exFr: string }
+
+export const PAROLE: Parola[] = [
+  { level: 'A1', it: 'la spesa', fr: 'les courses', ex: 'Il sabato faccio la spesa al mercato.', exFr: 'Le samedi, je fais les courses au marché.' },
+  { level: 'A1', it: 'abitare', fr: 'habiter', ex: 'Abito a Douala con la mia famiglia.', exFr: 'J’habite à Douala avec ma famille.' },
+  { level: 'A1', it: 'la colazione', fr: 'le petit-déjeuner', ex: 'A colazione bevo un caffè.', exFr: 'Au petit-déjeuner, je bois un café.' },
+  { level: 'A1', it: 'stanco', fr: 'fatigué', ex: 'Stasera sono molto stanco.', exFr: 'Ce soir, je suis très fatigué.' },
+  { level: 'A1', it: 'il biglietto', fr: 'le billet, le ticket', ex: 'Dove posso comprare il biglietto del treno?', exFr: 'Où puis-je acheter le billet de train ?' },
+  { level: 'A1', it: 'domani', fr: 'demain', ex: 'Ci vediamo domani alle nove.', exFr: 'On se voit demain à neuf heures.' },
+  { level: 'A2', it: 'prenotare', fr: 'réserver', ex: 'Ho prenotato un tavolo per quattro persone.', exFr: 'J’ai réservé une table pour quatre personnes.' },
+  { level: 'A2', it: 'l’affitto', fr: 'le loyer', ex: 'L’affitto si paga il primo del mese.', exFr: 'Le loyer se paie le premier du mois.' },
+  { level: 'A2', it: 'in ritardo', fr: 'en retard', ex: 'Scusi, il treno è arrivato in ritardo.', exFr: 'Excusez-moi, le train est arrivé en retard.' },
+  { level: 'A2', it: 'il medico di famiglia', fr: 'le médecin traitant', ex: 'Devo prendere un appuntamento dal medico di famiglia.', exFr: 'Je dois prendre rendez-vous chez le médecin traitant.' },
+  { level: 'A2', it: 'annoiarsi', fr: 's’ennuyer', ex: 'I bambini si annoiano quando piove.', exFr: 'Les enfants s’ennuient quand il pleut.' },
+  { level: 'A2', it: 'la ricevuta', fr: 'le reçu', ex: 'Mi può fare la ricevuta, per favore?', exFr: 'Pouvez-vous me faire un reçu, s’il vous plaît ?' },
+  { level: 'B1', it: 'il permesso di soggiorno', fr: 'le titre de séjour', ex: 'Ho rinnovato il permesso di soggiorno in questura.', exFr: 'J’ai renouvelé mon titre de séjour à la préfecture de police.' },
+  { level: 'B1', it: 'la cittadinanza', fr: 'la nationalité', ex: 'Ho presentato la domanda di cittadinanza.', exFr: 'J’ai déposé la demande de nationalité.' },
+  { level: 'B1', it: 'il modulo', fr: 'le formulaire', ex: 'Bisogna compilare il modulo e firmarlo.', exFr: 'Il faut remplir le formulaire et le signer.' },
+  { level: 'B1', it: 'il comune', fr: 'la mairie, la commune', ex: 'Il certificato di residenza si chiede al comune.', exFr: 'Le certificat de résidence se demande à la mairie.' },
+  { level: 'B1', it: 'lamentarsi', fr: 'se plaindre', ex: 'Vorrei lamentarmi del servizio.', exFr: 'Je voudrais me plaindre du service.' },
+  { level: 'B1', it: 'il rimborso', fr: 'le remboursement', ex: 'Ho chiesto il rimborso del biglietto.', exFr: 'J’ai demandé le remboursement du billet.' },
+  { level: 'B1', it: 'nonostante', fr: 'malgré', ex: 'Nonostante la pioggia, siamo usciti.', exFr: 'Malgré la pluie, nous sommes sortis.' },
+  { level: 'B1', it: 'il contratto', fr: 'le contrat', ex: 'Ho firmato un contratto a tempo indeterminato.', exFr: 'J’ai signé un contrat à durée indéterminée.' },
+  { level: 'B1', it: 'la scadenza', fr: 'la date limite, l’échéance', ex: 'La scadenza per l’iscrizione è il 30 aprile.', exFr: 'La date limite d’inscription est le 30 avril.' },
+  { level: 'B2', it: 'tuttavia', fr: 'cependant', ex: 'Il progetto è interessante; tuttavia costa troppo.', exFr: 'Le projet est intéressant ; cependant il coûte trop cher.' },
+  { level: 'B2', it: 'affrontare', fr: 'affronter, faire face à', ex: 'Bisogna affrontare il problema subito.', exFr: 'Il faut faire face au problème tout de suite.' },
+  { level: 'B2', it: 'la sfida', fr: 'le défi', ex: 'Imparare una lingua è una bella sfida.', exFr: 'Apprendre une langue est un beau défi.' },
+  { level: 'B2', it: 'svolgersi', fr: 'se dérouler', ex: 'L’esame si svolge in due giornate.', exFr: 'L’examen se déroule en deux journées.' },
+  { level: 'C1', it: 'ribadire', fr: 'réaffirmer', ex: 'Il ministro ha ribadito la sua posizione.', exFr: 'Le ministre a réaffirmé sa position.' },
+  { level: 'C1', it: 'il divario', fr: 'l’écart', ex: 'Il divario tra Nord e Sud resta forte.', exFr: 'L’écart entre le Nord et le Sud reste fort.' },
+  { level: 'C1', it: 'sottovalutare', fr: 'sous-estimer', ex: 'Non bisogna sottovalutare la prova orale.', exFr: 'Il ne faut pas sous-estimer l’épreuve orale.' },
+];
