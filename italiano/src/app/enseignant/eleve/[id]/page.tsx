@@ -51,7 +51,7 @@ export default async function StudentPage({ params, searchParams }: { params: Pr
         const fiches = COURS[l.slug] ?? [];
         const cell = (slug: string, title: string, bilan = false) => {
           const p = byLesson.get(`${l.slug}/${slug}`);
-          const tone = p?.completed_at ? 'bg-green text-navy-deep' : p?.score != null ? 'bg-orange-200 text-orange-800' : p ? 'bg-sky-100 text-navy' : 'bg-mist text-slate/60';
+          const tone = p?.completed_at ? 'bg-green-ink text-white' : p?.score != null ? 'bg-orange-200 text-orange-800' : p ? 'bg-sky-100 text-navy' : 'bg-mist text-slate/60';
           return (
             <li key={slug} title={`${title}${p?.score != null ? ` · test ${p.score} %` : p ? ' · ouverte' : ' · pas commencée'}`}
               className={`flex h-9 items-center justify-center rounded-lg text-xs font-bold ${bilan ? 'col-span-2' : ''} ${tone}`}>
@@ -78,7 +78,7 @@ export default async function StudentPage({ params, searchParams }: { params: Pr
               <ul className="mt-5 grid grid-cols-4 gap-1.5 sm:grid-cols-8">{fiches.map((f) => cell(f.slug, f.title))}</ul>
             )}
             <p className="mt-4 flex flex-wrap gap-4 text-xs text-slate">
-              <span><span className="mr-1 inline-block h-3 w-3 rounded bg-green align-middle" />validée (score ≥ 60 %)</span>
+              <span><span className="mr-1 inline-block h-3 w-3 rounded bg-green-ink align-middle" />validée (score ≥ 60 %)</span>
               <span><span className="mr-1 inline-block h-3 w-3 rounded bg-orange-200 align-middle" />test sous 60 %</span>
               <span><span className="mr-1 inline-block h-3 w-3 rounded bg-sky-100 align-middle" />ouverte, test pas fait</span>
               <span>Dernière activité : {shortDate(st.last, true)}</span>

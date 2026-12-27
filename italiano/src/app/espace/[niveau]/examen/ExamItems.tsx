@@ -61,7 +61,7 @@ export default function ExamItems({ items, tracks, plays, shared, answers, onAns
             <div className={`mt-3 grid gap-2 ${letters ? 'grid-cols-5 sm:grid-cols-10' : item.options.length === 2 ? 'grid-cols-2' : ''}`}>
               {item.options.map((o, j) => {
                 const cls = reveal
-                  ? j === item.answer ? 'border-green bg-green/15 text-navy-deep' : j === p ? 'border-red-300 bg-red-50 text-red-800' : 'border-rule text-slate'
+                  ? j === item.answer ? 'border-green-ink bg-green-ink/15 text-navy-deep' : j === p ? 'border-red-300 bg-red-50 text-red-800' : 'border-rule text-slate'
                   : j === p ? 'border-navy bg-navy text-white' : 'border-rule hover:border-navy';
                 return (
                   <button key={j} type="button" lang="it" disabled={reveal} aria-pressed={j === p} onClick={() => onAnswer(i, j)} className={`rounded-lg border-2 py-2.5 text-sm font-medium transition disabled:cursor-default ${letters ? 'px-0 text-center' : 'px-4 text-left'} ${cls}`}>

@@ -20,13 +20,13 @@ export default function Form({ intro, fields }: { intro: string; fields: FormFie
         {fields.map((f, i) => (
           <label key={f.label} className="block">
             <span lang="it" className="text-sm font-semibold text-navy">{i + 1}. {f.label}</span>
-            <input lang="it" value={values[i]} autoComplete="off" spellCheck={false} onChange={(e) => { setChecked(false); setValues((v) => v.map((x, k) => (k === i ? e.target.value : x))); }} className={`mt-1 w-full rounded-lg border-2 px-3 py-2 text-navy outline-none focus:border-navy ${checked ? (ok[i] ? 'border-green bg-green/10' : 'border-red-300 bg-red-50') : 'border-rule'}`} />
+            <input lang="it" value={values[i]} autoComplete="off" spellCheck={false} onChange={(e) => { setChecked(false); setValues((v) => v.map((x, k) => (k === i ? e.target.value : x))); }} className={`mt-1 w-full rounded-lg border-2 px-3 py-2 text-navy outline-none focus:border-navy ${checked ? (ok[i] ? 'border-green-ink bg-green-ink/10' : 'border-red-300 bg-red-50') : 'border-rule'}`} />
             {checked && !ok[i] && <span className="mt-1 block text-sm text-red-700">Réponse attendue : <strong lang="it">{f.accept[0]}</strong>{f.hint ? ` (${f.hint})` : ''}</span>}
           </label>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <button type="submit" className="rounded-full bg-green px-6 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover">Vérifier</button>
+        <button type="submit" className="rounded-full bg-green px-6 py-2.5 text-sm font-bold text-white hover:bg-green-hover">Vérifier</button>
         {checked && <p className="font-bold text-navy">Score : {score} / {fields.length}</p>}
       </div>
     </form>

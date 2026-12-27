@@ -37,7 +37,7 @@ export default async function LevelPage({ params }: { params: Promise<{ niveau: 
       <section className="border-b border-rule">
         <Container className="grid items-start gap-10 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-green/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-green-ink"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green" />Niveau {level.code} du CECR · en ligne et en salle</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-green-ink/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-green-ink"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green" />Niveau {level.code} du CECR · en ligne et en salle</span>
             <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl">Préparer la {level.exam}</h1>
             <p className="mt-5 text-lg text-slate">{level.tagline}</p>
             <div className="mt-8 flex flex-wrap gap-3">{start ? <GreenLink href={start} arrow>Commencer</GreenLink> : <GreenLink href={`/inscription/?niveau=${level.target}`}>Créer mon compte gratuit</GreenLink>}<OutlineLink href="#epreuves">Voir les épreuves</OutlineLink></div>
@@ -98,8 +98,8 @@ export default async function LevelPage({ params }: { params: Promise<{ niveau: 
           <h2 className="mt-2 text-3xl font-bold">Comment nous vous préparons</h2>
           <ul className="mt-6 space-y-3">{['Un test de niveau pour partir du bon endroit', `Des leçons et des exercices pour chacune des ${level.modules.length} épreuves`, 'Des examens blancs chronométrés au format réel, notés sur le barème de la CILS', 'Une correction de vos textes par un enseignant, avec des conseils précis', 'Un suivi de vos notes, épreuve par épreuve'].map((t) => <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-green-ink" />{t}</li>)}</ul>
           <div className="mt-10 rounded-3xl bg-navy p-8 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
-            <div><p className="text-xl font-bold text-white">Prêt à préparer la {level.exam} ?</p><p className="mt-1 text-sm text-blue-100">{start ? 'Créez votre compte gratuit et commencez tout de suite.' : 'La préparation de ce niveau est en cours d’écriture. Réservez votre place : vous serez prévenu en premier.'}</p></div>
-            {start ? <Link href={start} className="mt-5 inline-flex shrink-0 rounded-full bg-green px-6 py-3 text-sm font-bold text-navy-deep hover:bg-green-hover sm:mt-0">Commencer</Link> : <a href={notify} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex shrink-0 rounded-full bg-green px-6 py-3 text-sm font-bold text-navy-deep hover:bg-green-hover sm:mt-0">Réserver ma place</a>}
+            <div><p className="text-xl font-bold text-white">Prêt à préparer la {level.exam} ?</p><p className="mt-1 text-sm text-white/80">{start ? 'Créez votre compte gratuit et commencez tout de suite.' : 'La préparation de ce niveau est en cours d’écriture. Réservez votre place : vous serez prévenu en premier.'}</p></div>
+            {start ? <Link href={start} className="mt-5 inline-flex shrink-0 rounded-full bg-green px-6 py-3 text-sm font-bold text-white hover:bg-green-hover sm:mt-0">Commencer</Link> : <a href={notify} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex shrink-0 rounded-full bg-green px-6 py-3 text-sm font-bold text-white hover:bg-green-hover sm:mt-0">Réserver ma place</a>}
           </div>
           <p className="mt-10 text-sm font-bold text-navy">Autres niveaux : {others.map((o, i) => <span key={o.slug}>{i > 0 && ' · '}<Link href={`/niveaux/${o.slug}/`} className="text-green-ink hover:underline">{o.exam}</Link></span>)}</p>
         </Container>

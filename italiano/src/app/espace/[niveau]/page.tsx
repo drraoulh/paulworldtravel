@@ -52,7 +52,7 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
             ].map((s, i) => (
               <li key={s.t}>
                 <Link href={s.href} className={`flex h-full gap-3 rounded-xl p-4 transition ${i === 0 ? 'bg-navy text-white hover:bg-navy-deep' : 'border border-rule bg-white hover:border-navy'}`}>
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${i === 0 ? 'bg-green text-navy-deep' : 'bg-mist text-navy'}`}>{i + 1}</span>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${i === 0 ? 'bg-green text-white' : 'bg-mist text-navy'}`}>{i + 1}</span>
                   <span><span className={`block font-bold ${i === 0 ? '' : 'text-navy-deep'}`}>{s.t} →</span><span className={`text-sm ${i === 0 ? 'text-white/80' : 'text-slate'}`}>{s.d}</span></span>
                 </Link>
               </li>
@@ -100,7 +100,7 @@ function LessonTile({ f, label, level, done, open, bilan }: { f: Fiche; label: s
   return (
     <li className={bilan ? 'md:col-span-2' : undefined}>
       <LessonCard href={open ? `/espace/${level}/${f.slug}/` : undefined} className={`flex h-full gap-4 rounded-2xl border p-5 shadow-sm transition ${open ? (bilan ? 'border-navy bg-navy/5 hover:bg-navy/10' : 'border-rule bg-white hover:border-navy') : 'border-transparent bg-white/60 opacity-70'}`}>
-        <span className={`flex h-10 min-w-10 shrink-0 items-center justify-center rounded-full px-2 text-sm font-extrabold ${done ? 'bg-navy text-white' : open ? 'bg-green text-navy-deep' : 'bg-mist text-slate'}`}>{done ? <Icon name="check" className="h-5 w-5" /> : open ? label : <Icon name="lock" className="h-4 w-4" />}<span className="sr-only">{done ? 'Validée' : open ? '' : 'Verrouillée'}</span></span>
+        <span className={`flex h-10 min-w-10 shrink-0 items-center justify-center rounded-full px-2 text-sm font-extrabold ${done ? 'bg-navy text-white' : open ? 'bg-green text-white' : 'bg-mist text-slate'}`}>{done ? <Icon name="check" className="h-5 w-5" /> : open ? label : <Icon name="lock" className="h-4 w-4" />}<span className="sr-only">{done ? 'Validée' : open ? '' : 'Verrouillée'}</span></span>
         <span>
           <span className="block font-bold text-navy-deep">{f.title}</span>
           <span lang="it" className="block text-sm italic text-slate">{f.it}</span>

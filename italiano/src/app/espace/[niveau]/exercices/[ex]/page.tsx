@@ -67,7 +67,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ nivea
           {ex.form && <Form intro={ex.form.intro} fields={ex.form.fields} />}
 
           <nav className="flex flex-wrap justify-end gap-3 pt-6 text-sm font-semibold">
-            {next ? <Link href={`/espace/${level.slug}/exercices/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">Exercice suivant : {MODULES[next.module].name} Prova {next.teil} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">Tous les exercices</Link>}
+            {next ? <Link href={`/espace/${level.slug}/exercices/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-white hover:bg-green-hover">Exercice suivant : {MODULES[next.module].name} Prova {next.teil} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-white hover:bg-green-hover">Tous les exercices</Link>}
           </nav>
         </Container>
       </article>

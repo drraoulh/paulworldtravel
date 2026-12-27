@@ -46,7 +46,7 @@ export default async function Examen({ params }: { params: Promise<{ niveau: str
             {level.modules.map((m) => (
               <li key={m.key}>
                 <Link href={`/espace/${level.slug}/examen/${m.key}/`} className="flex h-full gap-4 rounded-2xl border border-rule bg-white p-5 shadow-sm transition hover:border-navy">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green text-navy-deep"><Icon name={MODULES[m.key].icon} className="h-5 w-5" /></span>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green text-white"><Icon name={MODULES[m.key].icon} className="h-5 w-5" /></span>
                   <span className="flex flex-col gap-1">
                     <span className="font-bold text-navy-deep">{m.name} <span className="font-normal text-slate">· {m.label}</span></span>
                     <span className="text-sm text-slate">{minutes(m.key) ? `${minutes(m.key)} minutes` : m.duration} · {m.parts} · noté sur {max}</span>

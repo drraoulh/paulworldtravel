@@ -30,7 +30,7 @@ export default function JoinClass({ compact = false }: { compact?: boolean }) {
       <label className="block text-sm font-semibold text-navy" htmlFor="class-code">{compact ? 'Rejoindre une autre classe' : 'Code de la classe'}</label>
       <div className="mt-1.5 flex gap-2">
         <input id="class-code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} required minLength={6} maxLength={6} autoComplete="off" spellCheck={false} placeholder="ABC234" className="w-full min-w-0 rounded-full border border-rule bg-white px-4 py-2 font-mono tracking-[0.2em] text-navy focus:border-navy focus:outline-none" />
-        <button type="submit" disabled={busy} className="shrink-0 rounded-full bg-green px-4 py-2 text-sm font-bold text-navy-deep hover:bg-green-hover disabled:opacity-60">{busy ? '…' : 'Rejoindre'}</button>
+        <button type="submit" disabled={busy} className="shrink-0 rounded-full bg-green px-4 py-2 text-sm font-bold text-white hover:bg-green-hover disabled:opacity-60">{busy ? '…' : 'Rejoindre'}</button>
       </div>
       {error && <p className="mt-2 text-sm text-red-700" role="alert">{error}</p>}
     </form>

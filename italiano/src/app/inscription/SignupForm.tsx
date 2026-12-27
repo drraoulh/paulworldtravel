@@ -10,7 +10,7 @@ import { LEGAL_VERSION } from '@/content/legal';
 import { TARGETS } from '@/content/cils';
 
 export const inputCls = 'mt-1.5 w-full rounded-lg border border-rule bg-white px-4 py-3 text-navy focus:border-navy focus:outline-none';
-export const submitCls = 'mt-8 inline-flex w-full items-center justify-center rounded-full bg-green px-6 py-3.5 font-bold text-navy-deep hover:bg-green-hover disabled:opacity-60';
+export const submitCls = 'mt-8 inline-flex w-full items-center justify-center rounded-full bg-green px-6 py-3.5 font-bold text-white hover:bg-green-hover disabled:opacity-60';
 const LEVEL_CODES: readonly string[] = TARGETS.map((t) => t.value);
 
 const empty = { firstName: '', lastName: '', email: '', phone: '', city: '', level: '', password: '', password2: '', website: '' };
@@ -106,7 +106,7 @@ export default function SignupForm() {
       </div>
       <input name="website" value={form.website} onChange={set} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <label className="mt-6 flex gap-3 text-sm text-slate">
-        <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#4d6a00]" />
+        <input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#0F7A47]" />
         <span>J’accepte que Paul World Travel utilise ces informations pour gérer mon compte et me contacter au sujet de ma préparation (voir les <Link href="/mentions-legales/#donnees" className="font-semibold text-navy underline">mentions légales</Link>).</span>
       </label>
       {error && <p className="mt-6 rounded-lg bg-red-50 p-4 text-sm text-red-800" role="alert">{error}</p>}

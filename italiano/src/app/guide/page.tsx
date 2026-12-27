@@ -22,7 +22,7 @@ export default function Guide() {
       <section className="border-b border-rule">
         <Container className="grid items-start gap-10 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-green/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-green-ink"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green" />Guide · CILS</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-green-ink/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-green-ink"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green" />Guide · CILS</span>
             <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl">Tout savoir sur la CILS</h1>
             <p className="mt-5 text-lg text-slate">La certification d’italien de l’Università per Stranieri di Siena, reconnue par l’État italien. Voici ses niveaux, ses épreuves, sa notation et nos conseils pour la réussir.</p>
             <div className="mt-8 flex flex-wrap gap-3"><GreenLink href="/#niveaux" arrow>Choisir mon niveau</GreenLink><OutlineLink href="#sommaire">Sommaire</OutlineLink></div>

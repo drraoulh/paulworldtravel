@@ -74,7 +74,7 @@ export default function ExamRunner({ level, code, module, name, label, minutes, 
             {parts.map((p) => <li key={p.slug} className="flex gap-3"><span className="font-bold text-green-ink">Prova {p.teil}</span><span className="text-navy">{p.title}<span className="text-slate"> · {p.items ? `${p.items.length} questions` : p.form ? `formulaire, ${p.form.fields.length} cases` : p.writing?.words}</span></span></li>)}
           </ol>
         </div>
-        <button type="button" onClick={() => { setEndAt(Date.now() + minutes * 60_000); setPhase('run'); window.scrollTo({ top: 0 }); }} className="rounded-full bg-green px-8 py-3 font-bold text-navy-deep hover:bg-green-hover">Commencer l’épreuve ({minutes} min)</button>
+        <button type="button" onClick={() => { setEndAt(Date.now() + minutes * 60_000); setPhase('run'); window.scrollTo({ top: 0 }); }} className="rounded-full bg-green px-8 py-3 font-bold text-white hover:bg-green-hover">Commencer l’épreuve ({minutes} min)</button>
       </div>
     );
   }
@@ -91,13 +91,13 @@ export default function ExamRunner({ level, code, module, name, label, minutes, 
         </div>
       ) : (
         <div className="rounded-2xl bg-navy p-6 text-white">
-          <p className="text-sm uppercase tracking-wide text-blue-100">Résultat · {name} ({label})</p>
+          <p className="text-sm uppercase tracking-wide text-white/80">Résultat · {name} ({label})</p>
           {module === 'scritta' && !graded ? (
             <p className="mt-2 text-lg font-bold">Évaluez vos textes ci-dessous pour obtenir votre note.{parts.some((p) => p.form) && ` Formulaire : ${partScore.find(Boolean)?.got} / ${partScore.find(Boolean)?.of}.`}</p>
           ) : (
             <>
-              <p className="mt-2 text-4xl font-extrabold">{shown} <span className="text-xl font-bold text-blue-100">/ {max} points</span></p>
-              <p className="mt-2 text-sm text-blue-100">
+              <p className="mt-2 text-4xl font-extrabold">{shown} <span className="text-xl font-bold text-white/80">/ {max} points</span></p>
+              <p className="mt-2 text-sm text-white/80">
                 {rounded >= pass ? `Épreuve réussie : il faut au moins ${pass} sur ${max}. Bravo !` : `Il faut au moins ${pass} sur ${max} pour réussir cette épreuve. Revoyez les corrections ci-dessous.`}
               </p>
             </>
@@ -105,7 +105,7 @@ export default function ExamRunner({ level, code, module, name, label, minutes, 
           <ul className="mt-4 flex flex-wrap gap-2 text-sm">
             {parts.map((p, i) => partScore[i] && <li key={p.slug} className="rounded-full bg-white/10 px-3 py-1">Prova {p.teil} : {partScore[i]!.got}/{partScore[i]!.of}</li>)}
           </ul>
-          <p className="mt-4 text-sm"><Link href={`/espace/${level}/examen/`} className="font-semibold text-green underline-offset-2 hover:underline">← Retour à l’examen blanc {code}</Link></p>
+          <p className="mt-4 text-sm"><Link href={`/espace/${level}/examen/`} className="font-semibold text-green-light underline-offset-2 hover:underline">← Retour à l’examen blanc {code}</Link></p>
         </div>
       )}
 
@@ -140,7 +140,7 @@ export default function ExamRunner({ level, code, module, name, label, minutes, 
                   return (
                     <label key={f.label} className="block">
                       <span lang="it" className="text-sm font-semibold text-navy">{k + 1}. {f.label}</span>
-                      <input lang="it" value={forms[i][k]} disabled={reveal} autoComplete="off" spellCheck={false} onChange={(e) => setForms((all) => all.map((a, x) => (x === i ? a.map((v, y) => (y === k ? e.target.value : v)) : a)))} className={`mt-1 w-full rounded-lg border-2 px-3 py-2 text-navy outline-none focus:border-navy ${reveal ? (ok ? 'border-green bg-green/10' : 'border-red-300 bg-red-50') : 'border-rule'}`} />
+                      <input lang="it" value={forms[i][k]} disabled={reveal} autoComplete="off" spellCheck={false} onChange={(e) => setForms((all) => all.map((a, x) => (x === i ? a.map((v, y) => (y === k ? e.target.value : v)) : a)))} className={`mt-1 w-full rounded-lg border-2 px-3 py-2 text-navy outline-none focus:border-navy ${reveal ? (ok ? 'border-green-ink bg-green-ink/10' : 'border-red-300 bg-red-50') : 'border-rule'}`} />
                       {reveal && !ok && <span className="mt-1 block text-sm text-red-700">Réponse attendue : <strong lang="it">{f.accept[0]}</strong>{f.hint ? ` (${f.hint})` : ''}</span>}
                     </label>
                   );
@@ -161,7 +161,7 @@ export default function ExamRunner({ level, code, module, name, label, minutes, 
               </label>
               {reveal && (
                 <>
-                  <div className="rounded-xl border-l-4 border-green bg-green/10 p-5">
+                  <div className="rounded-xl border-l-4 border-green-ink bg-green-ink/10 p-5">
                     <p className="text-sm font-semibold text-navy">Un modèle de réponse :</p>
                     <p lang="it" className="mt-2 whitespace-pre-line leading-relaxed text-navy">{p.writing.model}</p>
                   </div>
@@ -176,7 +176,7 @@ export default function ExamRunner({ level, code, module, name, label, minutes, 
 
       {phase === 'run' && (
         <div className="flex justify-end">
-          <button type="button" onClick={() => { if (window.confirm('Terminer l’épreuve maintenant ? Vous ne pourrez plus modifier vos réponses.')) finish(); }} className="rounded-full bg-green px-8 py-3 font-bold text-navy-deep hover:bg-green-hover">Terminer et voir ma note</button>
+          <button type="button" onClick={() => { if (window.confirm('Terminer l’épreuve maintenant ? Vous ne pourrez plus modifier vos réponses.')) finish(); }} className="rounded-full bg-green px-8 py-3 font-bold text-white hover:bg-green-hover">Terminer et voir ma note</button>
         </div>
       )}
     </div>

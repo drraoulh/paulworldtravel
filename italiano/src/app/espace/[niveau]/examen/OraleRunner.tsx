@@ -88,7 +88,7 @@ export default function OraleRunner({ level, code, prep, parts, max, pass }: { l
             {parts.map((p) => <li key={p.teil} className="flex gap-3"><span className="font-bold text-green-ink">Prova {p.teil}</span><span className="text-navy">{p.title}<span className="text-slate"> · environ {p.minutes} min</span></span></li>)}
           </ol>
         </div>
-        <button type="button" onClick={() => go(prep > 0 ? -1 : 0)} className="rounded-full bg-green px-8 py-3 font-bold text-navy-deep hover:bg-green-hover">{prep > 0 ? `Commencer la préparation (${prep} min)` : 'Commencer'}</button>
+        <button type="button" onClick={() => go(prep > 0 ? -1 : 0)} className="rounded-full bg-green px-8 py-3 font-bold text-white hover:bg-green-hover">{prep > 0 ? `Commencer la préparation (${prep} min)` : 'Commencer'}</button>
       </div>
     );
   }
@@ -107,7 +107,7 @@ export default function OraleRunner({ level, code, prep, parts, max, pass }: { l
             {p.cards && <Cards cards={p.cards} />}
           </section>
         ))}
-        <div className="flex justify-end"><button type="button" onClick={() => go(0)} className="rounded-full bg-green px-8 py-3 font-bold text-navy-deep hover:bg-green-hover">Je suis prêt : commencer l’oral</button></div>
+        <div className="flex justify-end"><button type="button" onClick={() => go(0)} className="rounded-full bg-green px-8 py-3 font-bold text-white hover:bg-green-hover">Je suis prêt : commencer l’oral</button></div>
       </div>
     );
   }
@@ -124,7 +124,7 @@ export default function OraleRunner({ level, code, prep, parts, max, pass }: { l
         <p className="rounded-xl bg-mist p-4 text-navy">{p.consigne}</p>
         {p.cards && <Cards cards={p.cards} />}
         <Recorder url={urls[step]} onDone={(u) => setUrls((all) => all.map((x, i) => (i === step ? u : x)))} />
-        <div className="flex justify-end"><button type="button" onClick={() => go(step + 1)} className="rounded-full bg-green px-8 py-3 font-bold text-navy-deep hover:bg-green-hover">{step + 1 < parts.length ? 'Partie suivante →' : 'Terminer et m’évaluer'}</button></div>
+        <div className="flex justify-end"><button type="button" onClick={() => go(step + 1)} className="rounded-full bg-green px-8 py-3 font-bold text-white hover:bg-green-hover">{step + 1 < parts.length ? 'Partie suivante →' : 'Terminer et m’évaluer'}</button></div>
       </div>
     );
   }
@@ -133,14 +133,14 @@ export default function OraleRunner({ level, code, prep, parts, max, pass }: { l
   return (
     <div className="space-y-10">
       <div className="rounded-2xl bg-navy p-6 text-white">
-        <p className="text-sm uppercase tracking-wide text-blue-100">Résultat · Produzione orale (expression orale)</p>
+        <p className="text-sm uppercase tracking-wide text-white/80">Résultat · Produzione orale (expression orale)</p>
         {graded ? (
           <>
-            <p className="mt-2 text-4xl font-extrabold">{rounded.toString().replace('.', ',')} <span className="text-xl font-bold text-blue-100">/ {max} points</span></p>
-            <p className="mt-2 text-sm text-blue-100">{points >= pass ? `Épreuve réussie (au moins ${pass} sur ${max}).` : `Il faut au moins ${pass} sur ${max} pour réussir cette épreuve.`} Une auto-évaluation reste une estimation : faites-vous écouter par un formateur pour une note fiable.</p>
+            <p className="mt-2 text-4xl font-extrabold">{rounded.toString().replace('.', ',')} <span className="text-xl font-bold text-white/80">/ {max} points</span></p>
+            <p className="mt-2 text-sm text-white/80">{points >= pass ? `Épreuve réussie (au moins ${pass} sur ${max}).` : `Il faut au moins ${pass} sur ${max} pour réussir cette épreuve.`} Une auto-évaluation reste une estimation : faites-vous écouter par un formateur pour une note fiable.</p>
           </>
         ) : <p className="mt-2 text-lg font-bold">Réécoutez-vous et évaluez chaque partie ci-dessous pour obtenir votre note.</p>}
-        <p className="mt-4 text-sm"><Link href={`/espace/${level}/examen/`} className="font-semibold text-green underline-offset-2 hover:underline">← Retour à l’examen blanc {code}</Link></p>
+        <p className="mt-4 text-sm"><Link href={`/espace/${level}/examen/`} className="font-semibold text-green-light underline-offset-2 hover:underline">← Retour à l’examen blanc {code}</Link></p>
       </div>
       {parts.map((p, i) => (
         <section key={p.teil} className="space-y-4">
@@ -153,7 +153,7 @@ export default function OraleRunner({ level, code, prep, parts, max, pass }: { l
             </div>
           )}
           {p.model && (
-            <div className="rounded-xl border-l-4 border-green bg-green/10 p-5">
+            <div className="rounded-xl border-l-4 border-green-ink bg-green-ink/10 p-5">
               <p className="text-sm font-semibold text-navy">Exemple de ce qu’on peut dire :</p>
               <p lang="it" className="mt-2 whitespace-pre-line leading-relaxed text-navy">{p.model}</p>
             </div>

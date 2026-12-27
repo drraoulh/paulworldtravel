@@ -61,7 +61,7 @@ export default async function ClassPage({ params }: { params: Promise<{ id: stri
         </div>
         <div className="rounded-2xl bg-navy px-5 py-3 text-white">
           <p className="text-xs uppercase tracking-wider text-white/70">Code de la classe</p>
-          <p className="font-mono text-3xl font-extrabold tracking-[0.25em] text-green">{cls.code}</p>
+          <p className="font-mono text-3xl font-extrabold tracking-[0.25em] text-green-light">{cls.code}</p>
         </div>
       </div>
       <p className="mt-3 max-w-3xl text-sm text-slate">Pour rejoindre la classe, l’élève se connecte, ouvre <strong className="text-navy">Mon espace</strong> et saisit ce code dans « Ma classe ».</p>

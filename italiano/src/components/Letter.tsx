@@ -19,7 +19,7 @@ export default function Letter({ l, fr, src, say }: { l: string; fr: string; src
     }
   };
   return (
-    <button type="button" onClick={play} aria-label={`Écouter la lettre ${l}`} className="flex flex-col items-center rounded-xl border border-rule bg-white px-1 py-2.5 transition hover:border-green hover:bg-green/10">
+    <button type="button" onClick={play} aria-label={`Écouter la lettre ${l}`} className="flex flex-col items-center rounded-xl border border-rule bg-white px-1 py-2.5 transition hover:border-green-ink hover:bg-green-ink/10">
       <span lang="it" className="text-2xl font-extrabold text-navy-deep">{l}</span>
       <span className="text-xs text-slate">{fr}</span>
     </button>

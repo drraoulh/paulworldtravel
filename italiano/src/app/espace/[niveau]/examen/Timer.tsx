@@ -15,5 +15,5 @@ export default function Timer({ endAt, onEnd }: { endAt: number; onEnd: () => vo
     }, 1000);
     return () => clearInterval(id);
   }, [endAt, onEnd]);
-  return <span className={`font-mono text-lg font-bold tabular-nums ${left < 300 ? 'text-red-300' : 'text-green'}`} aria-live={left < 60 ? 'polite' : 'off'}>{fmt(left)}</span>;
+  return <span className={`font-mono text-lg font-bold tabular-nums ${left < 300 ? 'text-red-300' : 'text-green-light'}`} aria-live={left < 60 ? 'polite' : 'off'}>{fmt(left)}</span>;
 }

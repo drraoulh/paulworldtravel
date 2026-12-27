@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import Icon from './Icon';
 
-const green = 'inline-flex items-center justify-center gap-2 rounded-full bg-green px-6 py-3 text-sm font-bold text-navy-deep shadow-sm transition hover:bg-green-hover';
+const green = 'inline-flex items-center justify-center gap-2 rounded-full bg-green px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-green-hover';
 const outline = 'inline-flex items-center justify-center gap-2 rounded-full border-2 border-navy px-6 py-2.5 text-sm font-bold text-navy transition hover:bg-navy hover:text-white';
 
 export function GreenLink({ href, children, arrow = false, external = false }: { href: string; children: ReactNode; arrow?: boolean; external?: boolean }) {
@@ -15,7 +15,7 @@ export function OutlineLink({ href, children }: { href: string; children: ReactN
 
 /** Small green label above a title: a dot, uppercase letters. */
 export function Overline({ children, dot = false }: { children: ReactNode; dot?: boolean }) {
-  return <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-green-ink">{dot && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green text-navy-deep" />}{children}</p>;
+  return <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-green-ink">{dot && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green text-white" />}{children}</p>;
 }
 
 /** The "at a glance" card: label on the left, value on the right. */

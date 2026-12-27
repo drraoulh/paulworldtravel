@@ -33,7 +33,7 @@ export default function Writing({ points, words, model, send }: { points: string
           {[...points, 'commencé et terminé par une formule adaptée (Liebe… / Sehr geehrte… ; Viele Grüße / Mit freundlichen Grüßen) ?'].map((pt, i) => (
             <li key={pt}>
               <label className="flex items-start gap-2 text-slate">
-                <input type="checkbox" className="mt-1 accent-[#a0c814]" checked={ticked[i] ?? false} onChange={() => setTicked((t) => { const c = [...t]; c[i] = !c[i]; return c; })} />
+                <input type="checkbox" className="mt-1 accent-[#D7322D]" checked={ticked[i] ?? false} onChange={() => setTicked((t) => { const c = [...t]; c[i] = !c[i]; return c; })} />
                 <span>{i < points.length ? `traité le point ${i + 1} : ${pt.charAt(0).toLowerCase()}${pt.slice(1)}` : pt}</span>
               </label>
             </li>
@@ -44,9 +44,9 @@ export default function Writing({ points, words, model, send }: { points: string
       {send && <SendToTeacher source="exercice" text={text} {...send} />}
 
       <div>
-        <button type="button" onClick={() => setShown((s) => !s)} className="rounded-full bg-green px-6 py-2.5 text-sm font-bold text-navy-deep hover:bg-green-hover">{shown ? 'Masquer le modèle' : 'Voir un modèle de réponse'}</button>
+        <button type="button" onClick={() => setShown((s) => !s)} className="rounded-full bg-green px-6 py-2.5 text-sm font-bold text-white hover:bg-green-hover">{shown ? 'Masquer le modèle' : 'Voir un modèle de réponse'}</button>
         {shown && (
-          <div className="mt-4 rounded-xl border-l-4 border-green bg-green/10 p-5">
+          <div className="mt-4 rounded-xl border-l-4 border-green-ink bg-green-ink/10 p-5">
             <p lang="it" className="whitespace-pre-line leading-relaxed text-navy">{model}</p>
             <p className="mt-3 text-xs text-slate">Un modèle parmi d’autres : votre texte peut être différent et tout aussi juste. Pour un avis sur votre texte, envoyez-le à un enseignant.</p>
           </div>

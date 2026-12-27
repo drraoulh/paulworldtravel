@@ -83,13 +83,13 @@ export default function Home() {
                   <Link href={`/niveaux/${l.slug}/`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                     <div className="relative aspect-[16/10]">
                       <Image src={levelPhotos[l.slug].src} alt={levelPhotos[l.slug].alt} fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                      <span className="absolute left-3 top-3 rounded-md bg-green px-2.5 py-1 text-sm font-extrabold text-navy-deep">{l.short}</span>
+                      <span className="absolute left-3 top-3 rounded-md bg-green px-2.5 py-1 text-sm font-extrabold text-white">{l.short}</span>
                     </div>
                     <div className="flex flex-1 flex-col p-5">
                       <h3 className="text-lg font-bold">{l.exam}</h3>
                       <p className="mt-1 text-sm text-slate">{l.tagline}</p>
                       <p className="mt-3 flex flex-wrap gap-1.5 text-xs font-bold">
-                        {lessons && <span className="rounded-full bg-green/20 px-2.5 py-0.5 text-green-ink">Cours en ligne</span>}
+                        {lessons && <span className="rounded-full bg-green-ink/20 px-2.5 py-0.5 text-green-ink">Cours en ligne</span>}
                         {exercises && <span className="rounded-full bg-mist px-2.5 py-0.5 text-navy">Exercices</span>}
                         {exam && <span className="rounded-full bg-mist px-2.5 py-0.5 text-navy">Examen blanc</span>}
                         {!lessons && !exercises && !exam && <span className="rounded-full bg-mist px-2.5 py-0.5 text-slate">Ouverture prochaine</span>}
@@ -149,9 +149,9 @@ export default function Home() {
         <Container className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10"><Icon name="trend" className="h-6 w-6" /></span>
           <div className="flex-1">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-blue-200">Tout savoir sur l’examen</p>
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/70">Tout savoir sur l’examen</p>
             <p className="mt-1 text-xl font-bold text-white">Niveaux, épreuves, notation, inscription : le guide de la CILS</p>
-            <p className="mt-1 text-sm text-blue-100">Pour savoir quel niveau passer et ce qui vous attend le jour J.</p>
+            <p className="mt-1 text-sm text-white/80">Pour savoir quel niveau passer et ce qui vous attend le jour J.</p>
           </div>
           <Link href="/guide/" className="rounded-full bg-white px-6 py-3 text-sm font-bold text-navy hover:bg-mist">Lire le guide</Link>
         </Container>

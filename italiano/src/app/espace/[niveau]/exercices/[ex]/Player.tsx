@@ -78,7 +78,7 @@ export default function Player({ src, script, plays, exam }: { src?: string; scr
 
   return (
     <div className="flex items-center gap-3 rounded-xl bg-navy p-3 text-white">
-      <button type="button" onClick={play} disabled={playing || left <= 0} aria-label="Écouter l’enregistrement" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green text-navy-deep transition hover:bg-green-hover disabled:bg-white/20 disabled:text-white/60">
+      <button type="button" onClick={play} disabled={playing || left <= 0} aria-label="Écouter l’enregistrement" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green text-white transition hover:bg-green-hover disabled:bg-white/20 disabled:text-white/60">
         <Icon name="sound" className="h-5 w-5" />
       </button>
       <div className="min-w-0 flex-1">

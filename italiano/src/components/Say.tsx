@@ -28,7 +28,7 @@ export default function Say({ text, src }: { text: string; src?: string }) {
     window.speechSynthesis.speak(u);
   };
   return (
-    <button type="button" onClick={play} aria-label={`Écouter : ${text}`} title="Écouter" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-green-ink transition hover:bg-green/20">
+    <button type="button" onClick={play} aria-label={`Écouter : ${text}`} title="Écouter" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-green-ink transition hover:bg-green-ink/20">
       <Icon name="sound" className="h-4 w-4" />
     </button>
   );

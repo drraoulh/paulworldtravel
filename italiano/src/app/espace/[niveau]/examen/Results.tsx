@@ -21,9 +21,9 @@ export function Total({ level, modules, max, pass }: { level: string; modules: s
   const weak = got.filter((m) => all[m].points < pass);
   return (
     <div className="rounded-2xl bg-navy p-6 text-white">
-      <p className="text-sm uppercase tracking-wide text-blue-100">Total de votre examen blanc</p>
-      <p className="mt-2 text-4xl font-extrabold">{String(total).replace('.', ',')} <span className="text-xl font-bold text-blue-100">/ {max * modules.length}</span></p>
-      <p className="mt-2 text-sm text-blue-100">{weak.length === 0 ? `Réussi : chaque épreuve atteint au moins ${pass} sur ${max}.` : `Pas encore : il faut au moins ${pass} sur ${max} dans chaque épreuve. ${weak.length > 1 ? `${weak.length} épreuves sont` : 'Une épreuve est'} en dessous : retravaillez-la.`}</p>
+      <p className="text-sm uppercase tracking-wide text-white/80">Total de votre examen blanc</p>
+      <p className="mt-2 text-4xl font-extrabold">{String(total).replace('.', ',')} <span className="text-xl font-bold text-white/80">/ {max * modules.length}</span></p>
+      <p className="mt-2 text-sm text-white/80">{weak.length === 0 ? `Réussi : chaque épreuve atteint au moins ${pass} sur ${max}.` : `Pas encore : il faut au moins ${pass} sur ${max} dans chaque épreuve. ${weak.length > 1 ? `${weak.length} épreuves sont` : 'Une épreuve est'} en dessous : retravaillez-la.`}</p>
     </div>
   );
 }

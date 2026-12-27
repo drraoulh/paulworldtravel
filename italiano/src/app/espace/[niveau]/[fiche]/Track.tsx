@@ -18,7 +18,7 @@ export function LessonTrack({ level, lesson, title }: { level: string; lesson: s
     if (next !== null) setFav(next);
   };
   return (
-    <button type="button" onClick={toggle} aria-pressed={fav} className={`inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition ${fav ? 'border-green bg-green/20 text-navy-deep' : 'border-rule text-navy hover:border-navy'}`}>
+    <button type="button" onClick={toggle} aria-pressed={fav} className={`inline-flex items-center gap-1.5 rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition ${fav ? 'border-green-ink bg-green-ink/20 text-navy-deep' : 'border-rule text-navy hover:border-navy'}`}>
       <Icon name="star" className="h-4 w-4" /> {fav ? 'Dans mes favoris' : 'Ajouter aux favoris'}
     </button>
   );

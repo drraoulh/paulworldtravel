@@ -28,7 +28,7 @@ export default function Quiz({ items, level, lesson, next }: { items: QuizItem[]
             <div className="mt-3 grid gap-2">
               {item.options.map((o, j) => {
                 const state = p === null ? 'idle' : j === item.answer ? 'right' : j === p ? 'wrong' : 'idle';
-                const cls = state === 'right' ? 'border-green bg-green/15 text-navy-deep' : state === 'wrong' ? 'border-red-300 bg-red-50 text-red-800' : 'border-rule hover:border-navy';
+                const cls = state === 'right' ? 'border-green-ink bg-green-ink/15 text-navy-deep' : state === 'wrong' ? 'border-red-300 bg-red-50 text-red-800' : 'border-rule hover:border-navy';
                 return (
                   <button key={j} type="button" disabled={p !== null} onClick={() => setPicked((prev) => prev.map((v, k) => (k === i ? j : v)))} className={`rounded-lg border-2 px-4 py-2.5 text-left text-sm font-medium transition disabled:cursor-default ${cls}`}>
                     {o}
@@ -44,9 +44,9 @@ export default function Quiz({ items, level, lesson, next }: { items: QuizItem[]
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy p-5 text-white">
           <div><p className="font-bold">Score : {score} / {items.length}</p>{level && <p className="text-sm text-white/80">{pct >= LESSON_PASS ? 'Leçon validée : elle compte dans votre progression.' : `Il faut ${LESSON_PASS} % de bonnes réponses pour valider la leçon. Relisez-la et recommencez.`}</p>}</div>
           {next && pct >= LESSON_PASS && (saved
-            ? <Link href={next.href} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep hover:bg-green-hover">Leçon suivante débloquée : {next.title} →</Link>
+            ? <Link href={next.href} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-white hover:bg-green-hover">Leçon suivante débloquée : {next.title} →</Link>
             : <span className="text-sm text-white/80">Enregistrement…</span>)}
-          <button type="button" onClick={() => { setPicked(items.map(() => null)); setSaved(false); }} className={pct >= LESSON_PASS && next ? 'rounded-full border border-white/40 px-5 py-2 text-sm font-bold text-white hover:bg-white/10' : 'rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep hover:bg-green-hover'}>Recommencer</button>
+          <button type="button" onClick={() => { setPicked(items.map(() => null)); setSaved(false); }} className={pct >= LESSON_PASS && next ? 'rounded-full border border-white/40 px-5 py-2 text-sm font-bold text-white hover:bg-white/10' : 'rounded-full bg-green px-5 py-2 text-sm font-bold text-white hover:bg-green-hover'}>Recommencer</button>
         </div>
       )}
     </div>

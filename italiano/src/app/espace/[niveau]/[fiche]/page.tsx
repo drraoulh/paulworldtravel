@@ -68,7 +68,7 @@ function BlockView({ b, level }: { b: Block; level: string }) {
       return <h3 className="pt-3 text-lg font-bold text-navy">{b.text}</h3>;
     case 'tip':
       return (
-        <aside className="rounded-xl border-l-4 border-green bg-green/10 p-5">
+        <aside className="rounded-xl border-l-4 border-green-ink bg-green-ink/10 p-5">
           <p className="text-sm font-bold text-navy-deep">{b.title}</p>
           <p className="mt-1 text-sm leading-relaxed text-navy"><Rich text={b.text} /></p>
         </aside>
@@ -167,8 +167,8 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
           {task && !isBilan && <>
             <h2 className="pt-6 text-2xl font-bold text-navy-deep">{L.exam}</h2>
             <Link href={`/espace/${level.slug}/exercices/${task.slug}/`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy p-5 text-white transition hover:bg-navy-deep">
-              <span><span className="block text-xs font-bold uppercase tracking-wider text-green">{MODULES[task.module].name} · Prova {task.teil}</span><span className="mt-1 block font-bold">{task.title}</span><span className="mt-1 block text-sm text-white/80">{L.examText}</span></span>
-              <span className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep">{L.go} →</span>
+              <span><span className="block text-xs font-bold uppercase tracking-wider text-green-light">{MODULES[task.module].name} · Prova {task.teil}</span><span className="mt-1 block font-bold">{task.title}</span><span className="mt-1 block text-sm text-white/80">{L.examText}</span></span>
+              <span className="rounded-full bg-green px-5 py-2 text-sm font-bold text-white">{L.go} →</span>
             </Link>
           </>}
 
@@ -178,7 +178,7 @@ export default async function FichePage({ params }: { params: Promise<{ niveau: 
           <nav className="flex flex-wrap justify-between gap-3 pt-8 text-sm font-semibold">
             {prev ? <Link href={`/espace/${level.slug}/${prev.slug}/`} className="rounded-full border-2 border-navy px-5 py-2 text-navy hover:bg-navy hover:text-white">← {prev.title}</Link> : <span />}
             {next && !nextOpen ? <span className="flex items-center gap-2 rounded-full bg-mist px-5 py-2.5 text-slate"><Icon name="lock" className="h-4 w-4" />{L.next} : réussissez le test ({LESSON_PASS} %)</span>
-              : next ? <Link href={`/espace/${level.slug}/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{L.next} : {next.title} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">{L.toEx} →</Link>}
+              : next ? <Link href={`/espace/${level.slug}/${next.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-white hover:bg-green-hover">{L.next} : {next.title} →</Link> : <Link href={`/espace/${level.slug}/exercices/`} className="rounded-full bg-green px-5 py-2.5 text-white hover:bg-green-hover">{L.toEx} →</Link>}
           </nav>
         </Container>
       </article>
@@ -194,7 +194,7 @@ function LessonLocked({ level, code, prev, index }: { level: string; code: strin
         <h1 className="mt-5 text-2xl font-extrabold text-navy-deep">Leçon {index + 1} pas encore ouverte</h1>
         <p className="mt-3 text-slate">Le parcours {code} se suit dans l’ordre. Cette leçon s’ouvre quand vous avez réussi le test de la leçon précédente avec au moins {LESSON_PASS} % de bonnes réponses.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold">
-          {prev && <Link href={`/espace/${level}/${prev.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-navy-deep hover:bg-green-hover">Reprendre : {prev.title} →</Link>}
+          {prev && <Link href={`/espace/${level}/${prev.slug}/`} className="rounded-full bg-green px-5 py-2.5 text-white hover:bg-green-hover">Reprendre : {prev.title} →</Link>}
           <Link href={`/espace/${level}/`} className="rounded-full border-2 border-navy px-5 py-2 text-navy hover:bg-navy hover:text-white">Toutes les leçons {code}</Link>
         </div>
       </Container>

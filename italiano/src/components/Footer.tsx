@@ -5,7 +5,7 @@ import { publisher } from '@/content/legal';
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-deep text-sm text-blue-100">
+    <footer className="bg-navy-deep text-sm text-white/80">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-4">
         <div className="md:col-span-2">
           <p className="text-lg font-bold text-white">Paul World Travel · Italiano</p>
@@ -22,7 +22,7 @@ export default function Footer() {
           <li><a href={contact.mainSite} className="hover:text-white">Paul World Travel</a></li>
         </ul></nav>
       </div>
-      <div className="border-t border-white/10"><p className="mx-auto max-w-6xl px-5 py-5 text-xs text-blue-200 sm:px-8">© {new Date().getFullYear()} {publisher.shortName}. Site d’apprentissage complémentaire, non affilié à l’Università per Stranieri di Siena. La CILS est une certification de l’Università per Stranieri di Siena ; Paul World Travel est un centre de préparation indépendant, sans lien avec elle. Les examens blancs du site sont écrits pour lui et ne reprennent aucun sujet officiel.</p></div>
+      <div className="border-t border-white/10"><p className="mx-auto max-w-6xl px-5 py-5 text-xs text-white/70 sm:px-8">© {new Date().getFullYear()} {publisher.shortName}. Site d’apprentissage complémentaire, non affilié à l’Università per Stranieri di Siena. La CILS est une certification de l’Università per Stranieri di Siena ; Paul World Travel est un centre de préparation indépendant, sans lien avec elle. Les examens blancs du site sont écrits pour lui et ne reprennent aucun sujet officiel.</p></div>
     </footer>
   );
 }

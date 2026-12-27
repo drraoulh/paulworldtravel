@@ -62,7 +62,7 @@ export default function Items({ items, tracks, plays, shared }: { items: Choice[
             <div className={`mt-3 grid gap-2 ${letters ? 'grid-cols-5 sm:grid-cols-10' : item.options.length === 2 ? 'grid-cols-2' : ''}`}>
               {item.options.map((o, j) => {
                 const state = p === null ? 'idle' : j === item.answer ? 'right' : j === p ? 'wrong' : 'idle';
-                const cls = state === 'right' ? 'border-green bg-green/15 text-navy-deep' : state === 'wrong' ? 'border-red-300 bg-red-50 text-red-800' : 'border-rule hover:border-navy';
+                const cls = state === 'right' ? 'border-green-ink bg-green-ink/15 text-navy-deep' : state === 'wrong' ? 'border-red-300 bg-red-50 text-red-800' : 'border-rule hover:border-navy';
                 return (
                   <button key={j} type="button" lang="it" disabled={p !== null} onClick={() => setPicked((prev) => prev.map((v, k) => (k === i ? j : v)))} className={`rounded-lg border-2 py-2.5 text-sm font-medium transition disabled:cursor-default ${letters ? 'px-0 text-center' : 'px-4 text-left'} ${cls}`}>
                     {o}
@@ -79,7 +79,7 @@ export default function Items({ items, tracks, plays, shared }: { items: Choice[
       {done === items.length && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-navy p-5 text-white">
           <p className="font-bold">Score : {score} / {items.length}</p>
-          <button type="button" onClick={restart} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-navy-deep hover:bg-green-hover">Recommencer</button>
+          <button type="button" onClick={restart} className="rounded-full bg-green px-5 py-2 text-sm font-bold text-white hover:bg-green-hover">Recommencer</button>
         </div>
       )}
     </div>

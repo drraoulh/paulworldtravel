@@ -53,7 +53,7 @@ function Card({ title, action, children, className = '' }: { title: string; acti
   );
 }
 
-function Bar({ pct, tone = 'bg-green' }: { pct: number; tone?: string }) {
+function Bar({ pct, tone = 'bg-green-ink' }: { pct: number; tone?: string }) {
   return <span className="block h-2 overflow-hidden rounded-full bg-mist-strong"><span className={`block h-full rounded-full ${tone}`} style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} /></span>;
 }
 
@@ -137,7 +137,7 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
           <div className="grid gap-6 lg:col-span-2 md:grid-cols-2">
             <Card title="Mon parcours" action={<Link href={`/espace/${current.course}/`} aria-label={`Toutes les leçons ${current.code}`} className="rounded-full border border-rule p-2 text-navy hover:border-navy"><Icon name="list" className="h-4 w-4" /></Link>}>
               <Link href={`/espace/${current.course}/${(nextFiche ?? fiches[0])?.slug ?? ''}/`} className="block rounded-2xl bg-navy p-5 text-white transition hover:bg-navy-deep">
-                <span className="inline-flex rounded-full bg-green px-2.5 py-0.5 text-xs font-bold text-navy-deep">{doneCount ? 'À suivre' : 'Pour commencer'}</span>
+                <span className="inline-flex rounded-full bg-green px-2.5 py-0.5 text-xs font-bold text-white">{doneCount ? 'À suivre' : 'Pour commencer'}</span>
                 <span className="mt-2 block text-lg font-bold">{(nextFiche ?? fiches[0])?.title ?? `Leçons ${current.code}`}</span>
                 <span className="mt-4 block"><Bar pct={pct} /></span>
                 <span className="mt-2 flex justify-between text-xs text-white/80"><span>Progression {current.code}</span><span><strong className="text-white">{doneCount}</strong>/{fiches.length}</span></span>
@@ -147,7 +147,7 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
                   <li key={f.slug}>
                     <Link href={`/espace/${current.course}/${f.slug}/`} className="flex items-center justify-between gap-3 rounded-2xl bg-mist px-4 py-3 text-sm text-navy transition hover:bg-mist-strong">
                       <span className="truncate">{f.title}</span>
-                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${done.has(f.slug) ? 'bg-green text-navy-deep' : 'bg-white text-slate'}`}><Icon name={done.has(f.slug) ? 'check' : 'arrow'} className="h-3.5 w-3.5" /></span>
+                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${done.has(f.slug) ? 'bg-green-ink text-white' : 'bg-white text-slate'}`}><Icon name={done.has(f.slug) ? 'check' : 'arrow'} className="h-3.5 w-3.5" /></span>
                     </Link>
                   </li>
                 ))}
@@ -183,7 +183,7 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
                     <li key={s.id} className="flex flex-wrap items-center gap-x-6 gap-y-1 py-3 text-sm">
                       <span className="w-40 font-semibold text-navy">{date(s.starts_at, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
                       <span className="flex-1 text-navy">{s.title}<span className="block text-xs text-slate">avec {s.teacher} · {s.minutes} min</span></span>
-                      {s.link && <a href={s.link} target="_blank" rel="noopener noreferrer" className="rounded-full bg-green px-4 py-1.5 text-xs font-bold text-navy-deep">Rejoindre</a>}
+                      {s.link && <a href={s.link} target="_blank" rel="noopener noreferrer" className="rounded-full bg-green px-4 py-1.5 text-xs font-bold text-white">Rejoindre</a>}
                     </li>
                   ))}
                 </ul>
@@ -202,7 +202,7 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
                         <summary className="flex cursor-pointer list-none items-center gap-3">
                           <span className="min-w-0 flex-1"><span className="block truncate font-semibold text-navy">{w.title}</span><span className="text-xs text-slate">Envoyé le {date(w.created_at)}</span></span>
                           {w.status === 'reviewed'
-                            ? <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${(w.teacher_score ?? 0) >= 60 ? 'bg-green/25 text-green-ink' : 'bg-orange-100 text-orange-700'}`}>{w.teacher_score} / 100</span>
+                            ? <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${(w.teacher_score ?? 0) >= 60 ? 'bg-green-ink/25 text-green-ink' : 'bg-orange-100 text-orange-700'}`}>{w.teacher_score} / 100</span>
                             : <span className="rounded-full bg-mist px-2.5 py-0.5 text-xs font-semibold text-slate">En attente</span>}
                         </summary>
                         {w.status === 'reviewed' && <p className="mt-3 whitespace-pre-line rounded-2xl bg-mist p-4 text-navy">{w.teacher_comment || 'Pas de commentaire.'}</p>}
@@ -279,7 +279,7 @@ export default function Dashboard({ data, current }: { data: DashboardData; curr
               <p className="flex items-baseline gap-2"><span className="text-5xl font-extrabold text-navy-deep">{days.size}</span><span className="text-sm leading-tight text-slate">jour{days.size > 1 ? 's' : ''}<br />d’activité</span></p>
               <ul className="mt-4 grid grid-cols-7 gap-1.5">
                 {week(days).map((d, i) => (
-                  <li key={i} title={d.done ? 'Jour travaillé' : undefined} className={`relative flex aspect-square items-center justify-center rounded-xl text-sm font-semibold ${d.done ? 'bg-navy text-green' : 'bg-mist text-slate'}`}>
+                  <li key={i} title={d.done ? 'Jour travaillé' : undefined} className={`relative flex aspect-square items-center justify-center rounded-xl text-sm font-semibold ${d.done ? 'bg-navy text-green-light' : 'bg-mist text-slate'}`}>
                     {d.done ? <Icon name="bolt" className="h-4 w-4" /> : d.letter}
                     {d.today && !d.done && <span className="absolute left-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-orange-500" />}
                   </li>
