@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+ * Italian palette: deep Italian green for text and headings, tomato red for the main
+ * actions (white text on it), warm cream bands. The green also marks what is right or done.
+ */
+:root {
+  --navy: #0b5d3b;        /* headings, menu, body text accents */
+  --navy-deep: #073d27;   /* dark bands, footer */
+  --green: #d7322d;       /* fills: buttons, badges (white text on it, 4.6:1) */
+  --green-hover: #b9261f;
+  --green-ink: #0f7a47;   /* green text on white, 5.4:1; correct answers, completed lessons */
+  --green-light: #ffb8ad; /* accent text on the dark green bands */
+  --mist: #fbf6ee;        /* cream bands */
+  --mist-strong: #f3e9d8;
+  --ink: #1f2a24;
+  --slate: #5e665f;
+  --rule: #ece3d3;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-green: var(--green);
+  --color-green-hover: var(--green-hover);
+  --color-green-ink: var(--green-ink);
+  --color-green-light: var(--green-light);
+  --color-mist: var(--mist);
+  --color-mist-strong: var(--mist-strong);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-poppins);
+}
+
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { color: var(--navy-deep); letter-spacing: -0.01em; }
