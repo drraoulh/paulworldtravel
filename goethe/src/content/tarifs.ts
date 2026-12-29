@@ -12,6 +12,15 @@ export const TARIFS = {
     { id: 'semestre', name: 'Semestre', months: 6, price: 270_000 },
     { id: 'annee', name: 'Année', months: 12, price: 400_000, best: true, note: 'Tout le parcours A1 à B2' },
   ],
+  /** Paying month by month: the trimester price, paid each month, 3 months minimum. */
+  monthly: 50_000,
+  /** One level at a time, about 2 to 3 months each. */
+  perLevel: [
+    { level: 'A1', price: 90_000, months: '2 mois' },
+    { level: 'A2', price: 100_000, months: '2 mois' },
+    { level: 'B1', price: 130_000, months: '3 mois' },
+    { level: 'B2', price: 140_000, months: '3 mois' },
+  ],
 };
 
 export const course = TARIFS.plans[TARIFS.plans.length - 1].price;

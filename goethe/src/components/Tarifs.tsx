@@ -29,10 +29,25 @@ export default function Tarifs() {
           );
         })}
       </div>
+      <div className="mt-6 rounded-3xl border border-rule bg-white p-6 shadow-sm sm:p-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="text-xl font-bold text-navy">Ou payez par niveau</h3>
+          <p className="text-sm text-slate">Mois par mois aussi possible : <strong className="text-navy">{fcfa(TARIFS.monthly)} / mois</strong>, {TARIFS.minMonths} mois minimum.</p>
+        </div>
+        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {TARIFS.perLevel.map((l) => (
+            <div key={l.level} className="rounded-2xl bg-mist p-4">
+              <p className="text-sm font-bold text-green-ink">Niveau {l.level}</p>
+              <p className="mt-1 text-2xl font-extrabold text-navy">{fcfa(l.price)}</p>
+              <p className="text-xs text-slate">environ {l.months}</p>
+            </div>
+          ))}
+        </div>
+      </div>
       <div className="mt-6 grid gap-6 rounded-3xl border border-rule bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <p className="inline-flex rounded-full bg-mist px-4 py-2 text-sm font-bold text-navy">+ {fcfa(TARIFS.registration)} de frais d’inscription</p>
-          <p className="mt-3 text-sm text-slate">Payés une seule fois, à l’entrée. Paiement par période, {TARIFS.minMonths} mois minimum. Présentiel et en ligne : même prix.</p>
+          <p className="mt-3 text-sm text-slate">Payés une seule fois, à l’entrée, quelle que soit la formule. Présentiel et en ligne : même prix.</p>
         </div>
         <ul className="space-y-3 text-sm">
           {included.map((t) => <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-green-ink" />{t}</li>)}
