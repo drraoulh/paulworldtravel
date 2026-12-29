@@ -18,14 +18,13 @@ export default async function Espace({ searchParams }: { searchParams: Promise<{
 
   const { data: profile } = await supabase.from('italiano_profiles').select('first_name, last_name, phone, city, target_level').eq('id', user.id).maybeSingle();
 
-  // First visit with an account created on the TCF site: create the Italian profile.
+  // No profile yet (the sign-up trigger did not run): ask for it.
   if (!profile) {
-    const { data: tcf } = await supabase.from('profiles').select('first_name, last_name, phone, city').eq('id', user.id).maybeSingle();
     return (
       <section className="bg-mist py-12 sm:py-16">
         <Container className="max-w-2xl">
           <div className="rounded-2xl border border-rule bg-white p-6 shadow-sm sm:p-10">
-            <CompleteProfile email={user.email ?? ''} initial={{ firstName: tcf?.first_name ?? '', lastName: tcf?.last_name ?? '', phone: tcf?.phone ?? '', city: tcf?.city ?? '' }} />
+            <CompleteProfile email={user.email ?? ''} initial={{ firstName: '', lastName: '', phone: '', city: '' }} />
           </div>
         </Container>
       </section>

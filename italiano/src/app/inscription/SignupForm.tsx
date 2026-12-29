@@ -79,7 +79,7 @@ export default function SignupForm() {
     return (
       <div role="status">
         <h1 className="text-2xl font-extrabold text-navy-deep">Vous avez déjà un compte</h1>
-        <p className="mt-4 text-slate">Un compte Paul World Travel existe déjà avec <strong className="text-navy">{form.email}</strong>, par exemple pour la préparation au TCF Canada. Connectez-vous avec le même mot de passe : votre espace d’italien sera créé à la première connexion.</p>
+        <p className="mt-4 text-slate">Un compte du site d’italien existe déjà avec <strong className="text-navy">{form.email}</strong>. Connectez-vous, ou utilisez « Mot de passe oublié » sur la page de connexion.</p>
         <Link href="/connexion/" className={submitCls}>Me connecter</Link>
       </div>
     );
@@ -88,7 +88,7 @@ export default function SignupForm() {
   return (
     <form onSubmit={submit} noValidate={false}>
       <h1 className="text-2xl font-extrabold text-navy-deep">Créer mon compte</h1>
-      <p className="mt-2 text-sm text-slate">Gratuit. Votre compte d’italien est séparé de la préparation au TCF Canada.</p>
+      <p className="mt-2 text-sm text-slate">Gratuit. Ce compte sert uniquement au site d’italien.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <label className="block"><span className="text-sm font-semibold text-navy">Prénom</span><input name="firstName" value={form.firstName} onChange={set} required autoComplete="given-name" className={inputCls} /></label>
         <label className="block"><span className="text-sm font-semibold text-navy">Nom</span><input name="lastName" value={form.lastName} onChange={set} required autoComplete="family-name" className={inputCls} /></label>

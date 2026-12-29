@@ -14,11 +14,7 @@ export async function createClass(form: FormData) {
   const name = text(form, 'name', 80);
   const level = text(form, 'level', 2);
   if (!name || !isLevel(level)) return;
-  const [{ data: g }, { data: p }] = await Promise.all([
-    supabase.from('italiano_profiles').select('first_name, last_name').eq('id', user.id).maybeSingle(),
-    supabase.from('profiles').select('first_name, last_name').eq('id', user.id).maybeSingle(),
-  ]);
-  const who = g ?? p;
+  const { data: who } = await supabase.from('italiano_profiles').select('first_name, last_name').eq('id', user.id).maybeSingle();
   const teacher_name = `${who?.first_name ?? ''} ${who?.last_name ?? ''}`.trim().slice(0, 80);
   // The code is random: on the rare clash with an existing code, try again.
   for (let i = 0; i < 3; i++) {

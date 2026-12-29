@@ -48,7 +48,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={submit}>
       <h1 className="text-2xl font-extrabold text-navy-deep">{mode === 'login' ? 'Connexion' : 'Mot de passe oublié'}</h1>
-      {mode === 'login' && <p className="mt-2 text-sm text-slate">Vous avez déjà un compte TCF Canada chez nous ? Utilisez le même email et le même mot de passe.</p>}
+      {mode === 'login' && <p className="mt-2 text-sm text-slate">Le compte du site d’italien est indépendant : il ne sert pas pour le TCF Canada ni pour l’allemand.</p>}
       <label className="mt-6 block"><span className="text-sm font-semibold text-navy">Email</span><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" className={inputCls} /></label>
       {mode === 'login' && (
         <label className="mt-5 block"><span className="text-sm font-semibold text-navy">Mot de passe</span><PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" className={inputCls} /></label>

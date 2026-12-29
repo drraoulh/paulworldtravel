@@ -1,12 +1,30 @@
 -- Paul World Travel Italiano (italiano.paulworldtravel.com): accounts, student space and
--- teacher space in the shared Supabase project. Safe to re-run.
--- Requires public.is_staff() from the TCF schema. The login (auth.users) is shared by the
--- three sites; everything else is separate, in the italiano_* tables.
+-- teacher space, in the Italian site's own Supabase project (separate from the TCF and
+-- German sites: its own logins, its own data). Safe to re-run.
 --
 -- To make someone a teacher once they have an account on the Italian site:
---   insert into public.profiles (id, email, first_name, last_name, role)
---   select i.id, i.email, i.first_name, i.last_name, 'trainer' from public.italiano_profiles i where i.email = 'prof@example.com'
---   on conflict (id) do update set role = 'trainer';
+--   insert into public.italiano_staff (user_id, role)
+--   select id, 'trainer' from public.italiano_profiles where email = 'prof@example.com'
+--   on conflict (user_id) do update set role = excluded.role;
+
+-- Teachers and admins. Only the database owner adds rows (no policy lets users write here).
+create table if not exists public.italiano_staff (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  role text not null default 'trainer' check (role in ('trainer', 'admin')),
+  created_at timestamptz not null default now()
+);
+alter table public.italiano_staff enable row level security;
+
+create or replace function public.is_staff()
+returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.italiano_staff where user_id = (select auth.uid()));
+$$;
+revoke execute on function public.is_staff() from public, anon;
+grant execute on function public.is_staff() to authenticated;
+
+drop policy if exists "italiano_staff_read_own" on public.italiano_staff;
+create policy "italiano_staff_read_own" on public.italiano_staff
+  for select to authenticated using (user_id = (select auth.uid()));
 
 create table if not exists public.italiano_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
@@ -22,7 +40,7 @@ create table if not exists public.italiano_profiles (
 
 alter table public.italiano_profiles enable row level security;
 
--- Read your own profile; TCF staff (trainers, admins) read all.
+-- Read your own profile; staff (trainers, admins) read all.
 drop policy if exists "italiano_profiles_select" on public.italiano_profiles;
 create policy "italiano_profiles_select" on public.italiano_profiles
   for select to authenticated using (id = (select auth.uid()) or (select public.is_staff()));
@@ -294,54 +312,29 @@ grant select, delete on public.italiano_class_members to authenticated;
 grant select, insert, update, delete on public.italiano_assignments to authenticated;
 grant select, insert, update on public.italiano_writings to authenticated;
 
--- Sign-up trigger, shared by the three sites: Italian sign-ups (site = 'italiano') get an
--- Italian profile only. The German and TCF branches are unchanged from the live function.
+-- Sign-up trigger: every account of this project is an Italian account.
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
   meta jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
 begin
-  if meta->>'site' = 'italiano' then
-    insert into public.italiano_profiles (id, email, first_name, last_name, phone, city, target_level, legal_version)
-    values (
-      new.id,
-      new.email,
-      left(meta->>'first_name', 100),
-      left(meta->>'last_name', 100),
-      left(meta->>'phone', 40),
-      left(meta->>'city', 120),
-      case when meta->>'target_level' in ('A1', 'A2', 'B1C', 'B1', 'B2', 'C1', 'C2') then meta->>'target_level' end,
-      left(meta->'legal_acceptance'->>'version', 40)
-    )
-    on conflict (id) do nothing;
-    return new;
-  end if;
-
-  if meta->>'site' = 'goethe' then
-    insert into public.goethe_profiles (id, email, first_name, last_name, phone, city, target_level, legal_version)
-    values (
-      new.id,
-      new.email,
-      left(meta->>'first_name', 100),
-      left(meta->>'last_name', 100),
-      left(meta->>'phone', 40),
-      left(meta->>'city', 120),
-      case when meta->>'target_level' in ('A1', 'A2', 'B1', 'B2', 'C1', 'C2') then meta->>'target_level' end,
-      left(meta->'legal_acceptance'->>'version', 40)
-    )
-    on conflict (id) do nothing;
-    return new;
-  end if;
-
-  insert into public.profiles (id, email, first_name, last_name, phone, city)
-  values (new.id, new.email, left(meta->>'first_name', 100), left(meta->>'last_name', 100), left(meta->>'phone', 40), left(meta->>'city', 120))
+  insert into public.italiano_profiles (id, email, first_name, last_name, phone, city, target_level, legal_version)
+  values (
+    new.id,
+    new.email,
+    left(meta->>'first_name', 100),
+    left(meta->>'last_name', 100),
+    left(meta->>'phone', 40),
+    left(meta->>'city', 120),
+    case when meta->>'target_level' in ('A1', 'A2', 'B1C', 'B1', 'B2', 'C1', 'C2') then meta->>'target_level' end,
+    left(meta->'legal_acceptance'->>'version', 40)
+  )
   on conflict (id) do nothing;
-
-  if meta->>'formule' in ('en-ligne', 'presentiel', 'hybride', 'express', 'essentiel', 'silver', 'gold', 'platinum') then
-    insert into public.enrollments (user_id, formule, level, goal, exam_date, message)
-    values (new.id, meta->>'formule', left(meta->>'level', 20), left(meta->>'goal', 40), left(meta->>'exam_date', 100), left(meta->>'message', 3000));
-  end if;
   return new;
 end;
 $$;
 revoke execute on function public.handle_new_user() from public, anon, authenticated;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();

@@ -9,7 +9,7 @@ import { inputCls, submitCls } from '../inscription/SignupForm';
 
 type Initial = { firstName: string; lastName: string; phone: string; city: string };
 
-/** Creates the Italian profile of someone who signed up on the TCF site first. */
+/** Creates the Italian profile when the sign-up did not create it. */
 export default function CompleteProfile({ email, initial }: { email: string; initial: Initial }) {
   const [form, setForm] = useState({ ...initial, level: '' });
   const [accepted, setAccepted] = useState(false);
@@ -37,7 +37,7 @@ export default function CompleteProfile({ email, initial }: { email: string; ini
   return (
     <form onSubmit={submit}>
       <h1 className="text-2xl font-extrabold text-navy-deep">Ouvrir mon espace d’italien</h1>
-      <p className="mt-2 text-sm text-slate">Vous êtes connecté avec <strong className="text-navy">{email}</strong>. Votre espace d’italien est séparé de votre préparation au TCF Canada : vérifiez vos informations et choisissez votre niveau.</p>
+      <p className="mt-2 text-sm text-slate">Vous êtes connecté avec <strong className="text-navy">{email}</strong>. Complétez vos informations et choisissez votre niveau.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <label className="block"><span className="text-sm font-semibold text-navy">Prénom</span><input name="firstName" value={form.firstName} onChange={set} required className={inputCls} /></label>
         <label className="block"><span className="text-sm font-semibold text-navy">Nom</span><input name="lastName" value={form.lastName} onChange={set} required className={inputCls} /></label>
