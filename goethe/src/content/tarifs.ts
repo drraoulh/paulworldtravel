@@ -20,6 +20,8 @@ export const TARIFS = {
     { level: 'A2', price: 100_000, months: '2 mois' },
     { level: 'B1', price: 130_000, months: '3 mois' },
     { level: 'B2', price: 140_000, months: '3 mois' },
+    { level: 'C1', price: 160_000, months: '3 mois' },
+    { level: 'C2', price: 180_000, months: '4 mois' },
   ],
 };
 
