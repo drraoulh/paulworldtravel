@@ -25,7 +25,11 @@ module.exports = {
   eslint: { ignoreDuringBuilds: true },
   // Ancienne adresse : tout renvoie vers deutsch.paulworldtravel.com, en gardant le chemin.
   async redirects() {
-    return [{ source: '/:path*', has: [{ type: 'host', value: 'goethe.paulworldtravel.com' }], destination: 'https://deutsch.paulworldtravel.com/:path*', permanent: true }];
+    return [
+      // Plus de comptes élèves : ces pages renvoient vers l’accueil.
+      ...['/inscription', '/inscription/', '/espace', '/espace/', '/espace/vocabulaire', '/espace/vocabulaire/'].map((source) => ({ source, destination: '/', permanent: false })),
+      { source: '/:path*', has: [{ type: 'host', value: 'goethe.paulworldtravel.com' }], destination: 'https://deutsch.paulworldtravel.com/:path*', permanent: true },
+    ];
   },
   async headers() {
     return [{

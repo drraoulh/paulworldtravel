@@ -9,6 +9,7 @@ import { contentAccess, lessonOpen, lessonProgress } from '@/lib/access';
 import type { Fiche } from '@/content/a1/fiches';
 import Locked from './Locked';
 import PreviewBanner from './PreviewBanner';
+import { LessonBadge, ProgressSummary, UnitCount } from './LocalProgress';
 
 export const metadata: Metadata = { title: 'Mes cours', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -62,10 +63,9 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
       </section>
       <section className="bg-mist py-12">
         <Container>
-          {gated && <p className="mb-8 rounded-xl bg-white px-4 py-3 text-sm text-slate shadow-sm"><strong className="text-navy">{fiches.filter((f) => progress.done.has(f.slug)).length} / {fiches.length} étapes validées.</strong> Chaque leçon s’ouvre quand le test de la précédente est réussi{units ? ', et chaque unité quand le bilan de la précédente est réussi' : ''}.</p>}
+          <ProgressSummary level={level.slug} lessons={fiches.map((f) => ({ slug: f.slug, title: f.title }))} />
           {units ? units.map((u) => {
             const steps = [...u.lessons, u.bilan];
-            const done = steps.filter((x) => progress?.done.has(x)).length;
             return (
               <section key={u.n} className="mb-10">
                 <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-rule pb-3">
@@ -74,7 +74,7 @@ export default async function Cours({ params }: { params: Promise<{ niveau: stri
                     <h2 className="text-xl font-extrabold text-navy-deep">{u.title} <span lang="de" className="text-base font-semibold italic text-slate">· {u.de}</span></h2>
                     <p className="mt-1 text-sm text-slate">{u.goal}</p>
                   </div>
-                  {progress && <p className="text-sm font-semibold text-navy">{done} / {steps.length}</p>}
+                  <UnitCount level={level.slug} steps={steps} />
                 </div>
                 <ol className="grid gap-4 md:grid-cols-2">
                   {steps.map((slug) => {
@@ -100,7 +100,7 @@ function LessonTile({ f, label, level, done, open, bilan }: { f: Fiche; label: s
   return (
     <li className={bilan ? 'md:col-span-2' : undefined}>
       <LessonCard href={open ? `/espace/${level}/${f.slug}/` : undefined} className={`flex h-full gap-4 rounded-2xl border p-5 shadow-sm transition ${open ? (bilan ? 'border-navy bg-navy/5 hover:bg-navy/10' : 'border-rule bg-white hover:border-navy') : 'border-transparent bg-white/60 opacity-70'}`}>
-        <span className={`flex h-10 min-w-10 shrink-0 items-center justify-center rounded-full px-2 text-sm font-extrabold ${done ? 'bg-navy text-white' : open ? 'bg-green text-navy-deep' : 'bg-mist text-slate'}`}>{done ? <Icon name="check" className="h-5 w-5" /> : open ? label : <Icon name="lock" className="h-4 w-4" />}<span className="sr-only">{done ? 'Validée' : open ? '' : 'Verrouillée'}</span></span>
+        {open ? <LessonBadge level={level} slug={f.slug} label={label} /> : <span className="flex h-10 min-w-10 shrink-0 items-center justify-center rounded-full bg-mist px-2 text-slate"><Icon name="lock" className="h-4 w-4" /><span className="sr-only">Verrouillée</span></span>}
         <span>
           <span className="block font-bold text-navy-deep">{f.title}</span>
           <span lang="de" className="block text-sm italic text-slate">{f.de}</span>

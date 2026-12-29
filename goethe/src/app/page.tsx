@@ -5,6 +5,7 @@ import { Container, GlanceCard, OutlineLink, Overline, GreenLink } from '@/compo
 import { LEVELS, MODULES } from '@/content/goethe';
 import { contact } from '@/content/contact';
 import { isOnline } from '@/content/cours';
+import Tarifs from '@/components/Tarifs';
 
 const levelPhotos: Record<string, { src: string; alt: string }> = {
   a1: { src: '/images/famille.jpg', alt: 'Une famille réunie qui se serre dans les bras' },
@@ -26,6 +27,8 @@ const faq = [
   { q: 'Quel niveau dois-je passer ?', a: 'Cela dépend de votre projet : A1 pour le regroupement familial, B1 pour l’Ausbildung et la plupart des emplois, B2 pour les études et les métiers qualifiés, C1 ou C2 pour la médecine, l’enseignement et les postes exigeants. Un conseiller vous oriente gratuitement sur WhatsApp.' },
   { q: 'Les cours sont-ils en ligne ou en présentiel ?', a: 'Les deux. La plateforme fonctionne sur téléphone et ordinateur, et des cours en salle ont lieu dans nos bureaux de Douala (Bonabo) et de Yaoundé (Essos).' },
   { q: 'Est-ce que vous délivrez le Goethe-Zertifikat ?', a: 'Non. L’examen est organisé par le Goethe-Institut et ses centres agréés. Nous vous y préparons et vous aidons à vous inscrire à une session.' },
+  { q: 'Combien coûte le cours ?', a: 'Le parcours complet A1, A2, B1 et B2 coûte 400 000 FCFA, en salle ou en ligne, plus 50 000 FCFA de frais d’inscription. Les frais d’examen sont payés au centre d’examen.' },
+  { q: 'Faut-il créer un compte ?', a: 'Non. Les leçons et exercices s’ouvrent directement, et votre progression est gardée sur votre téléphone ou votre ordinateur.' },
   { q: 'La plateforme est-elle ouverte ?', a: 'Oui, pour les six niveaux : A1, A2, B1, B2, C1 et C2. Les leçons avec audio et les exercices au format de l’examen sont en ligne. Chaque niveau a aussi son examen blanc complet et chronométré, avec la note sur le barème du Goethe.' },
 ];
 
@@ -149,6 +152,17 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      {/* Fees */}
+      <section id="tarifs" className="scroll-mt-20 bg-mist py-20">
+        <Container>
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl">Tarifs</h2>
+            <p className="mt-3 text-slate">Un seul prix pour aller du premier mot au B2, en salle ou en ligne.</p>
+          </div>
+          <Tarifs />
         </Container>
       </section>
 
