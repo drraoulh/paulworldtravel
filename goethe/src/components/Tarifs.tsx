@@ -44,7 +44,7 @@ export default function Tarifs() {
         })}
       </div>
       ) : (
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {TARIFS.perLevel.map((l) => {
           const ask = `${contact.whatsapp}?text=${encodeURIComponent(`Bonjour, je souhaite m’inscrire au cours d’allemand, niveau ${l.level}.`)}`;
           return (
@@ -52,7 +52,7 @@ export default function Tarifs() {
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-green-ink">Niveau {l.level} · environ {l.months}</p>
               <p className="mt-4 text-3xl font-extrabold tracking-tight text-navy">{fcfa(l.price)}</p>
               <p className="mt-2 text-sm text-slate">pour tout le niveau {l.level}</p>
-              <div className="mt-auto pt-6"><a href={ask} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-navy px-5 py-2.5 text-sm font-bold text-navy hover:bg-mist">Choisir sur WhatsApp</a></div>
+              <div className="mt-auto pt-6"><a href={ask} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-navy px-5 py-2.5 text-sm font-bold text-navy hover:bg-mist">Nous contacter</a></div>
             </div>
           );
         })}
@@ -65,7 +65,7 @@ export default function Tarifs() {
         </div>
         <ul className="space-y-3 text-sm">
           {included.map((t) => <li key={t} className="flex gap-3"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-green-ink" />{t}</li>)}
-          <li className="pt-1 text-xs text-slate">Les frais d’examen sont payés au centre d’examen. C1 et C2 : nous contacter.</li>
+          <li className="pt-1 text-xs text-slate">Les frais d’examen sont payés au centre d’examen.</li>
         </ul>
       </div>
     </div>
