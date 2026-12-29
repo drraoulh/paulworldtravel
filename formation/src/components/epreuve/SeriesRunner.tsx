@@ -141,7 +141,6 @@ export default function SeriesRunner({ epreuve, number, questions, forceMode, on
     const isExam = mode === 'exam';
     if (!isExam && !checked[index]) return check();
     if (index === questions.length - 1) return finish();
-    if (isExam && isCo && listen === 'playing') return;
     go(index + 1);
   };
   useEffect(() => {
@@ -411,7 +410,7 @@ export default function SeriesRunner({ epreuve, number, questions, forceMode, on
                 <button onClick={check} disabled={chosen === null} className="rounded-full bg-night px-6 py-3 font-bold text-white hover:bg-ocean disabled:opacity-50">Vérifier</button>
               )}
               {(exam || isChecked) && !last && (
-                <button onClick={() => go(index + 1)} disabled={exam && isCo && listen === 'playing'} className="rounded-full bg-ocean px-6 py-3 font-bold text-white hover:bg-night disabled:opacity-50">
+                <button onClick={() => go(index + 1)} disabled={exam && isCo && listen === 'playing' && chosen === null} className="rounded-full bg-ocean px-6 py-3 font-bold text-white hover:bg-night disabled:opacity-50">
                   Suivant
                 </button>
               )}
