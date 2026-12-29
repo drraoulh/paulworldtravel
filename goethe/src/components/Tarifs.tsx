@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Icon from './Icon';
 import { contact } from '@/content/contact';
 import { TARIFS, fcfa, perMonth } from '@/content/tarifs';
@@ -9,10 +12,21 @@ const included = [
   'Simulations d’oral et aide à l’inscription à l’examen',
 ];
 
-/** The course fees: payment by trimester, semester or year (3 months minimum), monthly price shown, plus the registration. */
+/** The course fees, with a switch: by month (trimester, semester, year, monthly price shown) or by level. Plus the registration. */
 export default function Tarifs() {
+  const [mode, setMode] = useState<'mois' | 'niveau'>('mois');
+  const tab = (m: 'mois' | 'niveau', label: string) => (
+    <button type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
+      className={`rounded-full px-5 py-2 text-sm font-bold transition ${mode === m ? 'bg-navy text-white shadow' : 'text-navy hover:bg-white'}`}>{label}</button>
+  );
   return (
     <div>
+      <div className="mb-8 flex justify-center">
+        <div role="tablist" aria-label="Façon de payer" className="inline-flex gap-1 rounded-full border border-rule bg-mist-strong p-1">
+          {tab('mois', 'Par mois')}{tab('niveau', 'Par niveau')}
+        </div>
+      </div>
+      {mode === 'mois' ? (
       <div className="grid gap-5 md:grid-cols-3">
         {TARIFS.plans.map((p) => {
           const best = 'best' in p && p.best;
@@ -29,21 +43,21 @@ export default function Tarifs() {
           );
         })}
       </div>
-      <div className="mt-6 rounded-3xl border border-rule bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-xl font-bold text-navy">Ou payez par niveau</h3>
-          <p className="text-sm text-slate">Mois par mois aussi possible : <strong className="text-navy">{fcfa(TARIFS.monthly)} / mois</strong>, {TARIFS.minMonths} mois minimum.</p>
-        </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {TARIFS.perLevel.map((l) => (
-            <div key={l.level} className="rounded-2xl bg-mist p-4">
-              <p className="text-sm font-bold text-green-ink">Niveau {l.level}</p>
-              <p className="mt-1 text-2xl font-extrabold text-navy">{fcfa(l.price)}</p>
-              <p className="text-xs text-slate">environ {l.months}</p>
+      ) : (
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {TARIFS.perLevel.map((l) => {
+          const ask = `${contact.whatsapp}?text=${encodeURIComponent(`Bonjour, je souhaite m’inscrire au cours d’allemand, niveau ${l.level}.`)}`;
+          return (
+            <div key={l.level} className="flex flex-col rounded-3xl border border-rule bg-white p-6 shadow-sm">
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-green-ink">Niveau {l.level} · environ {l.months}</p>
+              <p className="mt-4 text-3xl font-extrabold tracking-tight text-navy">{fcfa(l.price)}</p>
+              <p className="mt-2 text-sm text-slate">pour tout le niveau {l.level}</p>
+              <div className="mt-auto pt-6"><a href={ask} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-navy px-5 py-2.5 text-sm font-bold text-navy hover:bg-mist">Choisir sur WhatsApp</a></div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
+      )}
       <div className="mt-6 grid gap-6 rounded-3xl border border-rule bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <p className="inline-flex rounded-full bg-mist px-4 py-2 text-sm font-bold text-navy">+ {fcfa(TARIFS.registration)} de frais d’inscription</p>

@@ -160,7 +160,7 @@ export default function Home() {
         <Container>
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <h2 className="text-3xl font-bold sm:text-4xl">Tarifs</h2>
-            <p className="mt-3 text-slate">Payez au mois, par niveau, par trimestre, par semestre ou à l’année. Cours en salle et en ligne compris.</p>
+            <p className="mt-3 text-slate">Payez par mois ou par niveau, comme vous préférez. Cours en salle et en ligne compris.</p>
           </div>
           <Tarifs />
         </Container>
