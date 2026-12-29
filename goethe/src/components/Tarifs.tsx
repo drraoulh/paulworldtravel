@@ -46,13 +46,14 @@ export default function Tarifs() {
       ) : (
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {TARIFS.perLevel.map((l) => {
+          const onRequest = !l.price;
           const ask = `${contact.whatsapp}?text=${encodeURIComponent(`Bonjour, je souhaite m’inscrire au cours d’allemand, niveau ${l.level}.`)}`;
           return (
             <div key={l.level} className="flex flex-col rounded-3xl border border-rule bg-white p-6 shadow-sm">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-green-ink">Niveau {l.level} · environ {l.months}</p>
-              <p className="mt-4 text-3xl font-extrabold tracking-tight text-navy">{fcfa(l.price)}</p>
-              <p className="mt-2 text-sm text-slate">pour tout le niveau {l.level}</p>
-              <div className="mt-auto pt-6"><a href={ask} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-navy px-5 py-2.5 text-sm font-bold text-navy hover:bg-mist">Nous contacter</a></div>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-green-ink">Niveau {l.level}{l.months && ` · environ ${l.months}`}</p>
+              <p className="mt-4 text-3xl font-extrabold tracking-tight text-navy">{onRequest ? 'Sur demande' : fcfa(l.price)}</p>
+              <p className="mt-2 text-sm text-slate">{onRequest ? 'Programme adapté à votre projet' : `pour tout le niveau ${l.level}`}</p>
+              <div className="mt-auto pt-6"><a href={ask} target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-navy px-5 py-2.5 text-sm font-bold text-navy hover:bg-mist">{onRequest ? 'Nous contacter' : 'Choisir sur WhatsApp'}</a></div>
             </div>
           );
         })}
